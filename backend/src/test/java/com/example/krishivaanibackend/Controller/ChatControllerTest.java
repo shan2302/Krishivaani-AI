@@ -63,7 +63,11 @@ public class ChatControllerTest {
         ChatRequestDTO request = new ChatRequestDTO("What is the seed rate for wheat?", "en");
 
         when(questionService.submitQuestion(anyString(), anyString())).thenReturn(sampleQuestion);
-        when(ragService.answerWithRag(anyString(), anyString())).thenReturn("ICAR recommends 100-125 kg/ha for timely sown wheat.");
+        when(ragService.answerWithCitations(anyString(), anyString()))
+                .thenReturn(new RagService.RagAnswerResult(
+                        "ICAR recommends 100-125 kg/ha for timely sown wheat.",
+                        List.of()
+                ));
         when(questionService.updateAnswer(any(), anyString())).thenReturn(sampleQuestion);
 
         mockMvc.perform(post("/api/v1/chat/message")
@@ -72,10 +76,11 @@ public class ChatControllerTest {
                 .andExpect(status().isCreated())
                 .andExpect(jsonPath("$.success").value(true))
                 .andExpect(jsonPath("$.data.answer").value("ICAR recommends 100-125 kg/ha for timely sown wheat."))
+                .andExpect(jsonPath("$.data.sources").isArray())
                 .andExpect(jsonPath("$.message").value("Answer generated successfully"));
 
         verify(questionService, times(1)).submitQuestion("What is the seed rate for wheat?", "en");
-        verify(ragService, times(1)).answerWithRag("What is the seed rate for wheat?", "en");
+        verify(ragService, times(1)).answerWithCitations("What is the seed rate for wheat?", "en");
         verify(questionService, times(1)).updateAnswer(any(), eq("ICAR recommends 100-125 kg/ha for timely sown wheat."));
     }
 

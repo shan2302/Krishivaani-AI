@@ -29,7 +29,7 @@ public class AuthService {
     public AuthResponseDTO register(RegisterRequestDTO dto)
     {
         if(userRepository.existsByEmail(dto.getEmail()))
-            throw new RuntimeException("Email already registered");
+            throw new IllegalArgumentException("Email already registered");
 
         User user = new User();
         user.setName(dto.getName());
@@ -46,7 +46,7 @@ public class AuthService {
                 new UsernamePasswordAuthenticationToken(dto.getEmail(), dto.getPassword())
         );
         User user = userRepository.findByEmail(dto.getEmail())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+                .orElseThrow(() -> new IllegalArgumentException("User not found"));
 
         String token = jwtService.generateToken(user.getEmail());
         return new AuthResponseDTO(token, user.getName(), user.getEmail(), "User Logged in Successfully");

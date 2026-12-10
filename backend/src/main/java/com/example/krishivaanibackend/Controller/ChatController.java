@@ -52,8 +52,8 @@ public class ChatController {
                 request.getLanguage()
         );
 
-//        2. Execute RAG pipeline (Retrieval -> Augmentation -> LLM generation)
-        String aiAnswer = ragService.answerWithRag(
+//        2. Execute RAG pipeline (Retrieval -> Augmentation -> LLM generation + citations)
+        RagService.RagAnswerResult ragResult = ragService.answerWithCitations(
                 request.getContent(),
                 request.getLanguage()
         );
@@ -61,14 +61,14 @@ public class ChatController {
 //        3. Persist the AI-generated answer
         Question updated = questionService.updateAnswer(
                 saved.getId(),
-                aiAnswer
+                ragResult.answer()
         );
 
 //        4. Return structured API response
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(ApiResponse.ok(
-                        ChatResponseDTO.from(updated),
+                        ChatResponseDTO.from(updated, ragResult.sources()),
                         "Answer generated successfully"
                 ));
     }

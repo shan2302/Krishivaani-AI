@@ -1,5 +1,6 @@
 package com.example.krishivaanibackend.service;
 
+import com.example.krishivaanibackend.dto.SourceCitationDTO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
@@ -26,8 +27,27 @@ public class RagService {
         this.chatClient = chatClient;
     }
 
-    public String answerWithRag(String query, String language){
-//        1. Retrieve similar documents
+    public record RagAnswerResult(String answer, List<SourceCitationDTO> sources) {}
+
+    public String answerWithRag(String query, String language) {
+        return answerWithCitations(query, language).answer();
+    }
+
+    public RagAnswerResult answerWithCitations(String query, String language) {
+        // 1. Retrieve similar documents
+        List<Document> docs = retrieveSimilarDocuments(query);
+
+        // 2. Map retrieved documents to source citations
+        List<SourceCitationDTO> citations = docs.stream()
+                .map(SourceCitationDTO::from)
+                .toList();
+
+        // 3. Build prompt and call LLM
+        String answer = generateAnswerFromDocs(query, language, docs);
+        return new RagAnswerResult(answer, citations);
+    }
+
+    private List<Document> retrieveSimilarDocuments(String query) {
         List<Document> docs = vectorStore.similaritySearch(
                 SearchRequest.builder()
                         .query(query)
@@ -35,20 +55,26 @@ public class RagService {
                         .similarityThreshold(SIMILARITY_THRESHOLD)
                         .build()
         );
+        if (docs == null) {
+            docs = List.of();
+        }
         log.info("RAG retrieval: query='{}', docs_found={}", query, docs.size());
         for (Document doc : docs) {
             log.info("Retrieved document: title='{}', score={}", doc.getMetadata().get("title"), doc.getScore());
         }
+        return docs;
+    }
 
-//        2. Build context string
+    private String generateAnswerFromDocs(String query, String language, List<Document> docs) {
+        // 2. Build context string
         String context = docs.isEmpty() ? "" :
-                docs.stream().map(d -> "* "+d.getText())
+                docs.stream().map(d -> "* " + d.getText())
                         .collect(Collectors.joining("\n\n"));
 
-//        3. Language Instruction
-        String langInstruction = resolveLanguageInstruction(query,language);
+        // 3. Language Instruction
+        String langInstruction = resolveLanguageInstruction(query, language);
 
-//        4. Buold augumented prompt
+        // 4. Build augmented prompt
         String contextBlock = docs.isEmpty()
                 ? "(No relevant documents found. Answer from general knowledge but note the limitation.)"
                 : context;
@@ -71,15 +97,14 @@ public class RagService {
                 Farmer's Question:
                 %s
                 
-                """,langInstruction,contextBlock,query);
+                """, langInstruction, contextBlock, query);
 
-//        5. Call LLM
+        // 5. Call LLM
         String response = chatClient.prompt().user(prompt).call().content();
-        if(response == null || response.isBlank()){
+        if (response == null || response.isBlank()) {
             return "KrishiVaani AI was unable to generate a answer. Please rephrase your question or try again later.";
         }
         return response.trim();
-
     }
 
     private String resolveLanguageInstruction(String query, String language){

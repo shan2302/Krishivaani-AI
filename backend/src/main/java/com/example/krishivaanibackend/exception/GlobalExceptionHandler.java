@@ -10,9 +10,7 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
 import org.springframework.web.multipart.MaxUploadSizeExceededException;
 
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.stream.Collectors;
 /**
  * Centralised exception → JSON error response mapping.
@@ -48,6 +46,16 @@ public class GlobalExceptionHandler {
                 List.of(detail), request.getRequestURI());
         return ResponseEntity.badRequest().body(body);
     }
+    // ── 400: Invalid argument (e.g. blank search query) ──────────────────────
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponseDTO> handleIllegalArgument(
+            IllegalArgumentException ex,
+            HttpServletRequest request) {
+        ErrorResponseDTO body = new ErrorResponseDTO(
+                400, "Bad Request", ex.getMessage(),
+                List.of(), request.getRequestURI());
+        return ResponseEntity.badRequest().body(body);
+    }
     // ── 404: Resource not found ────────────────────────────────────────────────
     @ExceptionHandler(ResourceNotFoundException.class)
     public ResponseEntity<ErrorResponseDTO> handleNotFound(
@@ -57,6 +65,16 @@ public class GlobalExceptionHandler {
                 404, "Not Found", ex.getMessage(),
                 List.of(), request.getRequestURI());
         return ResponseEntity.status(HttpStatus.NOT_FOUND).body(body);
+    }
+    // ── 422: Document parsing / embedding / vector store failure ───────────────
+    @ExceptionHandler(KnowledgeIngestionException.class)
+    public ResponseEntity<ErrorResponseDTO> handleKnowledgeIngestion(
+            KnowledgeIngestionException ex,
+            HttpServletRequest request) {
+        ErrorResponseDTO body = new ErrorResponseDTO(
+                422, "Unprocessable Entity", ex.getMessage(),
+                List.of(), request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.UNPROCESSABLE_ENTITY).body(body);
     }
     // ── 413: Audio file too large ──────────────────────────────────────────────
     @ExceptionHandler(MaxUploadSizeExceededException.class)
@@ -79,11 +97,5 @@ public class GlobalExceptionHandler {
                 "An unexpected error occurred. Please try again later.",
                 List.of(ex.getMessage()), request.getRequestURI());
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(body);
-    }
-
-
-    @ExceptionHandler(RuntimeException.class)
-    public ResponseEntity<Map<String,String>> handleRuntimeException(RuntimeException ex){
-        return ResponseEntity.badRequest().body(Map.of("message",ex.getMessage()));
     }
 }

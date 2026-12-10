@@ -93,12 +93,15 @@ function Chat() {
         throw new Error('The API response did not contain a text answer.');
       }
 
+      const sources = Array.isArray(data.data?.sources) ? data.data.sources : [];
+
       setMessages((previous) => [
         ...previous,
         {
           id: Date.now() + 1,
           role: 'assistant',
           content: answer,
+          sources,
           time: new Date().toLocaleTimeString([], {
             hour: '2-digit',
             minute: '2-digit',

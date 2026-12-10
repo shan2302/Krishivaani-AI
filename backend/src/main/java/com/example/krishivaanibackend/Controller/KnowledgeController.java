@@ -1,0 +1,58 @@
+package com.example.krishivaanibackend.Controller;
+
+import com.example.krishivaanibackend.dto.ApiResponse;
+import com.example.krishivaanibackend.dto.KnowledgeSearchResponseDTO;
+import com.example.krishivaanibackend.dto.SourceCitationDTO;
+import com.example.krishivaanibackend.service.KnowledgeService;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
+
+import java.util.List;
+import java.util.Map;
+
+
+@RestController
+@RequestMapping("/api/v1/knowledge")
+public class KnowledgeController {
+    private final KnowledgeService knowledgeService;
+    public KnowledgeController(KnowledgeService knowledgeService) {
+        this.knowledgeService = knowledgeService;
+    }
+
+    @PostMapping(value = "/upload",consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<ApiResponse<Map<String,Object>>> uploadKnowledgeFile(
+            @RequestParam("file") MultipartFile file,
+            @RequestParam(value = "title", required = false)
+            String title,
+            @RequestParam(value = "category", required = false)
+            String category,
+            @RequestParam(value = "source", required = false)
+            String source,
+            @RequestParam(value = "sourceUrl", required = false)
+            String sourceUrl
+    ){
+        KnowledgeService.IngestResult result = knowledgeService.ingestFile(file, title, category, source, sourceUrl);
+        Map<String, Object> payload = Map.of(
+                "documentId", result.document().getId(),
+                "title", result.document().getTitle(),
+                "chunksStored", result.chunksStored()
+        );
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(ApiResponse.ok(payload, "Document ingested into knowledge base."));
+    }
+
+    @GetMapping("/search")
+    public ResponseEntity<ApiResponse<KnowledgeSearchResponseDTO>> searchKnowledge(
+            @RequestParam("query") String query,
+            @RequestParam(value = "topK", defaultValue = "4") int topK,
+            @RequestParam(value = "threshold", defaultValue = "0.3") double threshold
+    ) {
+        List<SourceCitationDTO> citations = knowledgeService.retrieveCitations(query, topK, threshold);
+        KnowledgeSearchResponseDTO response = new KnowledgeSearchResponseDTO(query, citations.size(), citations);
+        return ResponseEntity.ok(ApiResponse.ok(response, "Knowledge search completed."));
+    }
+}
+

@@ -2,14 +2,77 @@
 	"info": {
 		"_postman_id": "1de878d8-da1f-42ea-8524-7476c6c59e13",
 		"name": "KrishiVaani AI",
+		"description": "Complete API collection for KrishiVaani AI (Health, Auth, Questions, AI/RAG, Chat with Citations, Document Upload, Knowledge Ingestion & Search, and Voice Transcription).",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "48486497",
 		"_collection_link": "https://shan2302-1052796.postman.co/workspace/Shantanu-SIngh's-Workspace~a27f1fac-7f7e-4128-8ae7-24a165959ace/collection/48486497-1de878d8-da1f-42ea-8524-7476c6c59e13?action=share&source=collection_link&creator=48486497"
 	},
 	"item": [
 		{
+			"name": "Health",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/health",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "health"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
 			"name": "Authentication",
 			"item": [
+				{
+					"name": "Register",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    if (jsonData.token) {",
+									"        pm.collectionVariables.set(\"jwt_token\", jsonData.token);",
+									"    }",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Shantanu Singh\",\n    \"email\": \"test1@example.com\",\n    \"password\": \"password123\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "register"]
+						}
+					},
+					"response": []
+				},
 				{
 					"name": "Login",
 					"event": [
@@ -18,16 +81,14 @@
 							"script": {
 								"exec": [
 									"if (pm.response.code === 200) {",
-									"       var jsonData = pm.response.json();",
-									"       if(jsonData.token) {",
-									"           pm.collectionVariables.set(\"jwt_token\", jsonData.token);",
-									"           console.log(\"Token saved: \" + jsonData.token);",
-									"       }",
+									"    var jsonData = pm.response.json();",
+									"    if (jsonData.token) {",
+									"        pm.collectionVariables.set(\"jwt_token\", jsonData.token);",
+									"        console.log(\"Token saved: \" + jsonData.token);",
+									"    }",
 									"}"
 								],
-								"type": "text/javascript",
-								"packages": {},
-								"requests": {}
+								"type": "text/javascript"
 							}
 						}
 					],
@@ -48,13 +109,282 @@
 						},
 						"url": {
 							"raw": "{{base_url}}/api/auth/login",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"auth",
-								"login"
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "login"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Questions (Protected)",
+			"item": [
+				{
+					"name": "Submit Question",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"What is the best fertilizer schedule for wheat?\",\n    \"language\": \"en\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/questions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "questions"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Questions",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/questions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "questions"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Question By ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/questions/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "questions", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Update Question Answer",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "PATCH",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"answer\": \"Apply 120 kg N, 60 kg P2O5, and 40 kg K2O per hectare.\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/questions/1/answer",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "questions", "1", "answer"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Question",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/questions/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "questions", "1"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "AI & Chat",
+			"item": [
+				{
+					"name": "AI Ingest Seed Documents",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/ai/ingest",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "ai", "ingest"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "AI Ask (RAG)",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"How do I control wheat rust disease?\",\n    \"language\": \"en\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/ai/ask",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "ai", "ask"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Chat Send Message (with Citations)",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"How do I control wheat rust?\",\n    \"language\": \"en\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/chat/message",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "chat", "message"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Chat History",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/chat/history",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "chat", "history"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Chat History By ID",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/chat/history/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "chat", "history", "1"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Delete Chat Message",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/chat/history/1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "chat", "history", "1"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Documents & Knowledge (Protected)",
+			"item": [
+				{
+					"name": "Upload Document (JSON)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Tomato Early Blight Management\",\n    \"content\": \"Early blight caused by Alternaria solani can be managed by spraying Mancozeb 75 WP at 2 g/litre at 10-day intervals.\",\n    \"category\": \"pest-control\",\n    \"source\": \"ICAR Horticulture Advisory\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/documents/upload",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "documents", "upload"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Upload Knowledge File (Multipart PDF/TXT)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "file", "type": "file", "src": [] },
+								{ "key": "title", "value": "ICAR Wheat Guide", "type": "text" },
+								{ "key": "category", "value": "pest-control", "type": "text" },
+								{ "key": "source", "value": "ICAR Portal", "type": "text" },
+								{ "key": "sourceUrl", "value": "https://icar.org.in", "type": "text" }
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/knowledge/upload",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "knowledge", "upload"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Search Knowledge Base",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/knowledge/search?query=wheat rust&topK=4&threshold=0.3",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "knowledge", "search"],
+							"query": [
+								{ "key": "query", "value": "wheat rust" },
+								{ "key": "topK", "value": "4" },
+								{ "key": "threshold", "value": "0.3" }
 							]
 						}
 					},
@@ -63,33 +393,28 @@
 			]
 		},
 		{
-			"name": "Protected Endpoints",
+			"name": "Voice (Protected)",
 			"item": [
 				{
-					"name": "Get Questions",
+					"name": "Transcribe Audio",
 					"request": {
 						"auth": {
 							"type": "bearer",
-							"bearer": [
-								{
-									"key": "token",
-									"value": "{{jwt_token}}",
-									"type": "string"
-								}
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "audio", "type": "file", "src": [] },
+								{ "key": "language", "value": "hi", "type": "text" }
 							]
 						},
-						"method": "GET",
-						"header": [],
 						"url": {
-							"raw": "{{base_url}}/api/v1/questions",
-							"host": [
-								"{{base_url}}"
-							],
-							"path": [
-								"api",
-								"v1",
-								"questions"
-							]
+							"raw": "{{base_url}}/api/v1/voice/transcribe",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "voice", "transcribe"]
 						}
 					},
 					"response": []
@@ -100,36 +425,15 @@
 	"event": [
 		{
 			"listen": "prerequest",
-			"script": {
-				"type": "text/javascript",
-				"packages": {},
-				"requests": {},
-				"exec": [
-					""
-				]
-			}
+			"script": { "type": "text/javascript", "exec": [""] }
 		},
 		{
 			"listen": "test",
-			"script": {
-				"type": "text/javascript",
-				"packages": {},
-				"requests": {},
-				"exec": [
-					""
-				]
-			}
+			"script": { "type": "text/javascript", "exec": [""] }
 		}
 	],
 	"variable": [
-		{
-			"key": "base_url",
-			"value": ""
-		},
-		{
-			"key": "jwt_token",
-			"value": "",
-			"type": "default"
-		}
+		{ "key": "base_url", "value": "http://localhost:8080" },
+		{ "key": "jwt_token", "value": "", "type": "default" }
 	]
 }

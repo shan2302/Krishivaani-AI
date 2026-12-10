@@ -3,6 +3,7 @@ package com.example.krishivaanibackend.dto;
 import com.example.krishivaanibackend.entity.Question;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 public class ChatResponseDTO {
 
@@ -12,6 +13,7 @@ public class ChatResponseDTO {
     private String answer;
     private LocalDateTime createdAt;
     private LocalDateTime updatedAt;
+    private List<SourceCitationDTO> sources = List.of();
 
     public ChatResponseDTO() {}
 
@@ -23,6 +25,12 @@ public class ChatResponseDTO {
         dto.answer = question.getAnswer();
         dto.createdAt = question.getCreatedAt();
         dto.updatedAt = question.getUpdatedAt();
+        return dto;
+    }
+
+    public static ChatResponseDTO from(Question question, List<SourceCitationDTO> sources) {
+        ChatResponseDTO dto = from(question);
+        dto.sources = sources != null ? sources : List.of();
         return dto;
     }
 
@@ -45,4 +53,5 @@ public class ChatResponseDTO {
     public String getAnswer() { return answer; }
     public LocalDateTime getCreatedAt() { return createdAt; }
     public LocalDateTime getUpdatedAt() { return updatedAt; }
+    public List<SourceCitationDTO> getSources() { return sources; }
 }

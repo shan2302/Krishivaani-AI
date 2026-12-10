@@ -1,5 +1,4 @@
-import React from 'react';
-
+import SourceList from './SourceList';
 function renderInline(text) {
   if (!text) return null;
   // Match **bold** tokens
@@ -44,7 +43,7 @@ function formatMessage(content) {
 
     // Bullet Points
     if (trimmed.startsWith('• ') || trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-      const bulletText = trimmed.replace(/^[•\-\*]\s*/, '');
+      const bulletText = trimmed.replace(/^[•\-*]\s*/, '');
       return (
         <div key={index} style={{ display: 'flex', gap: '8px', margin: '4px 0 4px 6px' }}>
           <span>•</span>
@@ -78,6 +77,7 @@ function formatMessage(content) {
   });
 }
 
+
 function Message({ message }) {
   const isUser = message.role === 'user';
 
@@ -96,6 +96,8 @@ function Message({ message }) {
           {formatMessage(message.content)}
         </div>
 
+        {!isUser && <SourceList sources={message.sources} />}
+
         {message.time && (
           <small className="message-time">{message.time}</small>
         )}
@@ -105,3 +107,4 @@ function Message({ message }) {
 }
 
 export default Message;
+
