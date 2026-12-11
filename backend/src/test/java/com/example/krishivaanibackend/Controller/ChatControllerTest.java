@@ -2,8 +2,11 @@ package com.example.krishivaanibackend.Controller;
 
 import com.example.krishivaanibackend.config.JwtAuthenicationFilter;
 import com.example.krishivaanibackend.dto.ChatRequestDTO;
+import com.example.krishivaanibackend.dto.SourceCitationDTO;
+import com.example.krishivaanibackend.entity.ChatHistory;
 import com.example.krishivaanibackend.entity.Question;
 import com.example.krishivaanibackend.exception.GlobalExceptionHandler;
+import com.example.krishivaanibackend.service.ChatHistoryService;
 import com.example.krishivaanibackend.service.JwtService;
 import com.example.krishivaanibackend.service.QuestionService;
 import com.example.krishivaanibackend.service.RagService;
@@ -18,6 +21,7 @@ import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import org.springframework.web.client.RestClientException;
 
 import java.util.List;
 import java.util.Optional;
@@ -42,6 +46,9 @@ public class ChatControllerTest {
 
     @MockitoBean
     private RagService ragService;
+
+    @MockitoBean
+    private ChatHistoryService chatHistoryService;
 
     @MockitoBean
     private JwtAuthenicationFilter jwtAuthenicationFilter;
@@ -177,5 +184,75 @@ public class ChatControllerTest {
 
         verify(questionService, times(1)).exists(999L);
         verify(questionService, never()).deleteQuestion(anyLong());
+    }
+    @Test
+    @DisplayName("POST /api/v1/chat/message - Returns RAG source citations")
+    void testSendMessage_IncludesSources() throws Exception {
+        SourceCitationDTO citation = new SourceCitationDTO();
+        citation.setTitle("Wheat Rust Control");
+        citation.setSource("ICAR");
+        citation.setChunkId("1-chunk-0");
+
+        when(questionService.submitQuestion(anyString(), anyString())).thenReturn(sampleQuestion);
+        when(ragService.answerWithCitations(anyString(), anyString()))
+                .thenReturn(new RagService.RagAnswerResult("Spray Propiconazole.", List.of(citation)));
+        when(questionService.updateAnswer(any(), anyString())).thenReturn(sampleQuestion);
+
+        mockMvc.perform(post("/api/v1/chat/message")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new ChatRequestDTO("Wheat rust treatment?", "en"))))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.sources[0].title").value("Wheat Rust Control"))
+                .andExpect(jsonPath("$.data.sources[0].chunkId").value("1-chunk-0"));
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/chat/history/abc - Non-numeric ID returns 400")
+    void testGetMessageById_InvalidIdType_Returns400() throws Exception {
+        mockMvc.perform(get("/api/v1/chat/history/abc"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
+    @DisplayName("POST /api/v1/chat/message - Unsupported language returns 400 Bad Request")
+    void testSendMessage_UnsupportedLanguage_Returns400() throws Exception {
+        ChatRequestDTO request = new ChatRequestDTO("What is the seed rate for wheat?", "fr");
+
+        mockMvc.perform(post("/api/v1/chat/message")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(request)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+
+        verifyNoInteractions(questionService, ragService, chatHistoryService);
+    }
+
+    @Test
+    @DisplayName("GET /api/v1/chat/history/sessions/{sessionId} - Returns session history")
+    void testGetSessionHistory_ReturnsEntries() throws Exception {
+        ChatHistory entry = new ChatHistory("farmer@kv.in", "sess-42", "Wheat?", "Irrigate.", "en");
+        when(chatHistoryService.loadForSession("sess-42")).thenReturn(List.of(entry));
+
+        mockMvc.perform(get("/api/v1/chat/history/sessions/sess-42"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true))
+                .andExpect(jsonPath("$.data[0].sessionId").value("sess-42"));
+    }
+
+    @Test
+    @DisplayName("POST /api/v1/chat/message - Upstream AI invalid key returns 503 without saving orphan row")
+    void testSendMessage_UpstreamAiFailure_Returns503AndSkipsDbSave() throws Exception {
+        when(ragService.answerWithCitations(anyString(), anyString()))
+                .thenThrow(new RestClientException("401 Unauthorized: invalid_api_key"));
+
+        mockMvc.perform(post("/api/v1/chat/message")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(new ChatRequestDTO("Wheat rust treatment?", "en"))))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.status").value(503))
+                .andExpect(jsonPath("$.details").isEmpty());
+
+        verifyNoInteractions(questionService, chatHistoryService);
     }
 }

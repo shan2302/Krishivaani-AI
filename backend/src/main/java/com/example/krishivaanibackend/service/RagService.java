@@ -4,11 +4,12 @@ import com.example.krishivaanibackend.dto.SourceCitationDTO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import org.springframework.ai.document.Document;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -21,10 +22,21 @@ public class RagService {
 
     private final VectorStore vectorStore;
     private final ChatClient chatClient;
+    private final LanguageDetectionService languageDetectionService;
 
     public RagService(VectorStore vectorStore, ChatClient chatClient) {
+        this(vectorStore, chatClient, new LanguageDetectionService());
+    }
+
+    @Autowired
+    public RagService(
+            VectorStore vectorStore,
+            ChatClient chatClient,
+            LanguageDetectionService languageDetectionService
+    ) {
         this.vectorStore = vectorStore;
         this.chatClient = chatClient;
+        this.languageDetectionService = languageDetectionService;
     }
 
     public record RagAnswerResult(String answer, List<SourceCitationDTO> sources) {}
@@ -34,8 +46,10 @@ public class RagService {
     }
 
     public RagAnswerResult answerWithCitations(String query, String language) {
-        // 1. Retrieve similar documents
-        List<Document> docs = retrieveSimilarDocuments(query);
+        String resolvedLang = languageDetectionService.detect(query, language);
+
+        // 1. Retrieve similar documents (language-filtered with cross-lingual fallback)
+        List<Document> docs = retrieveSimilarDocuments(query, resolvedLang);
 
         // 2. Map retrieved documents to source citations
         List<SourceCitationDTO> citations = docs.stream()
@@ -43,36 +57,54 @@ public class RagService {
                 .toList();
 
         // 3. Build prompt and call LLM
-        String answer = generateAnswerFromDocs(query, language, docs);
+        String answer = generateAnswerFromDocs(query, resolvedLang, docs);
         return new RagAnswerResult(answer, citations);
     }
 
-    private List<Document> retrieveSimilarDocuments(String query) {
-        List<Document> docs = vectorStore.similaritySearch(
-                SearchRequest.builder()
-                        .query(query)
-                        .topK(TOP_K)
-                        .similarityThreshold(SIMILARITY_THRESHOLD)
-                        .build()
-        );
-        if (docs == null) {
+    private List<Document> retrieveSimilarDocuments(String query, String resolvedLang) {
+        String safeLang = resolvedLang != null ? resolvedLang.replace("'", "") : "en";
+        List<Document> docs = List.of();
+        try {
+            SearchRequest filtered = SearchRequest.builder()
+                    .query(query)
+                    .topK(TOP_K)
+                    .similarityThreshold(SIMILARITY_THRESHOLD)
+                    .filterExpression("language == '" + safeLang + "'")
+                    .build();
+
+            docs = vectorStore.similaritySearch(filtered);
+            if (docs == null || docs.isEmpty()) {
+                // Cross-lingual fallback using multilingual Gemini embeddings
+                docs = vectorStore.similaritySearch(
+                        SearchRequest.builder()
+                                .query(query)
+                                .topK(TOP_K)
+                                .similarityThreshold(SIMILARITY_THRESHOLD)
+                                .build()
+                );
+            }
+            if (docs == null) {
+                docs = List.of();
+            }
+        } catch (Exception ex) {
+            log.warn("Vector retrieval unavailable for query='{}': {}", query, ex.getMessage());
             docs = List.of();
         }
-        log.info("RAG retrieval: query='{}', docs_found={}", query, docs.size());
+        log.info("RAG retrieval: query='{}', lang='{}', docs_found={}", query, safeLang, docs.size());
         for (Document doc : docs) {
             log.info("Retrieved document: title='{}', score={}", doc.getMetadata().get("title"), doc.getScore());
         }
         return docs;
     }
 
-    private String generateAnswerFromDocs(String query, String language, List<Document> docs) {
+    private String generateAnswerFromDocs(String query, String resolvedLang, List<Document> docs) {
         // 2. Build context string
         String context = docs.isEmpty() ? "" :
                 docs.stream().map(d -> "* " + d.getText())
                         .collect(Collectors.joining("\n\n"));
 
         // 3. Language Instruction
-        String langInstruction = resolveLanguageInstruction(query, language);
+        String langInstruction = languageDetectionService.instructionFor(resolvedLang);
 
         // 4. Build augmented prompt
         String contextBlock = docs.isEmpty()
@@ -105,23 +137,5 @@ public class RagService {
             return "KrishiVaani AI was unable to generate a answer. Please rephrase your question or try again later.";
         }
         return response.trim();
-    }
-
-    private String resolveLanguageInstruction(String query, String language){
-        String target = language != null ? language.toLowerCase().trim() : "en";
-        if(query !=null && query.codePoints().anyMatch(
-                cp -> Character.UnicodeBlock.of(cp) == Character.UnicodeBlock.DEVANAGARI
-        ))
-            target  = "hi";
-        else if(query !=null && query.codePoints().anyMatch(
-                cp -> Character.UnicodeBlock.of(cp) == Character.UnicodeBlock.KANNADA
-        ))
-            target = "kn";
-
-        return switch (target){
-            case "hi" -> "कृपया अपना संपूर्ण उत्तर केवल और केवल सरल, स्पष्ट हिंदी (देवनागरी लिपि) में दें।";
-            case "kn" -> "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಸಂಪೂರ್ಣ ಉತ್ತರವನ್ನು ಸರಳ ಕನ್ನಡದಲ್ಲಿ ನೀಡಿ.";
-            default -> "Please provide your complete answer in simple, clear English.";
-        };
     }
 }

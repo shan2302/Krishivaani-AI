@@ -4,15 +4,19 @@ package com.example.krishivaanibackend.Controller;
 import com.example.krishivaanibackend.dto.ApiResponse;
 import com.example.krishivaanibackend.dto.ChatRequestDTO;
 import com.example.krishivaanibackend.dto.ChatResponseDTO;
+import com.example.krishivaanibackend.entity.ChatHistory;
 import com.example.krishivaanibackend.entity.Question;
 import com.example.krishivaanibackend.exception.ResourceNotFoundException;
+import com.example.krishivaanibackend.service.ChatHistoryService;
 import com.example.krishivaanibackend.service.QuestionService;
 import com.example.krishivaanibackend.service.RagService;
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -25,10 +29,21 @@ public class ChatController {
 
     private final QuestionService questionService;
     private final RagService ragService;
+    private final ChatHistoryService chatHistoryService;
 
     public ChatController(QuestionService questionService, RagService ragService) {
+        this(questionService, ragService, null);
+    }
+
+    @Autowired
+    public ChatController(
+            QuestionService questionService,
+            RagService ragService,
+            ChatHistoryService chatHistoryService
+    ) {
         this.questionService = questionService;
         this.ragService = ragService;
+        this.chatHistoryService = chatHistoryService;
     }
     /**
      * POST /api/v1/chat/message
@@ -42,27 +57,38 @@ public class ChatController {
      */
     @PostMapping({"","/message"})
     public ResponseEntity<ApiResponse<ChatResponseDTO>> sendMessage(
-            @Valid @RequestBody ChatRequestDTO request
+            @Valid @RequestBody ChatRequestDTO request,
+            Authentication authentication
             ){
         log.info("Received chat message in language [{}]: {}", request.getLanguage(), request.getContent());
 
-//        1. Save question in DB
-        Question saved = questionService.submitQuestion(
-                request.getContent(),
-                request.getLanguage()
-        );
-
-//        2. Execute RAG pipeline (Retrieval -> Augmentation -> LLM generation + citations)
+//        1. Execute RAG pipeline first so failed AI calls do not leave orphaned unanswered DB rows
         RagService.RagAnswerResult ragResult = ragService.answerWithCitations(
                 request.getContent(),
                 request.getLanguage()
         );
 
-//        3. Persist the AI-generated answer
+//        2. Save question & AI-generated answer in DB
+        Question saved = questionService.submitQuestion(
+                request.getContent(),
+                request.getLanguage()
+        );
         Question updated = questionService.updateAnswer(
                 saved.getId(),
                 ragResult.answer()
         );
+
+//        3b. Persist to chat_history table for user/session history
+        if (chatHistoryService != null) {
+            String userEmail = authentication != null ? authentication.getName() : null;
+            chatHistoryService.saveEntry(
+                    userEmail,
+                    request.getSessionId(),
+                    request.getContent(),
+                    ragResult.answer(),
+                    request.getLanguage()
+            );
+        }
 
 //        4. Return structured API response
         return ResponseEntity
@@ -97,6 +123,18 @@ public class ChatController {
         Question q = questionService.getQuestionById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Chat message",id));
         return ResponseEntity.ok(ApiResponse.ok(ChatResponseDTO.from(q), "Chat message retrieved successfully"));
+    }
+
+    /**
+     * GET /api/v1/chat/history/sessions/{sessionId}
+     * Retrieves persisted chat_history rows for a given session ID.
+     */
+    @GetMapping("/history/sessions/{sessionId}")
+    public ResponseEntity<ApiResponse<List<ChatHistory>>> getSessionHistory(@PathVariable String sessionId) {
+        List<ChatHistory> entries = chatHistoryService != null
+                ? chatHistoryService.loadForSession(sessionId)
+                : List.of();
+        return ResponseEntity.ok(ApiResponse.ok(entries, "Session chat history retrieved successfully"));
     }
 
     /**

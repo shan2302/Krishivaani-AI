@@ -3,6 +3,10 @@ target/
 *.jar
 .git
 .gitignore
+.env
+.env.*
+!.env.example
+*.local.properties
 *.md
 .idea/
 *.iml

@@ -115,4 +115,43 @@ class RagServiceTest {
 
         assertThat(answer).contains("unable to generate a answer");
     }
+
+    @Test
+    void answerWithCitations_whenLanguageFilteredEmpty_fallsBackToCrossLingualSearch() {
+        Document englishDoc = Document.builder()
+                .id("doc-1")
+                .text("Wheat rust is controlled by Propiconazole 25 EC.")
+                .metadata(Map.of("title", "Wheat Rust Control", "source", "ICAR"))
+                .score(0.86)
+                .build();
+
+        when(vectorStore.similaritySearch(any(SearchRequest.class)))
+                .thenReturn(List.of())
+                .thenReturn(List.of(englishDoc));
+
+        mockChatClientFlow("प्रोपिकोनाज़ोल 25 EC का छिड़काव करें।");
+
+        RagService.RagAnswerResult result = ragService.answerWithCitations("गेहूं के रतुआ का इलाज?", "hi");
+
+        assertThat(result.answer()).contains("प्रोपिकोनाज़ोल");
+        assertThat(result.sources()).hasSize(1);
+        assertThat(result.sources().get(0).getTitle()).isEqualTo("Wheat Rust Control");
+
+        ArgumentCaptor<SearchRequest> searchCaptor = ArgumentCaptor.forClass(SearchRequest.class);
+        verify(vectorStore, times(2)).similaritySearch(searchCaptor.capture());
+        assertThat(searchCaptor.getAllValues().get(0).getFilterExpression()).isNotNull();
+        assertThat(searchCaptor.getAllValues().get(1).getFilterExpression()).isNull();
+    }
+
+    @Test
+    void answerWithCitations_whenVectorStoreThrows_fallsBackToGeneralLlmAnswer() {
+        when(vectorStore.similaritySearch(any(SearchRequest.class)))
+                .thenThrow(new RuntimeException("400: Please pass a valid API key"));
+        mockChatClientFlow("General wheat rust advice.");
+
+        RagService.RagAnswerResult result = ragService.answerWithCitations("How to treat wheat rust?", "en");
+
+        assertThat(result.answer()).isEqualTo("General wheat rust advice.");
+        assertThat(result.sources()).isEmpty();
+    }
 }

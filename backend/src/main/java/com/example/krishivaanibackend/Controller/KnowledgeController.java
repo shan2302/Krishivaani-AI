@@ -10,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -35,11 +36,10 @@ public class KnowledgeController {
             String sourceUrl
     ){
         KnowledgeService.IngestResult result = knowledgeService.ingestFile(file, title, category, source, sourceUrl);
-        Map<String, Object> payload = Map.of(
-                "documentId", result.document().getId(),
-                "title", result.document().getTitle(),
-                "chunksStored", result.chunksStored()
-        );
+        Map<String, Object> payload = new LinkedHashMap<>();
+        payload.put("documentId", result.document().getId());
+        payload.put("title", result.document().getTitle());
+        payload.put("chunksStored", result.chunksStored());
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(ApiResponse.ok(payload, "Document ingested into knowledge base."));
     }

@@ -5,7 +5,6 @@ import com.example.krishivaanibackend.dto.ApiResponse;
 import com.example.krishivaanibackend.dto.QuestionRequestDTO;
 import com.example.krishivaanibackend.dto.QuestionResponseDTO;
 import com.example.krishivaanibackend.entity.Question;
-import com.example.krishivaanibackend.service.AIService;
 import com.example.krishivaanibackend.service.EmbeddingService;
 import com.example.krishivaanibackend.service.QuestionService;
 
@@ -22,15 +21,14 @@ import org.springframework.web.bind.annotation.*;
 public class AiController {
 
     private final QuestionService questionService;
-    private final AIService aiService;
     private final RagService ragService;
     private final EmbeddingService embeddingService;
 
     public AiController(
             QuestionService questionService,
-            AIService aiService, RagService ragService, EmbeddingService embeddingService) {
+            RagService ragService,
+            EmbeddingService embeddingService) {
         this.questionService = questionService;
-        this.aiService = aiService;
         this.ragService = ragService;
         this.embeddingService = embeddingService;
     }

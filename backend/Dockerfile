@@ -1,16 +1,16 @@
 # ----------Stage 1: Build the application ---------
-FROM eclipse-temurin:21-jdk-alpine AS builder
+FROM maven:3.9-eclipse-temurin-21-alpine AS builder
 WORKDIR /app
 
-# Copy Maven wrapper and pom.xml first ( layer cache - only re-downloads deps if pom changes )
-COPY .mvn/ .mvn/
-COPY mvnw pom.xml ./
+# Copy pom.xml first ( layer cache - only re-downloads deps if pom changes )
+COPY pom.xml ./
 
-RUN ./mvnw dependency:go-offline -q
+RUN mvn dependency:go-offline -B -q
 
 # Copy source and build ( skip tests - tests run in CI, not in Docker build )
 COPY src ./src
-RUN ./mvnw package -DskipTests -q
+ENV MAVEN_OPTS="-Djava.net.preferIPv4Stack=true"
+RUN mvn package -DskipTests -B -q
 
 # ----------Stage 2: Run the application ---------
 FROM eclipse-temurin:21-jre-alpine

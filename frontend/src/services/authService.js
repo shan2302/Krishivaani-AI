@@ -1,4 +1,6 @@
-const API_BASE = 'http://localhost:8080/api/auth';
+const BASE_URL =
+    import.meta.env.VITE_API_BASE_URL?.replace(/\/+$/, '') || 'http://localhost:8080';
+const API_BASE = `${BASE_URL}/api/auth`;
 
 export async function loginUser(email, password) {
     const res = await fetch(`${API_BASE}/login`, {
@@ -6,7 +8,7 @@ export async function loginUser(email, password) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
     });
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.message || 'Login failed');
     return data; // { token, name, email, message }
 }
@@ -17,7 +19,7 @@ export async function registerUser(name, email, password) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, email, password }),
     });
-    const data = await res.json();
+    const data = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error(data.message || 'Registration failed');
     return data;
 }

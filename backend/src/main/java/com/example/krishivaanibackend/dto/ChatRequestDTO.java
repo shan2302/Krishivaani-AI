@@ -1,6 +1,7 @@
 package com.example.krishivaanibackend.dto;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public class ChatRequestDTO {
@@ -11,7 +12,11 @@ public class ChatRequestDTO {
     private String content;
 
     @Size(max=10,message = "Language code must not exceed 10 characters")
+    @Pattern(regexp = "^(en|hi|kn)$", message = "Language must be one of: en, hi, kn")
     private String language = "en"; // default to English
+
+    @Size(max = 64, message = "Session ID must not exceed 64 characters")
+    private String sessionId;
 
     public ChatRequestDTO() {}
 
@@ -34,5 +39,13 @@ public class ChatRequestDTO {
 
     public void setLanguage(String language) {
         this.language = language;
+    }
+
+    public String getSessionId() {
+        return sessionId;
+    }
+
+    public void setSessionId(String sessionId) {
+        this.sessionId = sessionId;
     }
 }

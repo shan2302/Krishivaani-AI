@@ -2,7 +2,7 @@
 	"info": {
 		"_postman_id": "1de878d8-da1f-42ea-8524-7476c6c59e13",
 		"name": "KrishiVaani AI",
-		"description": "Complete API collection for KrishiVaani AI (Health, Auth, Questions, AI/RAG, Chat with Citations, Document Upload, Knowledge Ingestion & Search, and Voice Transcription).",
+		"description": "Complete API & Regression collection for KrishiVaani AI (Health, Auth + negative tests, Questions, AI/RAG, Chat with Citations, Document & Knowledge Upload/Search, Voice, and Research Experiments).",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "48486497",
 		"_collection_link": "https://shan2302-1052796.postman.co/workspace/Shantanu-SIngh's-Workspace~a27f1fac-7f7e-4128-8ae7-24a165959ace/collection/48486497-1de878d8-da1f-42ea-8524-7476c6c59e13?action=share&source=collection_link&creator=48486497"
@@ -13,10 +13,20 @@
 			"item": [
 				{
 					"name": "Health Check",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Status is 200', () => pm.response.to.have.status(200));",
+									"pm.test('Status is UP', () => pm.expect(pm.response.json().data.status).to.eql('UP'));"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
-						"auth": {
-							"type": "noauth"
-						},
+						"auth": { "type": "noauth" },
 						"method": "GET",
 						"header": [],
 						"url": {
@@ -51,19 +61,13 @@
 						}
 					],
 					"request": {
-						"auth": {
-							"type": "noauth"
-						},
+						"auth": { "type": "noauth" },
 						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"name\": \"Shantanu Singh\",\n    \"email\": \"test1@example.com\",\n    \"password\": \"password123\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
+							"options": { "raw": { "language": "json" } }
 						},
 						"url": {
 							"raw": "{{base_url}}/api/auth/register",
@@ -80,37 +84,109 @@
 							"listen": "test",
 							"script": {
 								"exec": [
-									"if (pm.response.code === 200) {",
+									"pm.test('Login returns 200 with JWT', () => {",
+									"    pm.response.to.have.status(200);",
 									"    var jsonData = pm.response.json();",
-									"    if (jsonData.token) {",
-									"        pm.collectionVariables.set(\"jwt_token\", jsonData.token);",
-									"        console.log(\"Token saved: \" + jsonData.token);",
-									"    }",
-									"}"
+									"    pm.expect(jsonData.token).to.be.a('string');",
+									"    pm.collectionVariables.set(\"jwt_token\", jsonData.token);",
+									"});"
 								],
 								"type": "text/javascript"
 							}
 						}
 					],
 					"request": {
-						"auth": {
-							"type": "noauth"
-						},
+						"auth": { "type": "noauth" },
 						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"email\": \"test1@example.com\",\n    \"password\": \"password123\"\n}",
-							"options": {
-								"raw": {
-									"language": "json"
-								}
-							}
+							"options": { "raw": { "language": "json" } }
 						},
 						"url": {
 							"raw": "{{base_url}}/api/auth/login",
 							"host": ["{{base_url}}"],
 							"path": ["api", "auth", "login"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Negative - Invalid Register (400)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": ["pm.test('Invalid registration returns 400', () => pm.response.to.have.status(400));"],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"A\",\n    \"email\": \"not-an-email\",\n    \"password\": \"123\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/register",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "register"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Negative - Invalid Login Credentials (400/401/403)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": ["pm.test('Invalid login rejected with 4xx', () => pm.expect(pm.response.code).to.be.within(400, 403));"],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"nonexistent@example.com\",\n    \"password\": \"wrongpass123\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/auth/login",
+							"host": ["{{base_url}}"],
+							"path": ["api", "auth", "login"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Negative - Protected Endpoint Without JWT (401)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": ["pm.test('Missing token returns 401', () => pm.response.to.have.status(401));"],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/questions",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "questions"]
 						}
 					},
 					"response": []
@@ -221,9 +297,12 @@
 			"name": "AI & Chat",
 			"item": [
 				{
-					"name": "AI Ingest Seed Documents",
+					"name": "AI Ingest Seed Documents (ADMIN)",
 					"request": {
-						"auth": { "type": "noauth" },
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
 						"method": "POST",
 						"header": [],
 						"url": {
@@ -255,13 +334,58 @@
 				},
 				{
 					"name": "Chat Send Message (with Citations)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Chat returns 201 with answer and sources', () => {",
+									"    pm.response.to.have.status(201);",
+									"    const body = pm.response.json();",
+									"    pm.expect(body.success).to.eql(true);",
+									"    pm.expect(body.data.answer).to.be.a('string');",
+									"    pm.expect(body.data.sources).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
 						"auth": { "type": "noauth" },
 						"method": "POST",
 						"header": [],
 						"body": {
 							"mode": "raw",
-							"raw": "{\n    \"content\": \"How do I control wheat rust?\",\n    \"language\": \"en\"\n}",
+							"raw": "{\n    \"content\": \"How do I control wheat rust?\",\n    \"language\": \"en\",\n    \"sessionId\": \"postman-session-1\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/chat/message",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "chat", "message"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Negative - Chat Unsupported Language (400)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": ["pm.test('Unsupported language returns 400', () => pm.response.to.have.status(400));"],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"How do I control wheat rust?\",\n    \"language\": \"fr\"\n}",
 							"options": { "raw": { "language": "json" } }
 						},
 						"url": {
@@ -282,6 +406,20 @@
 							"raw": "{{base_url}}/api/v1/chat/history",
 							"host": ["{{base_url}}"],
 							"path": ["api", "v1", "chat", "history"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Chat Session History",
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/chat/history/sessions/postman-session-1",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "chat", "history", "sessions", "postman-session-1"]
 						}
 					},
 					"response": []
@@ -317,10 +455,10 @@
 			]
 		},
 		{
-			"name": "Documents & Knowledge (Protected)",
+			"name": "Documents & Knowledge",
 			"item": [
 				{
-					"name": "Upload Document (JSON)",
+					"name": "Upload Document JSON (ADMIN)",
 					"request": {
 						"auth": {
 							"type": "bearer",
@@ -342,7 +480,7 @@
 					"response": []
 				},
 				{
-					"name": "Upload Knowledge File (Multipart PDF/TXT)",
+					"name": "Upload Knowledge File Multipart (ADMIN)",
 					"request": {
 						"auth": {
 							"type": "bearer",
@@ -371,10 +509,7 @@
 				{
 					"name": "Search Knowledge Base",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
-						},
+						"auth": { "type": "noauth" },
 						"method": "GET",
 						"header": [],
 						"url": {
@@ -393,15 +528,12 @@
 			]
 		},
 		{
-			"name": "Voice (Protected)",
+			"name": "Voice",
 			"item": [
 				{
 					"name": "Transcribe Audio",
 					"request": {
-						"auth": {
-							"type": "bearer",
-							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
-						},
+						"auth": { "type": "noauth" },
 						"method": "POST",
 						"header": [],
 						"body": {
@@ -420,17 +552,99 @@
 					"response": []
 				}
 			]
+		},
+		{
+			"name": "Research Experiments (Protected)",
+			"item": [
+				{
+					"name": "Experiment A - LLM Only",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"How to treat wheat rust?\",\n    \"language\": \"en\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/experiments/llm-only",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "experiments", "llm-only"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Experiment B - English RAG",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"How to treat wheat rust?\",\n    \"language\": \"en\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/experiments/rag",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "experiments", "rag"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Experiment C - Multilingual RAG",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"गेहूं के रतुआ का इलाज कैसे करें?\",\n    \"language\": \"hi\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/experiments/multilingual-rag",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "experiments", "multilingual-rag"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Experiment Logs",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/experiments/logs",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "experiments", "logs"]
+						}
+					},
+					"response": []
+				}
+			]
 		}
 	],
 	"event": [
-		{
-			"listen": "prerequest",
-			"script": { "type": "text/javascript", "exec": [""] }
-		},
-		{
-			"listen": "test",
-			"script": { "type": "text/javascript", "exec": [""] }
-		}
+		{ "listen": "prerequest", "script": { "type": "text/javascript", "exec": [""] } },
+		{ "listen": "test", "script": { "type": "text/javascript", "exec": [""] } }
 	],
 	"variable": [
 		{ "key": "base_url", "value": "http://localhost:8080" },

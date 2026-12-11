@@ -9,6 +9,7 @@ public class SourceCitationDTO {
     private String title;
     private String source;
     private String category;
+    private String language;
     private Integer page;
     private String chunkId;
     private String sourceUrl;
@@ -23,6 +24,7 @@ public class SourceCitationDTO {
         dto.title = metaString(meta, "title", "Agricultural Reference");
         dto.source = metaString(meta, "source", "KrishiVaani Knowledge Base");
         dto.category = metaString(meta, "category", "general");
+        dto.language = metaString(meta, "language", null);
         dto.page = metaInteger(meta, "page");
         dto.chunkId = metaString(meta, "chunkId", doc.getId());
         dto.sourceUrl = metaString(meta, "sourceUrl", null);
@@ -62,6 +64,8 @@ public class SourceCitationDTO {
     public void setSource(String source) { this.source = source; }
     public String getCategory() { return category; }
     public void setCategory(String category) { this.category = category; }
+    public String getLanguage() { return language; }
+    public void setLanguage(String language) { this.language = language; }
     public Integer getPage() { return page; }
     public void setPage(Integer page) { this.page = page; }
     public String getChunkId() { return chunkId; }

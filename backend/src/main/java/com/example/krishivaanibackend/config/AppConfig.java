@@ -6,11 +6,13 @@ import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.dao.DaoAuthenticationProvider;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import com.example.krishivaanibackend.repository.UserRepository;
 
-import java.util.Collections;
+import java.util.List;
 
 @Configuration
 public class AppConfig {
@@ -23,13 +25,18 @@ public class AppConfig {
 
     @Bean
     public UserDetailsService userDetailsService() {
-        return  username -> userRepository.findByEmail(username)
-                .map(user -> org.springframework.security.core.userdetails.User.builder()
-                        .username(user.getEmail())
-                        .password(user.getPassword())
-                        .authorities(Collections.emptyList())
-                        .build())
-                .orElseThrow(() -> new RuntimeException("User not found"));
+        return username -> userRepository.findByEmail(username)
+                .map(user -> {
+                    String role = (user.getRole() != null && !user.getRole().isBlank())
+                            ? user.getRole().trim().toUpperCase()
+                            : "USER";
+                    return org.springframework.security.core.userdetails.User.builder()
+                            .username(user.getEmail())
+                            .password(user.getPassword())
+                            .authorities(List.of(new SimpleGrantedAuthority("ROLE_" + role)))
+                            .build();
+                })
+                .orElseThrow(() -> new UsernameNotFoundException("User not found"));
     }
 
     @Bean
