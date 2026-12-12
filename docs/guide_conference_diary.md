@@ -275,3 +275,55 @@ RAG-based approaches.
 - Continue backend and RAG implementation.
 - Evaluate the selected speech technologies through practical testing.
 - Maintain the conference diary with subsequent review and meeting updates.
+
+---
+
+## Week 3 / Review 2 Preparation & Progress Log (Vedh)
+
+### Review Details
+
+- **Review:** Review 2 (RAG Prototype & Frontend Integration)
+- **Student:** Vedh Nayak K
+- **Project:** KrishiVaani-AI
+- **Date:** [To be filled during official Review 2]
+- **Mode:** [Offline / Online]
+- **Guide:** Dr Surbhi Agrawal
+
+### Work Completed by Vedh (Weeks 2–4)
+
+- Built responsive React layout with Bootstrap 5 (`LoginPage.jsx`, `RegisterPage.jsx`, `AuthLayout.jsx`) and React Router protected routes (`KV-035`).
+- Implemented the Chat UI with Markdown message rendering, loading spinner, and error-retry states (`KV-060`, `KV-062`).
+- Documented and verified local Qwen3 8B + Ollama + Spring AI configuration (`KV-064`, `KV-065`).
+- Verified multilingual frontend components: conversation history sidebar/panel (`KV-084`), `SourceCard`/`SourceList` citations (`KV-085`), mobile/tablet responsive drawer (`KV-086`), and Devanagari/Kannada Noto Sans typography + `dir="auto"` rendering (`KV-110`).
+- Expanded Postman regression suite (`postman/KrishiVaani AI.postman_collection.json`) with automated `pm.test` assertions for Chat/Query, Knowledge Citations, and Hindi/Kannada endpoints (`KV-067`, `KV-082`, `KV-111`).
+
+### Action Items / Guide Feedback
+
+- [ ] [Record official Review 2 feedback and date after team presentation (`KV-088`)]
+
+---
+
+## Week 5–7 / Review 3 & Evaluation Progress Log (Vedh)
+
+### Review Details
+
+- **Review:** Review 3 (Complete MVP, Multilingual & Voice Pipeline)
+- **Student:** Vedh Nayak K
+- **Project:** KrishiVaani-AI
+- **Date:** [To be filled during official Review 3]
+- **Mode:** [Offline / Online]
+- **Guide:** Dr Surbhi Agrawal
+
+### Work Completed by Vedh (Weeks 5–7)
+
+- Fixed Whisper STT language routing (`auto` / `en` / `hi` / `kn`) in `SpeechService.java`, `VoiceController.java`, and `chatService.js` (`KV-113`, `KV-120`).
+- Implemented open-source TTS synthesis (`POST /api/v1/voice/tts` supporting Piper, eSpeak-NG, OpenAI-compatible local TTS, and Windows SAPI) (`KV-116`) and end-to-end voice query pipeline (`POST /api/v1/voice/query`: Whisper STT -> Language Detection -> RAG -> Persistence -> TTS) (`KV-118`).
+- Added audio playback controls (`Listen` / `Stop`) to assistant chat messages with Web Speech API fallback (`KV-121`).
+- Built full-stack User Evaluation & Feedback workflow (`/api/v1/feedback` backend + `FeedbackModal.jsx` frontend) to capture accuracy, relevance, language quality, and hallucination observations (`KV-161`).
+- Built Python STT WER/CER evaluator (`research/scripts/evaluate_stt_wer.py`) and experiment hallucination analyzer (`research/scripts/analyze_hallucinations.py`) with unit tests (`KV-158`, `KV-160`).
+- Expanded Postman regression suite with Voice STT/TTS/Pipeline tests, negative error tests (400/401/404), and RBAC authorization tests (403 USER vs ADMIN) (`KV-130`, `KV-143`, `KV-177`).
+
+### Pending Dependencies for Final Review
+
+- [ ] [Record official Review 3 feedback after Nitish's Review 3 presentation (`KV-136`)]
+- [ ] [Update Final Review section after team viva (`KV-195` / `KV-199`) and complete final report metrics once Experiment A/B/C runs (`KV-155`–`KV-157`) conclude]

@@ -2,7 +2,7 @@
 	"info": {
 		"_postman_id": "1de878d8-da1f-42ea-8524-7476c6c59e13",
 		"name": "KrishiVaani AI",
-		"description": "Complete API & Regression collection for KrishiVaani AI (Health, Auth + negative tests, Questions, AI/RAG, Chat with Citations, Document & Knowledge Upload/Search, Voice, and Research Experiments).",
+		"description": "Complete API & Regression collection for KrishiVaani AI (Health, Auth + negative & RBAC tests, Questions, AI/RAG, Multilingual EN/HI/KN Chat with Citations, Document & Knowledge Upload/Search, Voice STT/TTS/Pipeline, Evaluation Feedback, and Research Experiments).",
 		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
 		"_exporter_id": "48486497",
 		"_collection_link": "https://shan2302-1052796.postman.co/workspace/Shantanu-SIngh's-Workspace~a27f1fac-7f7e-4128-8ae7-24a165959ace/collection/48486497-1de878d8-da1f-42ea-8524-7476c6c59e13?action=share&source=collection_link&creator=48486497"
@@ -49,6 +49,9 @@
 							"listen": "test",
 							"script": {
 								"exec": [
+									"pm.test('Register returns 200 or 400 if user already exists', () => {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 400]);",
+									"});",
 									"if (pm.response.code === 200) {",
 									"    var jsonData = pm.response.json();",
 									"    if (jsonData.token) {",
@@ -118,7 +121,10 @@
 						{
 							"listen": "test",
 							"script": {
-								"exec": ["pm.test('Invalid registration returns 400', () => pm.response.to.have.status(400));"],
+								"exec": [
+									"pm.test('Invalid registration returns 400', () => pm.response.to.have.status(400));",
+									"pm.test('Error envelope has details array', () => pm.expect(pm.response.json().details).to.be.an('array'));"
+								],
 								"type": "text/javascript"
 							}
 						}
@@ -141,12 +147,12 @@
 					"response": []
 				},
 				{
-					"name": "Negative - Invalid Login Credentials (400/401/403)",
+					"name": "Negative - Invalid Login Credentials (401)",
 					"event": [
 						{
 							"listen": "test",
 							"script": {
-								"exec": ["pm.test('Invalid login rejected with 4xx', () => pm.expect(pm.response.code).to.be.within(400, 403));"],
+								"exec": ["pm.test('Invalid login rejected with 401', () => pm.response.to.have.status(401));"],
 								"type": "text/javascript"
 							}
 						}
@@ -190,6 +196,91 @@
 						}
 					},
 					"response": []
+				},
+				{
+					"name": "Negative - Role Check USER Accessing ADMIN Ingest (403)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": ["pm.test('Regular USER cannot trigger ADMIN ingest (403)', () => pm.response.to.have.status(403));"],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/ai/ingest",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "ai", "ingest"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Negative - Role Check USER Accessing ADMIN Document Upload (403)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": ["pm.test('Regular USER cannot upload documents (403)', () => pm.response.to.have.status(403));"],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"title\": \"Unauthorized Doc\",\n    \"content\": \"Should be rejected for ROLE_USER\",\n    \"category\": \"soil-health\",\n    \"source\": \"Test\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/documents/upload",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "documents", "upload"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Negative - Feedback Endpoint Without JWT (401)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": ["pm.test('Feedback requires JWT authentication (401)', () => pm.response.to.have.status(401));"],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"Test\",\n    \"answer\": \"Test\",\n    \"accuracyRating\": 5,\n    \"relevanceRating\": 5,\n    \"languageQualityRating\": 5\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/feedback",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "feedback"]
+						}
+					},
+					"response": []
 				}
 			]
 		},
@@ -198,6 +289,22 @@
 			"item": [
 				{
 					"name": "Submit Question",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Submit Question returns 201', () => {",
+									"    pm.response.to.have.status(201);",
+									"    const body = pm.response.json();",
+									"    pm.expect(body.id).to.be.a('number');",
+									"    pm.collectionVariables.set('question_id', body.id);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
 						"auth": {
 							"type": "bearer",
@@ -220,6 +327,20 @@
 				},
 				{
 					"name": "Get Questions",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Get Questions returns 200 array', () => {",
+									"    pm.response.to.have.status(200);",
+									"    pm.expect(pm.response.json()).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
 						"auth": {
 							"type": "bearer",
@@ -245,9 +366,35 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{base_url}}/api/v1/questions/1",
+							"raw": "{{base_url}}/api/v1/questions/{{question_id}}",
 							"host": ["{{base_url}}"],
-							"path": ["api", "v1", "questions", "1"]
+							"path": ["api", "v1", "questions", "{{question_id}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Negative - Get Non-Existent Question (404)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": ["pm.test('Missing question returns 404', () => pm.response.to.have.status(404));"],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/questions/999999",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "questions", "999999"]
 						}
 					},
 					"response": []
@@ -267,9 +414,9 @@
 							"options": { "raw": { "language": "json" } }
 						},
 						"url": {
-							"raw": "{{base_url}}/api/v1/questions/1/answer",
+							"raw": "{{base_url}}/api/v1/questions/{{question_id}}/answer",
 							"host": ["{{base_url}}"],
-							"path": ["api", "v1", "questions", "1", "answer"]
+							"path": ["api", "v1", "questions", "{{question_id}}", "answer"]
 						}
 					},
 					"response": []
@@ -284,9 +431,9 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{base_url}}/api/v1/questions/1",
+							"raw": "{{base_url}}/api/v1/questions/{{question_id}}",
 							"host": ["{{base_url}}"],
-							"path": ["api", "v1", "questions", "1"]
+							"path": ["api", "v1", "questions", "{{question_id}}"]
 						}
 					},
 					"response": []
@@ -301,7 +448,7 @@
 					"request": {
 						"auth": {
 							"type": "bearer",
-							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+							"bearer": [{ "key": "token", "value": "{{admin_jwt_token}}", "type": "string" }]
 						},
 						"method": "POST",
 						"header": [],
@@ -315,6 +462,22 @@
 				},
 				{
 					"name": "AI Ask (RAG)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('AI Ask returns 201 with grounded answer', () => {",
+									"    pm.response.to.have.status(201);",
+									"    const body = pm.response.json();",
+									"    pm.expect(body.success).to.eql(true);",
+									"    pm.expect(body.data.answer).to.be.a('string').and.not.be.empty;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
 						"auth": { "type": "noauth" },
 						"method": "POST",
@@ -333,7 +496,7 @@
 					"response": []
 				},
 				{
-					"name": "Chat Send Message (with Citations)",
+					"name": "Chat Send Message (English with Citations)",
 					"event": [
 						{
 							"listen": "test",
@@ -343,8 +506,9 @@
 									"    pm.response.to.have.status(201);",
 									"    const body = pm.response.json();",
 									"    pm.expect(body.success).to.eql(true);",
-									"    pm.expect(body.data.answer).to.be.a('string');",
+									"    pm.expect(body.data.answer).to.be.a('string').and.not.be.empty;",
 									"    pm.expect(body.data.sources).to.be.an('array');",
+									"    if (body.data.id) pm.collectionVariables.set('chat_message_id', body.data.id);",
 									"});"
 								],
 								"type": "text/javascript"
@@ -358,6 +522,78 @@
 						"body": {
 							"mode": "raw",
 							"raw": "{\n    \"content\": \"How do I control wheat rust?\",\n    \"language\": \"en\",\n    \"sessionId\": \"postman-session-1\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/chat/message",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "chat", "message"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Chat Send Message - Hindi (Devanagari)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Hindi Chat returns 201 with Hindi response', () => {",
+									"    pm.response.to.have.status(201);",
+									"    const body = pm.response.json();",
+									"    pm.expect(body.success).to.eql(true);",
+									"    pm.expect(body.data.language).to.eql('hi');",
+									"    pm.expect(body.data.answer).to.be.a('string').and.not.be.empty;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"गेहूं के रतुआ रोग की रोकथाम कैसे करें?\",\n    \"language\": \"hi\",\n    \"sessionId\": \"postman-session-hi\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/chat/message",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "chat", "message"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Chat Send Message - Kannada",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Kannada Chat returns 201 with Kannada response', () => {",
+									"    pm.response.to.have.status(201);",
+									"    const body = pm.response.json();",
+									"    pm.expect(body.success).to.eql(true);",
+									"    pm.expect(body.data.language).to.eql('kn');",
+									"    pm.expect(body.data.answer).to.be.a('string').and.not.be.empty;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"ಹತ್ತಿ ಬೆಳೆಗೆ ಹನಿ ನೀರಾವರಿ ವೇಳಾಪಟ್ಟಿ ಏನು?\",\n    \"language\": \"kn\",\n    \"sessionId\": \"postman-session-kn\"\n}",
 							"options": { "raw": { "language": "json" } }
 						},
 						"url": {
@@ -397,7 +633,49 @@
 					"response": []
 				},
 				{
+					"name": "Negative - Chat Blank Content (400)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": ["pm.test('Blank message returns 400', () => pm.response.to.have.status(400));"],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"content\": \"\",\n    \"language\": \"en\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/chat/message",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "chat", "message"]
+						}
+					},
+					"response": []
+				},
+				{
 					"name": "Chat History",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Chat history returns 200 array', () => {",
+									"    pm.response.to.have.status(200);",
+									"    pm.expect(pm.response.json().data).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
 						"auth": { "type": "noauth" },
 						"method": "GET",
@@ -412,6 +690,20 @@
 				},
 				{
 					"name": "Chat Session History",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Session history returns 200 array', () => {",
+									"    pm.response.to.have.status(200);",
+									"    pm.expect(pm.response.json().data).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
 						"auth": { "type": "noauth" },
 						"method": "GET",
@@ -431,9 +723,9 @@
 						"method": "GET",
 						"header": [],
 						"url": {
-							"raw": "{{base_url}}/api/v1/chat/history/1",
+							"raw": "{{base_url}}/api/v1/chat/history/{{chat_message_id}}",
 							"host": ["{{base_url}}"],
-							"path": ["api", "v1", "chat", "history", "1"]
+							"path": ["api", "v1", "chat", "history", "{{chat_message_id}}"]
 						}
 					},
 					"response": []
@@ -445,9 +737,9 @@
 						"method": "DELETE",
 						"header": [],
 						"url": {
-							"raw": "{{base_url}}/api/v1/chat/history/1",
+							"raw": "{{base_url}}/api/v1/chat/history/{{chat_message_id}}",
 							"host": ["{{base_url}}"],
-							"path": ["api", "v1", "chat", "history", "1"]
+							"path": ["api", "v1", "chat", "history", "{{chat_message_id}}"]
 						}
 					},
 					"response": []
@@ -462,7 +754,7 @@
 					"request": {
 						"auth": {
 							"type": "bearer",
-							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+							"bearer": [{ "key": "token", "value": "{{admin_jwt_token}}", "type": "string" }]
 						},
 						"method": "POST",
 						"header": [],
@@ -484,7 +776,7 @@
 					"request": {
 						"auth": {
 							"type": "bearer",
-							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+							"bearer": [{ "key": "token", "value": "{{admin_jwt_token}}", "type": "string" }]
 						},
 						"method": "POST",
 						"header": [],
@@ -507,7 +799,24 @@
 					"response": []
 				},
 				{
-					"name": "Search Knowledge Base",
+					"name": "Search Knowledge Base (Source Citations)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Search returns 200 with citations array', () => {",
+									"    pm.response.to.have.status(200);",
+									"    const body = pm.response.json();",
+									"    pm.expect(body.success).to.eql(true);",
+									"    pm.expect(body.data.citations).to.be.an('array');",
+									"    pm.expect(body.data.totalResults).to.be.a('number');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
 						"auth": { "type": "noauth" },
 						"method": "GET",
@@ -531,7 +840,23 @@
 			"name": "Voice",
 			"item": [
 				{
-					"name": "Transcribe Audio",
+					"name": "Transcribe Audio (Whisper STT)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Transcribe returns 200 with transcription', () => {",
+									"    pm.response.to.have.status(200);",
+									"    const body = pm.response.json();",
+									"    pm.expect(body.transcription).to.be.a('string');",
+									"    pm.expect(body.status).to.eql('Success');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
 					"request": {
 						"auth": { "type": "noauth" },
 						"method": "POST",
@@ -540,13 +865,208 @@
 							"mode": "formdata",
 							"formdata": [
 								{ "key": "audio", "type": "file", "src": [] },
-								{ "key": "language", "value": "hi", "type": "text" }
+								{ "key": "language", "value": "en", "type": "text" }
 							]
 						},
 						"url": {
 							"raw": "{{base_url}}/api/v1/voice/transcribe",
 							"host": ["{{base_url}}"],
 							"path": ["api", "v1", "voice", "transcribe"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Synthesize Speech (Open-Source TTS)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('TTS returns 200 audio/wav or 503 if binary not installed', () => {",
+									"    pm.expect(pm.response.code).to.be.oneOf([200, 503]);",
+									"    if (pm.response.code === 200) {",
+									"        pm.expect(pm.response.headers.get('Content-Type')).to.include('audio/');",
+									"    }",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"Apply Propiconazole 25 EC at 1 ml per litre of water for wheat rust control.\",\n    \"language\": \"en\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/voice/tts",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "voice", "tts"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Negative - TTS Blank Text (400)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": ["pm.test('Blank TTS text returns 400', () => pm.response.to.have.status(400));"],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"text\": \"   \",\n    \"language\": \"en\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/voice/tts",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "voice", "tts"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Voice Query End-to-End Pipeline (STT -> RAG -> TTS)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Voice Query returns 201 with transcription, RAG answer, and citations', () => {",
+									"    pm.response.to.have.status(201);",
+									"    const body = pm.response.json();",
+									"    pm.expect(body.success).to.eql(true);",
+									"    pm.expect(body.data.transcription).to.be.a('string');",
+									"    pm.expect(body.data.answer).to.be.a('string').and.not.be.empty;",
+									"    pm.expect(body.data.sources).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": { "type": "noauth" },
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{ "key": "audio", "type": "file", "src": [] },
+								{ "key": "language", "value": "en", "type": "text" },
+								{ "key": "sessionId", "value": "postman-voice-session", "type": "text" },
+								{ "key": "includeAudio", "value": "true", "type": "text" }
+							]
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/voice/query",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "voice", "query"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Evaluation Feedback (Protected)",
+			"item": [
+				{
+					"name": "Submit Evaluation Feedback",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Submit Feedback returns 201', () => {",
+									"    pm.response.to.have.status(201);",
+									"    pm.expect(pm.response.json().success).to.eql(true);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"query\": \"How do I control wheat rust?\",\n    \"answer\": \"Apply Propiconazole 25 EC at 1 ml/litre at flag-leaf stage.\",\n    \"language\": \"en\",\n    \"experimentMode\": \"RAG\",\n    \"accuracyRating\": 5,\n    \"relevanceRating\": 5,\n    \"languageQualityRating\": 5,\n    \"hallucinationObserved\": false,\n    \"comments\": \"Matches ICAR guidance.\"\n}",
+							"options": { "raw": { "language": "json" } }
+						},
+						"url": {
+							"raw": "{{base_url}}/api/v1/feedback",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "feedback"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "List Evaluation Feedback",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/feedback",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "feedback"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Get Evaluation Feedback Summary",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test('Feedback summary returns 200 with hallucination rate', () => {",
+									"    pm.response.to.have.status(200);",
+									"    const data = pm.response.json().data;",
+									"    pm.expect(data.totalResponsesEvaluated).to.be.a('number');",
+									"    pm.expect(data.hallucinationRatePercent).to.be.a('number');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [{ "key": "token", "value": "{{jwt_token}}", "type": "string" }]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{base_url}}/api/v1/feedback/summary",
+							"host": ["{{base_url}}"],
+							"path": ["api", "v1", "feedback", "summary"]
 						}
 					},
 					"response": []
@@ -648,6 +1168,9 @@
 	],
 	"variable": [
 		{ "key": "base_url", "value": "http://localhost:8080" },
-		{ "key": "jwt_token", "value": "", "type": "default" }
+		{ "key": "jwt_token", "value": "", "type": "default" },
+		{ "key": "admin_jwt_token", "value": "", "type": "default" },
+		{ "key": "question_id", "value": "1", "type": "default" },
+		{ "key": "chat_message_id", "value": "1", "type": "default" }
 	]
 }

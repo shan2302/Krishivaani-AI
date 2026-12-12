@@ -43,9 +43,16 @@
 ## 6. AI & Voice
 - `POST /api/v1/ai/ingest` (`ROLE_ADMIN`) — Bulk-embeds DB documents (auto-seeding 4 ICAR/TNAU/GoI docs if empty).
 - `POST /api/v1/ai/ask` (Public) — Direct RAG Q&A endpoint returning `QuestionResponseDTO`.
-- `POST /api/v1/voice/transcribe` (Public) — `multipart/form-data` (`audio`, `language=hi`) -> transcribes audio via Groq Whisper (`whisper-large-v3-turbo`).
+- `POST /api/v1/voice/transcribe` (Public) — `multipart/form-data` (`audio`, `language=auto|en|hi|kn`) -> transcribes audio via Groq Whisper (`whisper-large-v3-turbo`).
+- `POST /api/v1/voice/tts` (Public) — Body: `{ "text": "...", "language": "en|hi|kn" }` -> synthesizes speech (`audio/wav`) via configured open-source TTS engine (`piper`, `espeak-ng`, OpenAI-compatible server, or Windows SAPI; returns `503` if no TTS binary is installed).
+- `POST /api/v1/voice/query` (Public) — `multipart/form-data` (`audio`, `language=auto|en|hi|kn`, `sessionId`, `includeAudio=true`) -> executes full Whisper STT -> Language Detection -> RAG -> Persistence -> Optional TTS audio (`VoiceQueryResponseDTO`).
 
-## 7. Research Experiments (`/api/v1/experiments`) — Requires `Bearer <JWT>`
+## 7. User Evaluation & Feedback (`/api/v1/feedback`) — Requires `Bearer <JWT>`
+- `POST /api/v1/feedback` — Body: `{ "questionId", "query", "answer", "language", "experimentMode", "accuracyRating" (1-5), "relevanceRating" (1-5), "languageQualityRating" (1-5), "hallucinationObserved", "comments" }` -> records human evaluation (`201 Created`).
+- `GET /api/v1/feedback?language=` — Lists recorded evaluations (`200 OK`).
+- `GET /api/v1/feedback/summary` — Returns aggregate average ratings and hallucination rate percentage (`200 OK`).
+
+## 8. Research Experiments (`/api/v1/experiments`) — Requires `Bearer <JWT>`
 - `POST /api/v1/experiments/llm-only` — Experiment A baseline (no retrieval)
 - `POST /api/v1/experiments/rag` — Experiment B (English RAG)
 - `POST /api/v1/experiments/multilingual-rag` — Experiment C (auto-detected EN/HI/KN RAG)
