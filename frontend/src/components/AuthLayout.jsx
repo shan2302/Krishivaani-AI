@@ -1,8 +1,12 @@
 import { KrishiVaaniLogo } from './KrishiVaaniLogo';
+import LanguageSwitcher from './LanguageSwitcher';
 
 export default function AuthLayout({ title, subtitle, children }) {
   return (
     <main className="kv-auth-shell">
+      <div className="kv-auth-lang">
+        <LanguageSwitcher />
+      </div>
       <section className="kv-auth-card" aria-label={title}>
         <div className="kv-auth-brand">
           <div className="kv-auth-logo">

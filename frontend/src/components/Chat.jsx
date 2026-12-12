@@ -35,32 +35,19 @@ import {
   transcribeAudio,
 } from '../services/chatService';
 import { removeToken } from '../services/authService';
+import { useI18n } from '../i18n/LanguageContext';
+import { LANGUAGES, getLocale, getStarterPrompts } from '../i18n/translations';
 
-const STARTER_PROMPTS = [
-  {
-    title: 'Wheat rust identification and treatment',
-    prompt: 'How do I identify and treat wheat rust disease?',
-  },
-  {
-    title: 'धान में ब्लास्ट रोग की रोकथाम',
-    prompt: 'धान में ब्लास्ट रोग की रोकथाम कैसे करें?',
-  },
-  {
-    title: 'ಹತ್ತಿ ಬೆಳೆಗೆ ಹನಿ ನೀರಾವರಿ ವೇಳಾಪಟ್ಟಿ',
-    prompt: 'ಹತ್ತಿ ಬೆಳೆಗೆ ಹನಿ ನೀರಾವರಿ ವೇಳಾಪಟ್ಟಿ ಏನು?',
-  },
-];
-
-function formatTimeLabel() {
-  return new Date().toLocaleTimeString([], {
+function formatTimeLabel(locale) {
+  return new Date().toLocaleTimeString(locale, {
     hour: '2-digit',
     minute: '2-digit',
   });
 }
 
-function summarizeTitle(text) {
+function summarizeTitle(text, fallbackTitle = 'Conversation') {
   const cleaned = (text || '').trim().replace(/\s+/g, ' ');
-  if (!cleaned) return 'Conversation';
+  if (!cleaned) return fallbackTitle;
   return cleaned.length > 52 ? `${cleaned.slice(0, 52)}...` : cleaned;
 }
 
@@ -82,6 +69,7 @@ function convertMessage(message) {
 }
 
 function VoiceDictateButton({ language, disabled, onVoiceError }) {
+  const { t } = useI18n();
   const aui = useAui();
   const [recording, setRecording] = useState(false);
   const [transcribing, setTranscribing] = useState(false);
@@ -100,7 +88,7 @@ function VoiceDictateButton({ language, disabled, onVoiceError }) {
     }
 
     if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      onVoiceError('Voice recording is not supported in this browser. Please type your question.');
+      onVoiceError(t('chat.voiceUnsupported'));
       return;
     }
 
@@ -125,7 +113,7 @@ function VoiceDictateButton({ language, disabled, onVoiceError }) {
           const text = await transcribeAudio(blob, language);
           aui.composer().setText(text);
         } catch (err) {
-          onVoiceError(err.message || 'Voice transcription failed. Please try typing.');
+          onVoiceError(err.message || t('chat.transcriptionFailed'));
         } finally {
           setTranscribing(false);
         }
@@ -135,7 +123,7 @@ function VoiceDictateButton({ language, disabled, onVoiceError }) {
       recorder.start();
       setRecording(true);
     } catch {
-      onVoiceError('Microphone access was denied. Enable microphone permission or type your question.');
+      onVoiceError(t('chat.micDenied'));
     }
   }
 
@@ -145,9 +133,15 @@ function VoiceDictateButton({ language, disabled, onVoiceError }) {
       className={`kv-voice-btn ${recording ? 'is-recording' : ''}`}
       onClick={handleToggleVoice}
       disabled={disabled || transcribing}
-      aria-label={recording ? 'Stop voice recording' : 'Record voice question'}
+      aria-label={recording ? t('chat.stopRecording') : t('chat.recordVoiceQuestion')}
       aria-pressed={recording}
-      title={recording ? 'Stop recording' : transcribing ? 'Transcribing audio...' : 'Ask by voice'}
+      title={
+        recording
+          ? t('chat.stopRecording')
+          : transcribing
+            ? t('chat.transcribing')
+            : t('chat.askByVoice')
+      }
     >
       {recording ? (
         <Square size={16} strokeWidth={2} aria-hidden="true" />
@@ -159,11 +153,12 @@ function VoiceDictateButton({ language, disabled, onVoiceError }) {
 }
 
 function ChatComposer({ language, loading, onVoiceError }) {
+  const { t } = useI18n();
   return (
     <ComposerPrimitive.Root className="kv-composer-form">
       <ComposerPrimitive.Input
-        placeholder="Ask about crops, soil, pests, or irrigation..."
-        aria-label="Your message"
+        placeholder={t('chat.composerPlaceholder')}
+        aria-label={t('chat.yourMessage')}
         rows={1}
         maxRows={5}
         disabled={loading}
@@ -179,8 +174,8 @@ function ChatComposer({ language, loading, onVoiceError }) {
 
         <ComposerPrimitive.Send
           className="kv-send-btn"
-          aria-label="Send message"
-          title="Send message"
+          aria-label={t('chat.sendMessage')}
+          title={t('chat.sendMessage')}
         >
           <ArrowUp size={18} strokeWidth={2} aria-hidden="true" />
         </ComposerPrimitive.Send>
@@ -190,16 +185,23 @@ function ChatComposer({ language, loading, onVoiceError }) {
 }
 
 function Chat() {
+  const { language: uiLanguage, setLanguage: setUiLanguage, locale, t } = useI18n();
   const [error, setError] = useState('');
   const [lastFailedMessage, setLastFailedMessage] = useState('');
   const [conversations, setConversations] = useState([]);
   const [activeId, setActiveId] = useState(null);
-  const [language, setLanguage] = useState('auto'); // 'auto' | 'en' | 'hi' | 'kn'
+  const [language, setLanguage] = useState(uiLanguage); // 'en' | 'hi' | 'kn'
   const [loading, setLoading] = useState(false);
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [feedbackDraft, setFeedbackDraft] = useState(null);
+
+  const starterPrompts = useMemo(() => getStarterPrompts(language), [language]);
+
+  useEffect(() => {
+    setLanguage(uiLanguage);
+  }, [uiLanguage]);
 
   const activeConversation = useMemo(
     () => conversations.find((c) => c.id === activeId) || null,
@@ -235,11 +237,11 @@ function Chat() {
         });
 
         const historyId = 'saved-history';
-        const firstQuestion = items[0]?.content || 'Previous conversation';
+        const firstQuestion = items[0]?.content || t('chat.previousConversation');
         setConversations([
           {
             id: historyId,
-            title: summarizeTitle(firstQuestion),
+            title: summarizeTitle(firstQuestion, t('chat.defaultConversationTitle')),
             messages: hydrated,
           },
         ]);
@@ -273,7 +275,7 @@ function Chat() {
           id: `u-${Date.now()}`,
           role: 'user',
           content: text,
-          time: formatTimeLabel(),
+          time: formatTimeLabel(locale),
         };
 
         setConversations((prev) => {
@@ -283,7 +285,10 @@ function Chat() {
               c.id === targetId
                 ? {
                     ...c,
-                    title: c.messages.length === 0 ? summarizeTitle(text) : c.title,
+                    title:
+                      c.messages.length === 0
+                        ? summarizeTitle(text, t('chat.defaultConversationTitle'))
+                        : c.title,
                     messages: [...c.messages, userMessage],
                   }
                 : c
@@ -292,7 +297,7 @@ function Chat() {
           return [
             {
               id: targetId,
-              title: summarizeTitle(text),
+              title: summarizeTitle(text, t('chat.defaultConversationTitle')),
               messages: [userMessage],
             },
             ...prev,
@@ -302,7 +307,7 @@ function Chat() {
 
       setLoading(true);
       try {
-        const resolvedLang = language === 'auto' ? detectLanguage(text) : language;
+        const resolvedLang = language;
         const { id, answer, sources } = await sendChatMessage(text, resolvedLang, targetId);
         const assistantMessage = {
           id: id || `a-${Date.now() + 1}`,
@@ -312,7 +317,7 @@ function Chat() {
           role: 'assistant',
           content: answer,
           sources,
-          time: formatTimeLabel(),
+          time: formatTimeLabel(locale),
         };
 
         setConversations((prev) =>
@@ -323,13 +328,13 @@ function Chat() {
           )
         );
       } catch (err) {
-        setError(err.message || 'Please check your connection and try again.');
+        setError(err.message || t('chat.connectionError'));
         setLastFailedMessage(text);
       } finally {
         setLoading(false);
       }
     },
-    [activeId, language, loading]
+    [activeId, language, loading, locale, t]
   );
 
   const runtime = useExternalStoreRuntime({
@@ -375,7 +380,7 @@ function Chat() {
         questionId: lastAssistant?.questionId || null,
         query: lastAssistant?.query || lastUser?.content || '',
         answer: lastAssistant?.content || '',
-        language: lastAssistant?.language || (language === 'auto' ? 'en' : language),
+        language: lastAssistant?.language || language,
       });
     }
     setFeedbackOpen(true);
@@ -405,7 +410,7 @@ function Chat() {
         className={`chat-sidebar ${desktopSidebarOpen ? '' : 'is-collapsed'} ${
           mobileSidebarOpen ? 'open' : ''
         }`}
-        aria-label="Workspace navigation"
+        aria-label={t('chat.workspaceNavigation')}
       >
         <div className="brand">
           <div className="brand-identity">
@@ -415,8 +420,8 @@ function Chat() {
           <button
             type="button"
             className="sidebar-collapse-btn"
-            aria-label="Collapse sidebar"
-            title="Collapse sidebar"
+            aria-label={t('chat.collapseSidebar')}
+            title={t('chat.collapseSidebar')}
             onClick={() => setDesktopSidebarOpen(false)}
           >
             <PanelLeftClose size={16} strokeWidth={1.75} />
@@ -425,7 +430,7 @@ function Chat() {
           <button
             type="button"
             className="sidebar-close-btn"
-            aria-label="Close navigation menu"
+            aria-label={t('chat.closeNavigation')}
             onClick={() => setMobileSidebarOpen(false)}
           >
             <X size={18} strokeWidth={1.75} />
@@ -438,13 +443,13 @@ function Chat() {
           onClick={handleNewConversation}
         >
           <Plus size={16} strokeWidth={2} aria-hidden="true" />
-          <span>New conversation</span>
+          <span>{t('chat.newConversation')}</span>
         </button>
 
-        <nav className="sidebar-history" aria-label="Recent conversations">
-          <div className="sidebar-section-label">Recent</div>
+        <nav className="sidebar-history" aria-label={t('chat.recentConversations')}>
+          <div className="sidebar-section-label">{t('chat.recent')}</div>
           {conversations.length === 0 ? (
-            <p className="sidebar-empty-note">No past conversations yet</p>
+            <p className="sidebar-empty-note">{t('chat.noPastConversations')}</p>
           ) : (
             <ul className="sidebar-conv-list">
               {conversations.map((conv) => (
@@ -471,7 +476,7 @@ function Chat() {
             <button
               type="button"
               className="mobile-menu-button"
-              aria-label="Toggle navigation menu"
+              aria-label={t('chat.toggleNavigation')}
               aria-expanded={mobileSidebarOpen}
               onClick={() => setMobileSidebarOpen((prev) => !prev)}
             >
@@ -482,8 +487,8 @@ function Chat() {
               <button
                 type="button"
                 className="desktop-expand-btn"
-                aria-label="Expand sidebar"
-                title="Expand sidebar"
+                aria-label={t('chat.expandSidebar')}
+                title={t('chat.expandSidebar')}
                 onClick={() => setDesktopSidebarOpen(true)}
               >
                 <PanelLeft size={16} strokeWidth={1.75} aria-hidden="true" />
@@ -503,14 +508,18 @@ function Chat() {
               <select
                 id="kv-language-select"
                 className="kv-lang-select"
-                aria-label="Response language"
+                aria-label={t('chat.responseLanguage')}
                 value={language}
-                onChange={(e) => setLanguage(e.target.value)}
+                onChange={(e) => {
+                  setLanguage(e.target.value);
+                  setUiLanguage(e.target.value);
+                }}
               >
-                <option value="auto">Auto Detect</option>
-                <option value="en">English (EN)</option>
-                <option value="hi">हिन्दी (HI)</option>
-                <option value="kn">ಕನ್ನಡ (KN)</option>
+                {LANGUAGES.map((item) => (
+                  <option key={item.code} value={item.code} lang={item.code}>
+                    {item.nativeLabel}
+                  </option>
+                ))}
               </select>
             </label>
 
@@ -518,11 +527,11 @@ function Chat() {
               type="button"
               className="logout-button"
               onClick={() => handleOpenEvaluate()}
-              aria-label="Open evaluation feedback form"
-              title="Evaluate AI response"
+              aria-label={t('chat.evaluateAiResponse')}
+              title={t('chat.evaluateAiResponse')}
             >
               <ClipboardCheck size={15} strokeWidth={1.75} aria-hidden="true" />
-              <span>Evaluate</span>
+              <span>{t('chat.evaluate')}</span>
             </button>
 
             <button
@@ -534,7 +543,7 @@ function Chat() {
               }}
             >
               <LogOut size={15} strokeWidth={1.75} aria-hidden="true" />
-              <span>Logout</span>
+              <span>{t('chat.logout')}</span>
             </button>
           </div>
         </header>
@@ -546,11 +555,8 @@ function Chat() {
               <div className="kv-empty-viewport">
                 <div className="kv-empty-workspace">
                   <div className="kv-empty-header">
-                    <h2>What are you growing today?</h2>
-                    <p>
-                      Crop, soil, pest, and irrigation advice from ICAR advisories in English,
-                      हिन्दी, and ಕನ್ನಡ.
-                    </p>
+                    <h2>{t('chat.emptyTitle')}</h2>
+                    <p>{t('chat.emptySubtitle')}</p>
                   </div>
 
                   <ChatComposer
@@ -570,8 +576,12 @@ function Chat() {
                     />
                   )}
 
-                  <div className="kv-suggestions" role="group" aria-label="Sample farming questions">
-                    {STARTER_PROMPTS.map((item) => (
+                  <div
+                    className="kv-suggestions"
+                    role="group"
+                    aria-label={t('chat.sampleQuestions')}
+                  >
+                    {starterPrompts.map((item) => (
                       <button
                         key={item.title}
                         type="button"
@@ -608,7 +618,7 @@ function Chat() {
 
                 <ThreadPrimitive.ScrollToBottom
                   className="kv-scroll-bottom"
-                  aria-label="Scroll to latest message"
+                  aria-label={t('chat.scrollLatest')}
                 >
                   <ArrowDown size={16} strokeWidth={2} aria-hidden="true" />
                 </ThreadPrimitive.ScrollToBottom>

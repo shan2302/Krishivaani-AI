@@ -4,6 +4,7 @@ import { Check, Copy, Square, Star, Volume2 } from 'lucide-react';
 import SourceList from './SourceList';
 import { useChatActions } from './ChatActionsContext';
 import { detectLanguage, synthesizeSpeech } from '../services/chatService';
+import { useI18n } from '../i18n/LanguageContext';
 
 function renderInline(text) {
   if (!text) return null;
@@ -94,16 +95,17 @@ function mapSpeechLocale(lang) {
 }
 
 export function UserMessage() {
+  const { t } = useI18n();
   const custom = useAuiState((s) => s.message.metadata?.custom);
   const time = custom?.time;
 
   return (
     <MessagePrimitive.Root className="chat-message user-message">
       <div className="message-avatar" aria-hidden="true">
-        You
+        {t('message.you')}
       </div>
       <div className="message-content">
-        <div className="message-sender">You</div>
+        <div className="message-sender">{t('message.you')}</div>
         <div className="message-bubble" dir="auto">
           <MessagePrimitive.Parts />
         </div>
@@ -114,6 +116,7 @@ export function UserMessage() {
 }
 
 export function AssistantMessage() {
+  const { t } = useI18n();
   const custom = useAuiState((s) => s.message.metadata?.custom);
   const isCopied = useAuiState((s) => s.message.isCopied);
   const contentParts = useAuiState((s) => s.message.content);
@@ -171,7 +174,7 @@ export function AssistantMessage() {
         audio.onended = () => stopPlayback();
         audio.onerror = () => {
           stopPlayback();
-          setTtsNotice('Audio playback failed.');
+          setTtsNotice(t('message.audioFailed'));
         };
         setSpeaking(true);
         await audio.play();
@@ -186,12 +189,12 @@ export function AssistantMessage() {
         utterance.onend = () => setSpeaking(false);
         utterance.onerror = () => {
           setSpeaking(false);
-          setTtsNotice('Speech synthesis is unavailable on this device.');
+          setTtsNotice(t('message.speechUnavailable'));
         };
         setSpeaking(true);
         window.speechSynthesis.speak(utterance);
       } else {
-        setTtsNotice('Audio playback is unavailable in this environment.');
+        setTtsNotice(t('message.audioUnavailable'));
       }
     } finally {
       setLoadingAudio(false);
@@ -205,25 +208,31 @@ export function AssistantMessage() {
       </div>
       <div className="message-content">
         <div className="message-header-row">
-          <div className="message-sender">KrishiVaani</div>
+          <div className="message-sender">{t('message.assistantName')}</div>
           <ActionBarPrimitive.Root className="kv-action-bar" hideWhenRunning>
             <button
               type="button"
               className={`kv-copy-btn ${speaking ? 'is-speaking' : ''}`}
               onClick={handleToggleSpeak}
               disabled={loadingAudio}
-              aria-label={speaking ? 'Stop audio playback' : 'Listen to answer'}
-              title={speaking ? 'Stop speaking' : loadingAudio ? 'Generating audio...' : 'Listen'}
+              aria-label={speaking ? t('message.stopPlayback') : t('message.listenAnswer')}
+              title={
+                speaking
+                  ? t('message.stopPlayback')
+                  : loadingAudio
+                    ? t('message.generatingAudio')
+                    : t('message.listen')
+              }
             >
               {speaking ? (
                 <>
                   <Square size={12} strokeWidth={2} aria-hidden="true" />
-                  <span>Stop</span>
+                  <span>{t('message.stop')}</span>
                 </>
               ) : (
                 <>
                   <Volume2 size={13} strokeWidth={1.75} aria-hidden="true" />
-                  <span>{loadingAudio ? 'Loading...' : 'Listen'}</span>
+                  <span>{loadingAudio ? t('message.loadingAudio') : t('message.listen')}</span>
                 </>
               )}
             </button>
@@ -240,29 +249,29 @@ export function AssistantMessage() {
                     language: detectedLang,
                   })
                 }
-                aria-label="Rate answer"
-                title="Evaluate response"
+                aria-label={t('message.rateAnswer')}
+                title={t('message.evaluateResponse')}
               >
                 <Star size={13} strokeWidth={1.75} aria-hidden="true" />
-                <span>Rate</span>
+                <span>{t('message.rate')}</span>
               </button>
             )}
 
             <ActionBarPrimitive.Copy
               className="kv-copy-btn"
               copiedDuration={1800}
-              aria-label={isCopied ? 'Copied answer' : 'Copy answer'}
-              title={isCopied ? 'Copied' : 'Copy answer'}
+              aria-label={isCopied ? t('message.copiedAnswer') : t('message.copyAnswer')}
+              title={isCopied ? t('message.copied') : t('message.copyAnswer')}
             >
               {isCopied ? (
                 <>
                   <Check size={13} strokeWidth={2} aria-hidden="true" />
-                  <span>Copied</span>
+                  <span>{t('message.copied')}</span>
                 </>
               ) : (
                 <>
                   <Copy size={13} strokeWidth={1.75} aria-hidden="true" />
-                  <span>Copy</span>
+                  <span>{t('message.copy')}</span>
                 </>
               )}
             </ActionBarPrimitive.Copy>
@@ -284,16 +293,19 @@ export function AssistantMessage() {
 }
 
 function Message({ message }) {
+  const { t } = useI18n();
   const isUser = message.role === 'user';
 
   return (
     <div className={`chat-message ${isUser ? 'user-message' : 'assistant-message'}`}>
       <div className="message-avatar" aria-hidden="true">
-        {isUser ? 'You' : 'KV'}
+        {isUser ? t('message.you') : 'KV'}
       </div>
 
       <div className="message-content">
-        <div className="message-sender">{isUser ? 'You' : 'KrishiVaani'}</div>
+        <div className="message-sender">
+          {isUser ? t('message.you') : t('message.assistantName')}
+        </div>
 
         <div className="message-bubble" dir="auto">
           {formatMessage(message.content)}

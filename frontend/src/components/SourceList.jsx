@@ -1,9 +1,11 @@
 import { useState } from 'react';
 import { ChevronDown, ChevronRight, FileText } from 'lucide-react';
 import SourceCard from './SourceCard';
+import { useI18n } from '../i18n/LanguageContext';
 import './SourceCard.css';
 
 function SourceList({ sources }) {
+  const { t } = useI18n();
   const [expanded, setExpanded] = useState(true);
 
   if (!Array.isArray(sources) || sources.length === 0) {
@@ -11,7 +13,7 @@ function SourceList({ sources }) {
   }
 
   return (
-    <section className="kv-sources" aria-label="Cited agricultural sources">
+    <section className="kv-sources" aria-label={t('sources.aria')}>
       <button
         type="button"
         className="kv-sources-toggle"
@@ -20,7 +22,9 @@ function SourceList({ sources }) {
       >
         <span className="kv-sources-toggle-label">
           <FileText size={14} strokeWidth={1.75} aria-hidden="true" />
-          <span className="kv-tabular">Sources ({sources.length})</span>
+          <span className="kv-tabular">
+            {t('sources.toggleLabel', { count: sources.length })}
+          </span>
         </span>
         {expanded ? (
           <ChevronDown size={15} strokeWidth={1.75} aria-hidden="true" />
