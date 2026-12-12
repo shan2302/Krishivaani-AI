@@ -154,6 +154,18 @@ public class GlobalExceptionHandler {
                 List.of(), request.getRequestURI());
         return ResponseEntity.status(413).body(body);
     }
+    // ── 503: Local/upstream TTS engine unavailable ────────────────────────────
+    @ExceptionHandler(TtsUnavailableException.class)
+    public ResponseEntity<ErrorResponseDTO> handleTtsUnavailable(
+            TtsUnavailableException ex,
+            HttpServletRequest request) {
+        log.warn("TTS unavailable on {}: {}", request.getRequestURI(), ex.getMessage());
+        ErrorResponseDTO body = new ErrorResponseDTO(
+                503, "Service Unavailable",
+                ex.getMessage(),
+                List.of(), request.getRequestURI());
+        return ResponseEntity.status(HttpStatus.SERVICE_UNAVAILABLE).body(body);
+    }
     // ── 503: Upstream AI / HTTP client errors (e.g. missing/invalid API keys) ─
     @ExceptionHandler(RestClientException.class)
     public ResponseEntity<ErrorResponseDTO> handleUpstreamAiError(

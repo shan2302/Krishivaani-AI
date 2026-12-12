@@ -1,24 +1,36 @@
 package com.example.krishivaanibackend.Controller;
 
 import com.example.krishivaanibackend.config.JwtAuthenicationFilter;
+import com.example.krishivaanibackend.dto.SourceCitationDTO;
+import com.example.krishivaanibackend.dto.TtsRequestDTO;
+import com.example.krishivaanibackend.entity.Question;
 import com.example.krishivaanibackend.exception.GlobalExceptionHandler;
+import com.example.krishivaanibackend.exception.TtsUnavailableException;
+import com.example.krishivaanibackend.service.ChatHistoryService;
 import com.example.krishivaanibackend.service.JwtService;
+import com.example.krishivaanibackend.service.LanguageDetectionService;
+import com.example.krishivaanibackend.service.QuestionService;
+import com.example.krishivaanibackend.service.RagService;
 import com.example.krishivaanibackend.service.SpeechService;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.http.MediaType;
 import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+
+import java.util.List;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.multipart;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @WebMvcTest(VoiceController.class)
 @AutoConfigureMockMvc(addFilters = false)
@@ -26,8 +38,13 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 class VoiceControllerTest {
 
     @Autowired private MockMvc mockMvc;
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
     @MockitoBean private SpeechService speechService;
+    @MockitoBean private RagService ragService;
+    @MockitoBean private QuestionService questionService;
+    @MockitoBean private ChatHistoryService chatHistoryService;
+    @MockitoBean private LanguageDetectionService languageDetectionService;
     @MockitoBean private JwtService jwtService;
     @MockitoBean private JwtAuthenicationFilter jwtAuthenicationFilter;
 
@@ -35,11 +52,25 @@ class VoiceControllerTest {
     void transcribe_validAudio_returnsTranscription() throws Exception {
         MockMultipartFile audio = new MockMultipartFile("audio", "query.wav", "audio/wav", "RIFFDATA".getBytes());
         when(speechService.transcribe(any(), eq("hi"))).thenReturn("गेहूं की सिंचाई कब करें?");
+        when(languageDetectionService.detect("गेहूं की सिंचाई कब करें?", "hi")).thenReturn("hi");
 
         mockMvc.perform(multipart("/api/v1/voice/transcribe").file(audio).param("language", "hi"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.transcription").value("गेहूं की सिंचाई कब करें?"))
                 .andExpect(jsonPath("$.language").value("hi"))
+                .andExpect(jsonPath("$.status").value("Success"));
+    }
+
+    @Test
+    void transcribe_englishAutoDetect_returnsEnglishTranscription() throws Exception {
+        MockMultipartFile audio = new MockMultipartFile("audio", "query_en.wav", "audio/wav", "RIFFDATA".getBytes());
+        when(speechService.transcribe(any(), eq("auto"))).thenReturn("How to control wheat rust?");
+        when(languageDetectionService.detect("How to control wheat rust?", null)).thenReturn("en");
+
+        mockMvc.perform(multipart("/api/v1/voice/transcribe").file(audio))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.transcription").value("How to control wheat rust?"))
+                .andExpect(jsonPath("$.language").value("en"))
                 .andExpect(jsonPath("$.status").value("Success"));
     }
 
@@ -50,5 +81,105 @@ class VoiceControllerTest {
         mockMvc.perform(multipart("/api/v1/voice/transcribe").file(empty).param("language", "en"))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
+    void synthesizeSpeech_validRequest_returnsAudioWav() throws Exception {
+        byte[] fakeWav = new byte[]{'R', 'I', 'F', 'F', 0, 0, 0, 0, 'W', 'A', 'V', 'E'};
+        when(speechService.synthesize("Apply Propiconazole 25 EC.", "en"))
+                .thenReturn(new SpeechService.TtsAudio(fakeWav, "audio/wav", "espeak-ng"));
+
+        TtsRequestDTO req = new TtsRequestDTO("Apply Propiconazole 25 EC.", "en");
+
+        mockMvc.perform(post("/api/v1/voice/tts")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req)))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Content-Type", "audio/wav"))
+                .andExpect(header().string("X-TTS-Engine", "espeak-ng"))
+                .andExpect(content().bytes(fakeWav));
+    }
+
+    @Test
+    void synthesizeSpeech_blankText_returns400() throws Exception {
+        TtsRequestDTO req = new TtsRequestDTO("   ", "en");
+
+        mockMvc.perform(post("/api/v1/voice/tts")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req)))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.status").value(400));
+    }
+
+    @Test
+    void synthesizeSpeech_whenTtsEngineMissing_returns503() throws Exception {
+        when(speechService.synthesize("Hello farmer", "en"))
+                .thenThrow(new TtsUnavailableException("No TTS engine installed"));
+
+        TtsRequestDTO req = new TtsRequestDTO("Hello farmer", "en");
+
+        mockMvc.perform(post("/api/v1/voice/tts")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req)))
+                .andExpect(status().isServiceUnavailable())
+                .andExpect(jsonPath("$.status").value(503));
+    }
+
+    @Test
+    void voiceQuery_endToEndPipeline_returnsTranscriptionAnswerCitationsAndAudio() throws Exception {
+        MockMultipartFile audio = new MockMultipartFile("audio", "farmer.webm", "audio/webm", "AUDIO".getBytes());
+        when(speechService.transcribe(any(), eq("en"))).thenReturn("How to treat wheat rust?");
+        when(languageDetectionService.detect("How to treat wheat rust?", "en")).thenReturn("en");
+
+        SourceCitationDTO citation = new SourceCitationDTO();
+        citation.setTitle("Wheat Rust Control");
+        citation.setSource("ICAR");
+
+        when(ragService.answerWithCitations("How to treat wheat rust?", "en"))
+                .thenReturn(new RagService.RagAnswerResult("Spray Propiconazole 25 EC at 1 ml/litre.", List.of(citation)));
+
+        Question q = new Question("How to treat wheat rust?", "en");
+        q.setAnswer("Spray Propiconazole 25 EC at 1 ml/litre.");
+        when(questionService.submitQuestion("How to treat wheat rust?", "en")).thenReturn(q);
+        when(questionService.updateAnswer(any(), eq("Spray Propiconazole 25 EC at 1 ml/litre."))).thenReturn(q);
+
+        byte[] wav = new byte[]{'R', 'I', 'F', 'F', 1, 2, 3, 4};
+        when(speechService.synthesize("Spray Propiconazole 25 EC at 1 ml/litre.", "en"))
+                .thenReturn(new SpeechService.TtsAudio(wav, "audio/wav", "piper"));
+
+        mockMvc.perform(multipart("/api/v1/voice/query")
+                        .file(audio)
+                        .param("language", "en")
+                        .param("sessionId", "voice-sess-1"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.success").value(true))
+                .andExpect(jsonPath("$.data.transcription").value("How to treat wheat rust?"))
+                .andExpect(jsonPath("$.data.language").value("en"))
+                .andExpect(jsonPath("$.data.answer").value("Spray Propiconazole 25 EC at 1 ml/litre."))
+                .andExpect(jsonPath("$.data.sources[0].title").value("Wheat Rust Control"))
+                .andExpect(jsonPath("$.data.ttsStatus").value("GENERATED"))
+                .andExpect(jsonPath("$.data.ttsEngine").value("piper"))
+                .andExpect(jsonPath("$.data.audioBase64").isNotEmpty());
+    }
+
+    @Test
+    void voiceQuery_whenTtsUnavailable_stillReturnsGroundedAnswer() throws Exception {
+        MockMultipartFile audio = new MockMultipartFile("audio", "farmer.webm", "audio/webm", "AUDIO".getBytes());
+        when(speechService.transcribe(any(), eq("en"))).thenReturn("Cotton irrigation?");
+        when(languageDetectionService.detect("Cotton irrigation?", "en")).thenReturn("en");
+        when(ragService.answerWithCitations("Cotton irrigation?", "en"))
+                .thenReturn(new RagService.RagAnswerResult("Irrigate at 0.8 ETc.", List.of()));
+
+        Question q = new Question("Cotton irrigation?", "en");
+        q.setAnswer("Irrigate at 0.8 ETc.");
+        when(questionService.submitQuestion("Cotton irrigation?", "en")).thenReturn(q);
+        when(questionService.updateAnswer(any(), eq("Irrigate at 0.8 ETc."))).thenReturn(q);
+        when(speechService.synthesize("Irrigate at 0.8 ETc.", "en"))
+                .thenThrow(new TtsUnavailableException("Unavailable"));
+
+        mockMvc.perform(multipart("/api/v1/voice/query").file(audio).param("language", "en"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.answer").value("Irrigate at 0.8 ETc."))
+                .andExpect(jsonPath("$.data.ttsStatus").value("UNAVAILABLE"));
     }
 }

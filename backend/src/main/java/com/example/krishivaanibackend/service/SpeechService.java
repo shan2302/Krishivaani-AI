@@ -1,5 +1,9 @@
 package com.example.krishivaanibackend.service;
 
+import com.example.krishivaanibackend.exception.TtsUnavailableException;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ByteArrayResource;
 import org.springframework.http.MediaType;
@@ -10,19 +14,64 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.io.OutputStream;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.List;
+import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 
 @Service
 public class SpeechService {
+
+    private static final Logger log = LoggerFactory.getLogger(SpeechService.class);
+    private static final int TTS_TIMEOUT_SECONDS = 20;
+
+    public record TtsAudio(byte[] audioBytes, String contentType, String engine) {}
+
     private final RestClient restClient;
     private final String groqApiKey;
+    private final String ttsProvider;
+    private final String piperBin;
+    private final String piperModel;
+    private final String espeakBin;
+    private final String ttsBaseUrl;
+    private final String ttsApiKey;
+    private final String ttsModel;
+    private final String ttsVoice;
 
     public SpeechService(@Value("${spring.ai.openai.api-key:}") String groqApiKey) {
+        this(groqApiKey, "auto", "piper", "", "espeak-ng", "", "", "tts-1", "alloy");
+    }
+
+    @Autowired
+    public SpeechService(
+            @Value("${spring.ai.openai.api-key:}") String groqApiKey,
+            @Value("${krishivaani.tts.provider:auto}") String ttsProvider,
+            @Value("${krishivaani.tts.piper-bin:piper}") String piperBin,
+            @Value("${krishivaani.tts.piper-model:}") String piperModel,
+            @Value("${krishivaani.tts.espeak-bin:espeak-ng}") String espeakBin,
+            @Value("${krishivaani.tts.base-url:}") String ttsBaseUrl,
+            @Value("${krishivaani.tts.api-key:}") String ttsApiKey,
+            @Value("${krishivaani.tts.model:tts-1}") String ttsModel,
+            @Value("${krishivaani.tts.voice:alloy}") String ttsVoice
+    ) {
         this.groqApiKey = groqApiKey;
+        this.ttsProvider = ttsProvider != null ? ttsProvider.trim().toLowerCase(Locale.ROOT) : "auto";
+        this.piperBin = piperBin != null && !piperBin.isBlank() ? piperBin.trim() : "piper";
+        this.piperModel = piperModel != null ? piperModel.trim() : "";
+        this.espeakBin = espeakBin != null && !espeakBin.isBlank() ? espeakBin.trim() : "espeak-ng";
+        this.ttsBaseUrl = ttsBaseUrl != null ? ttsBaseUrl.trim().replaceAll("/+$", "") : "";
+        this.ttsApiKey = ttsApiKey != null ? ttsApiKey.trim() : "";
+        this.ttsModel = ttsModel != null && !ttsModel.isBlank() ? ttsModel.trim() : "tts-1";
+        this.ttsVoice = ttsVoice != null && !ttsVoice.isBlank() ? ttsVoice.trim() : "alloy";
         this.restClient = RestClient.builder()
                 .baseUrl("https://api.groq.com/openai/v1")
                 .build();
     }
+
     public String transcribe(MultipartFile audioFile, String language) {
         try {
             ByteArrayResource fileResource = new ByteArrayResource(audioFile.getBytes()) {
@@ -35,8 +84,8 @@ public class SpeechService {
             MultiValueMap<String, Object> body = new LinkedMultiValueMap<>();
             body.add("file", fileResource);
             body.add("model", "whisper-large-v3-turbo");
-            if (language != null && !language.isBlank()) {
-                body.add("language", language);
+            if (language != null && !language.isBlank() && !"auto".equalsIgnoreCase(language.trim())) {
+                body.add("language", language.trim().toLowerCase(Locale.ROOT));
             }
 
             Map<?, ?> response = restClient.post()
@@ -55,5 +104,232 @@ public class SpeechService {
         }
     }
 
+    public TtsAudio synthesize(String text, String language) {
+        if (text == null || text.isBlank()) {
+            throw new IllegalArgumentException("Text for speech synthesis cannot be blank.");
+        }
+        String cleanText = stripMarkdownForSpeech(text);
+        String resolvedLang = normalizeLang(language);
 
+        if ("openai-compatible".equals(ttsProvider)) {
+            return synthesizeWithOpenAiCompatibleServer(cleanText);
+        }
+        if ("piper".equals(ttsProvider)) {
+            return synthesizeWithPiper(cleanText);
+        }
+        if ("espeak".equals(ttsProvider)) {
+            return synthesizeWithEspeak(cleanText, resolvedLang);
+        }
+        if ("windows".equals(ttsProvider)) {
+            return synthesizeWithWindowsSapi(cleanText, resolvedLang);
+        }
+
+        // Auto-selection order: OpenAI-compatible local TTS -> Piper -> eSpeak-NG -> Windows SAPI
+        if (!ttsBaseUrl.isBlank()) {
+            try {
+                return synthesizeWithOpenAiCompatibleServer(cleanText);
+            } catch (Exception ex) {
+                log.warn("Configured TTS HTTP server failed, trying local CLI fallback: {}", ex.getMessage());
+            }
+        }
+        if (!piperModel.isBlank()) {
+            try {
+                return synthesizeWithPiper(cleanText);
+            } catch (Exception ex) {
+                log.warn("Piper TTS failed, trying eSpeak-NG fallback: {}", ex.getMessage());
+            }
+        }
+        try {
+            return synthesizeWithEspeak(cleanText, resolvedLang);
+        } catch (Exception ex) {
+            log.debug("eSpeak-NG TTS unavailable: {}", ex.getMessage());
+        }
+        if (isWindowsOs()) {
+            try {
+                return synthesizeWithWindowsSapi(cleanText, resolvedLang);
+            } catch (Exception ex) {
+                log.debug("Windows SAPI TTS unavailable: {}", ex.getMessage());
+            }
+        }
+
+        throw new TtsUnavailableException(
+                "No open-source TTS engine (Piper, eSpeak-NG, or configured TTS server) is available on this host."
+        );
+    }
+
+    private TtsAudio synthesizeWithOpenAiCompatibleServer(String cleanText) {
+        if (ttsBaseUrl.isBlank()) {
+            throw new TtsUnavailableException("krishivaani.tts.base-url is not configured.");
+        }
+        RestClient ttsClient = RestClient.builder().baseUrl(ttsBaseUrl).build();
+        RestClient.RequestBodySpec spec = ttsClient.post()
+                .uri("/audio/speech")
+                .contentType(MediaType.APPLICATION_JSON);
+        if (!ttsApiKey.isBlank()) {
+            spec = spec.header("Authorization", "Bearer " + ttsApiKey);
+        }
+        byte[] bytes = spec
+                .body(Map.of(
+                        "model", ttsModel,
+                        "voice", ttsVoice,
+                        "input", cleanText,
+                        "response_format", "wav"
+                ))
+                .retrieve()
+                .body(byte[].class);
+        if (bytes == null || bytes.length == 0) {
+            throw new TtsUnavailableException("TTS server returned empty audio payload.");
+        }
+        return new TtsAudio(bytes, "audio/wav", "openai-compatible");
+    }
+
+    private TtsAudio synthesizeWithPiper(String cleanText) {
+        if (piperModel.isBlank()) {
+            throw new TtsUnavailableException("krishivaani.tts.piper-model is not configured.");
+        }
+        Path tempOut = null;
+        try {
+            tempOut = Files.createTempFile("kv-piper-", ".wav");
+            byte[] audio = runCommandAndReadFile(
+                    List.of(piperBin, "--model", piperModel, "--output_file", tempOut.toAbsolutePath().toString()),
+                    cleanText,
+                    tempOut
+            );
+            return new TtsAudio(audio, "audio/wav", "piper");
+        } catch (IOException | InterruptedException ex) {
+            if (ex instanceof InterruptedException) Thread.currentThread().interrupt();
+            throw new TtsUnavailableException("Piper TTS execution failed: " + ex.getMessage(), ex);
+        } finally {
+            deleteQuietly(tempOut);
+        }
+    }
+
+    private TtsAudio synthesizeWithEspeak(String cleanText, String lang) {
+        String voice = switch (lang) {
+            case "hi" -> "hi";
+            case "kn" -> "kn";
+            default -> "en";
+        };
+        Path tempOut = null;
+        try {
+            tempOut = Files.createTempFile("kv-espeak-", ".wav");
+            byte[] audio = runCommandAndReadFile(
+                    List.of(espeakBin, "-v", voice, "-w", tempOut.toAbsolutePath().toString(), "--stdin"),
+                    cleanText,
+                    tempOut
+            );
+            return new TtsAudio(audio, "audio/wav", "espeak-ng");
+        } catch (IOException | InterruptedException ex) {
+            if (ex instanceof InterruptedException) Thread.currentThread().interrupt();
+            throw new TtsUnavailableException("eSpeak-NG TTS execution failed: " + ex.getMessage(), ex);
+        } finally {
+            deleteQuietly(tempOut);
+        }
+    }
+
+    private TtsAudio synthesizeWithWindowsSapi(String cleanText, String lang) {
+        if (!"en".equals(lang)) {
+            throw new TtsUnavailableException("Windows SAPI fallback supports English output only.");
+        }
+        Path tempOut = null;
+        Path tempTxt = null;
+        try {
+            tempOut = Files.createTempFile("kv-sapi-", ".wav");
+            tempTxt = Files.createTempFile("kv-sapi-input-", ".txt");
+            Files.writeString(tempTxt, cleanText, StandardCharsets.UTF_8);
+
+            String psScript = String.format(
+                    "Add-Type -AssemblyName System.Speech; "
+                            + "$s = New-Object System.Speech.Synthesis.SpeechSynthesizer; "
+                            + "try { "
+                            + "$s.SetOutputToWaveFile('%s'); "
+                            + "$t = [System.IO.File]::ReadAllText('%s', [System.Text.Encoding]::UTF8); "
+                            + "$s.Speak($t); "
+                            + "} finally { $s.Dispose() }",
+                    tempOut.toAbsolutePath().toString().replace("'", "''"),
+                    tempTxt.toAbsolutePath().toString().replace("'", "''")
+            );
+            ProcessBuilder pb = new ProcessBuilder(
+                    "powershell", "-NoProfile", "-NonInteractive", "-Command", psScript
+            );
+            pb.redirectErrorStream(true);
+            Process process = pb.start();
+            boolean finished = process.waitFor(TTS_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+            if (!finished) {
+                process.destroyForcibly();
+                throw new TtsUnavailableException("Windows SAPI TTS timed out.");
+            }
+            if (process.exitValue() != 0) {
+                throw new TtsUnavailableException("Windows SAPI TTS exited with code " + process.exitValue());
+            }
+            byte[] bytes = Files.readAllBytes(tempOut);
+            if (bytes.length <= 44) {
+                throw new TtsUnavailableException("Windows SAPI produced empty WAV output.");
+            }
+            return new TtsAudio(bytes, "audio/wav", "windows-sapi");
+        } catch (IOException | InterruptedException ex) {
+            if (ex instanceof InterruptedException) Thread.currentThread().interrupt();
+            throw new TtsUnavailableException("Windows SAPI TTS failed: " + ex.getMessage(), ex);
+        } finally {
+            deleteQuietly(tempOut);
+            deleteQuietly(tempTxt);
+        }
+    }
+
+    private byte[] runCommandAndReadFile(List<String> command, String stdinText, Path outputFile)
+            throws IOException, InterruptedException {
+        ProcessBuilder pb = new ProcessBuilder(command);
+        pb.redirectErrorStream(true);
+        Process process = pb.start();
+        try (OutputStream os = process.getOutputStream()) {
+            os.write(stdinText.getBytes(StandardCharsets.UTF_8));
+            os.flush();
+        }
+        boolean finished = process.waitFor(TTS_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+        if (!finished) {
+            process.destroyForcibly();
+            throw new IOException("TTS process timed out");
+        }
+        if (process.exitValue() != 0) {
+            String err = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+            throw new IOException("TTS process exited with code " + process.exitValue() + ": " + err);
+        }
+        byte[] bytes = Files.readAllBytes(outputFile);
+        if (bytes.length <= 44) {
+            throw new IOException("TTS process produced empty audio output");
+        }
+        return bytes;
+    }
+
+    static String stripMarkdownForSpeech(String text) {
+        return text
+                .replaceAll("(?m)^#{1,6}\\s+", "")
+                .replaceAll("\\*\\*(.*?)\\*\\*", "$1")
+                .replaceAll("(?m)^[•\\-*]\\s+", "")
+                .replaceAll("\\s+", " ")
+                .trim();
+    }
+
+    private static String normalizeLang(String language) {
+        if (language == null || language.isBlank()) return "en";
+        String lower = language.trim().toLowerCase(Locale.ROOT);
+        return switch (lower) {
+            case "hi", "kn", "en" -> lower;
+            default -> "en";
+        };
+    }
+
+    private static boolean isWindowsOs() {
+        String os = System.getProperty("os.name", "");
+        return os.toLowerCase(Locale.ROOT).contains("win");
+    }
+
+    private static void deleteQuietly(Path p) {
+        if (p != null) {
+            try {
+                Files.deleteIfExists(p);
+            } catch (IOException ignored) {
+            }
+        }
+    }
 }

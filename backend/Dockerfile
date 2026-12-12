@@ -15,6 +15,8 @@ RUN mvn package -DskipTests -B -q
 # ----------Stage 2: Run the application ---------
 FROM eclipse-temurin:21-jre-alpine
 
+RUN apk add --no-cache espeak-ng
+
 WORKDIR /app
 
 # Copy only the final JAR from the build stage
