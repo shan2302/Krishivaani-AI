@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { X } from 'lucide-react';
 import { detectLanguage, submitEvaluationFeedback } from '../services/chatService';
+import { useI18n } from '../i18n/LanguageContext';
 import './FeedbackModal.css';
 
 function RatingScale({ id, label, value, onChange }) {
@@ -28,6 +29,7 @@ function RatingScale({ id, label, value, onChange }) {
 }
 
 export default function FeedbackModal({ isOpen, initialData, onClose }) {
+  const { t } = useI18n();
   const initQuery = initialData?.query || '';
   const initAnswer = initialData?.answer || '';
   const [query, setQuery] = useState(initQuery);
@@ -53,7 +55,7 @@ export default function FeedbackModal({ isOpen, initialData, onClose }) {
     setSuccessMsg('');
 
     if (!query.trim() || !answer.trim()) {
-      setError('Both question and response text are required to record an evaluation.');
+      setError(t('feedback.required'));
       return;
     }
 
@@ -71,9 +73,9 @@ export default function FeedbackModal({ isOpen, initialData, onClose }) {
         hallucinationObserved,
         comments: comments.trim(),
       });
-      setSuccessMsg('Evaluation feedback recorded. Thank you for helping evaluate KrishiVaani AI.');
+      setSuccessMsg(t('feedback.success'));
     } catch (err) {
-      setError(err.message || 'Unable to submit evaluation feedback.');
+      setError(err.message || t('feedback.failed'));
     } finally {
       setSubmitting(false);
     }
@@ -89,13 +91,13 @@ export default function FeedbackModal({ isOpen, initialData, onClose }) {
       <div className="kv-fb-modal">
         <div className="kv-fb-header">
           <div>
-            <h2 id="kv-fb-title">Evaluate AI Response</h2>
-            <p>Rate agricultural accuracy, relevance, language fluency, and grounding.</p>
+            <h2 id="kv-fb-title">{t('feedback.title')}</h2>
+            <p>{t('feedback.intro')}</p>
           </div>
           <button
             type="button"
             className="kv-fb-close"
-            aria-label="Close evaluation form"
+            aria-label={t('feedback.closeForm')}
             onClick={onClose}
           >
             <X size={18} strokeWidth={1.75} />
@@ -116,28 +118,28 @@ export default function FeedbackModal({ isOpen, initialData, onClose }) {
 
           <div className="kv-fb-field">
             <label htmlFor="kv-fb-query" className="kv-fb-label">
-              Farmer Question
+              {t('feedback.farmerQuestion')}
             </label>
             <textarea
               id="kv-fb-query"
               rows={2}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Enter the agricultural question evaluated..."
+              placeholder={t('feedback.questionPlaceholder')}
               required
             />
           </div>
 
           <div className="kv-fb-field">
             <label htmlFor="kv-fb-answer" className="kv-fb-label">
-              AI Response
+              {t('feedback.aiResponse')}
             </label>
             <textarea
               id="kv-fb-answer"
               rows={3}
               value={answer}
               onChange={(e) => setAnswer(e.target.value)}
-              placeholder="Enter or review the generated response..."
+              placeholder={t('feedback.answerPlaceholder')}
               required
             />
           </div>
@@ -145,31 +147,31 @@ export default function FeedbackModal({ isOpen, initialData, onClose }) {
           <div className="kv-fb-row">
             <div className="kv-fb-field">
               <label htmlFor="kv-fb-lang" className="kv-fb-label">
-                Language
+                {t('feedback.language')}
               </label>
               <select
                 id="kv-fb-lang"
                 value={language}
                 onChange={(e) => setLanguage(e.target.value)}
               >
-                <option value="en">English (en)</option>
-                <option value="hi">Hindi (hi)</option>
-                <option value="kn">Kannada (kn)</option>
+                <option value="en">{t('feedback.optionEnglish')}</option>
+                <option value="hi">{t('feedback.optionHindi')}</option>
+                <option value="kn">{t('feedback.optionKannada')}</option>
               </select>
             </div>
 
             <div className="kv-fb-field">
               <label htmlFor="kv-fb-mode" className="kv-fb-label">
-                Pipeline Mode
+                {t('feedback.pipelineMode')}
               </label>
               <select
                 id="kv-fb-mode"
                 value={experimentMode}
                 onChange={(e) => setExperimentMode(e.target.value)}
               >
-                <option value="RAG">RAG Grounded</option>
-                <option value="LLM_ONLY">LLM-Only Baseline</option>
-                <option value="VOICE_RAG">Voice RAG</option>
+                <option value="RAG">{t('feedback.ragGrounded')}</option>
+                <option value="LLM_ONLY">{t('feedback.llmOnly')}</option>
+                <option value="VOICE_RAG">{t('feedback.voiceRag')}</option>
               </select>
             </div>
           </div>
@@ -177,19 +179,19 @@ export default function FeedbackModal({ isOpen, initialData, onClose }) {
           <div className="kv-fb-ratings-grid">
             <RatingScale
               id="kv-fb-accuracy"
-              label="Agricultural Accuracy"
+              label={t('feedback.accuracy')}
               value={accuracyRating}
               onChange={setAccuracyRating}
             />
             <RatingScale
               id="kv-fb-relevance"
-              label="Context Relevance"
+              label={t('feedback.relevance')}
               value={relevanceRating}
               onChange={setRelevanceRating}
             />
             <RatingScale
               id="kv-fb-lang-quality"
-              label="Language Quality"
+              label={t('feedback.languageQuality')}
               value={languageQualityRating}
               onChange={setLanguageQualityRating}
             />
@@ -201,28 +203,28 @@ export default function FeedbackModal({ isOpen, initialData, onClose }) {
               checked={hallucinationObserved}
               onChange={(e) => setHallucinationObserved(e.target.checked)}
             />
-            <span>Hallucination or unsupported agricultural claim observed</span>
+            <span>{t('feedback.hallucination')}</span>
           </label>
 
           <div className="kv-fb-field">
             <label htmlFor="kv-fb-comments" className="kv-fb-label">
-              Reviewer Notes (optional)
+              {t('feedback.notes')}
             </label>
             <textarea
               id="kv-fb-comments"
               rows={2}
               value={comments}
               onChange={(e) => setComments(e.target.value)}
-              placeholder="Note citation accuracy, terminology issues, or dialect quality..."
+              placeholder={t('feedback.notesPlaceholder')}
             />
           </div>
 
           <div className="kv-fb-actions">
             <button type="button" className="kv-fb-btn-secondary" onClick={onClose}>
-              Close
+              {t('feedback.close')}
             </button>
             <button type="submit" className="kv-btn-primary" disabled={submitting}>
-              {submitting ? 'Submitting...' : 'Submit Evaluation'}
+              {submitting ? t('feedback.submitting') : t('feedback.submit')}
             </button>
           </div>
         </form>

@@ -19,6 +19,7 @@ describe('Auth Pages and Protected Routing', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
+    localStorage.setItem('kv-ui-language', 'en');
   });
 
   it('shows validation errors on empty Login submit and calls loginUser when valid', async () => {
