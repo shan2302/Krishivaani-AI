@@ -37,14 +37,33 @@ public class EmbeddingService {
 
     // Embed a single document and upsert into PgVector
     public void embedAndStore(AgriculturalDocument doc){
-        Document aiDoc = new Document(doc.getContent(),
-                Map.of("id", String.valueOf(doc.getId()),
-                        "title", doc.getTitle(),
-                        "category" , doc.getCategory() != null ? doc.getCategory() : "",
-                        "source" , doc.getSource() != null ? doc.getSource() : ""
-                ));
-        vectorStore.add(List.of(aiDoc));
+        vectorStore.add(List.of(toVectorDocument(doc)));
         log.info("Embedded and stored single document id={} into PgVector", doc.getId());
+    }
+
+    /**
+     * Builds a vector-store document with a stable id derived from the database row id.
+     * PgVectorStore upserts on the document id, so repeated startups update the existing
+     * vector instead of inserting another duplicate copy of the same chunk.
+     */
+    private Document toVectorDocument(AgriculturalDocument doc) {
+        String key = doc.getId() != null
+                ? String.valueOf(doc.getId())
+                : Integer.toHexString(java.util.Objects.hash(doc.getTitle(), doc.getContent()));
+        // PgVectorStore requires UUID ids; derive a stable one so re-seeding upserts
+        // the same row (ON CONFLICT (id) DO UPDATE) instead of inserting duplicates.
+        String vectorId = java.util.UUID.nameUUIDFromBytes(
+                ("krishivaani-agri-doc-" + key).getBytes(java.nio.charset.StandardCharsets.UTF_8)
+        ).toString();
+        return Document.builder()
+                .id(vectorId)
+                .text(doc.getContent())
+                .metadata(Map.of("id", String.valueOf(doc.getId()),
+                        "title", doc.getTitle(),
+                        "category", doc.getCategory() != null ? doc.getCategory() : "",
+                        "source", doc.getSource() != null ? doc.getSource() : ""
+                ))
+                .build();
     }
 
     // Bulk embed ALL documents in DB - PgVector (with auto-seeding if empty)
@@ -84,13 +103,8 @@ public class EmbeddingService {
         log.info("Found {} documents in database to embed into PgVector", allDocs.size());
 
         List<Document> aiDocs = allDocs.stream()
-                .map(doc -> new Document(doc.getContent(),
-                        Map.of("id", String.valueOf(doc.getId()),
-                                "title", doc.getTitle(),
-                                "category" , doc.getCategory() != null ? doc.getCategory() : "",
-                                "source" , doc.getSource() != null ? doc.getSource() : ""
-                        )
-                )).toList();
+                .map(this::toVectorDocument)
+                .toList();
 
         vectorStore.add(aiDocs);
         log.info("Successfully added {} documents into PgVector store", aiDocs.size());

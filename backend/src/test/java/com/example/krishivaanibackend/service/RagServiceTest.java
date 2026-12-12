@@ -144,6 +144,39 @@ class RagServiceTest {
     }
 
     @Test
+    void answerWithCitations_whenDuplicateChunksRetrieved_returnsDistinctSourcesOnly() {
+        Document duplicateA = Document.builder()
+                .id("chunk-a")
+                .text("Wheat rust is controlled by Propiconazole (Tilt 25 EC) at 1 ml/litre.")
+                .metadata(Map.of("title", "Wheat Rust Control", "source", "ICAR"))
+                .score(0.88)
+                .build();
+        Document duplicateB = Document.builder()
+                .id("chunk-b")
+                .text("  Wheat rust is controlled by   Propiconazole (Tilt 25 EC) at 1 ml/litre. ")
+                .metadata(Map.of("title", "Wheat Rust Control", "source", "ICAR"))
+                .score(0.87)
+                .build();
+        Document distinct = Document.builder()
+                .id("chunk-c")
+                .text("Spray at the flag-leaf stage and repeat after 15 days if symptoms persist.")
+                .metadata(Map.of("title", "Wheat Rust Spray Schedule", "source", "ICAR"))
+                .score(0.71)
+                .build();
+
+        when(vectorStore.similaritySearch(any(SearchRequest.class)))
+                .thenReturn(List.of(duplicateA, duplicateB, distinct));
+
+        mockChatClientFlow("Apply Propiconazole at 1 ml/litre at flag-leaf stage.");
+
+        RagService.RagAnswerResult result = ragService.answerWithCitations("How to treat wheat rust?", "en");
+
+        assertThat(result.sources()).hasSize(2);
+        assertThat(result.sources()).extracting(s -> s.getTitle())
+                .containsExactly("Wheat Rust Control", "Wheat Rust Spray Schedule");
+    }
+
+    @Test
     void answerWithCitations_whenVectorStoreThrows_fallsBackToGeneralLlmAnswer() {
         when(vectorStore.similaritySearch(any(SearchRequest.class)))
                 .thenThrow(new RuntimeException("400: Please pass a valid API key"));
