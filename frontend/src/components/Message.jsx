@@ -1,6 +1,9 @@
+import { useEffect, useRef, useState } from 'react';
 import { ActionBarPrimitive, MessagePrimitive, useAuiState } from '@assistant-ui/react';
-import { Check, Copy } from 'lucide-react';
+import { Check, Copy, Square, Star, Volume2 } from 'lucide-react';
 import SourceList from './SourceList';
+import { useChatActions } from './ChatActionsContext';
+import { detectLanguage, synthesizeSpeech } from '../services/chatService';
 
 function renderInline(text) {
   if (!text) return null;
@@ -77,7 +80,17 @@ function formatMessage(content) {
 }
 
 function AssistantMarkdownText({ text }) {
-  return <div className="kv-md-body">{formatMessage(text)}</div>;
+  return (
+    <div className="kv-md-body" dir="auto">
+      {formatMessage(text)}
+    </div>
+  );
+}
+
+function mapSpeechLocale(lang) {
+  if (lang === 'hi') return 'hi-IN';
+  if (lang === 'kn') return 'kn-IN';
+  return 'en-IN';
 }
 
 export function UserMessage() {
@@ -91,7 +104,7 @@ export function UserMessage() {
       </div>
       <div className="message-content">
         <div className="message-sender">You</div>
-        <div className="message-bubble">
+        <div className="message-bubble" dir="auto">
           <MessagePrimitive.Parts />
         </div>
         {time && <small className="message-time kv-tabular">{time}</small>}
@@ -103,8 +116,87 @@ export function UserMessage() {
 export function AssistantMessage() {
   const custom = useAuiState((s) => s.message.metadata?.custom);
   const isCopied = useAuiState((s) => s.message.isCopied);
+  const contentParts = useAuiState((s) => s.message.content);
+  const { onEvaluate } = useChatActions();
+
   const sources = Array.isArray(custom?.sources) ? custom.sources : [];
   const time = custom?.time;
+  const answerText = Array.isArray(contentParts)
+    ? contentParts
+        .filter((part) => part.type === 'text')
+        .map((part) => part.text || '')
+        .join('\n')
+    : '';
+  const detectedLang = custom?.language || detectLanguage(answerText);
+
+  const [speaking, setSpeaking] = useState(false);
+  const [loadingAudio, setLoadingAudio] = useState(false);
+  const [ttsNotice, setTtsNotice] = useState('');
+  const audioRef = useRef(null);
+  const objectUrlRef = useRef(null);
+
+  const stopPlayback = () => {
+    if (audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current = null;
+    }
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current);
+      objectUrlRef.current = null;
+    }
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    setSpeaking(false);
+  };
+
+  useEffect(() => stopPlayback, []);
+
+  async function handleToggleSpeak() {
+    if (speaking) {
+      stopPlayback();
+      return;
+    }
+    if (!answerText.trim()) return;
+
+    setTtsNotice('');
+    setLoadingAudio(true);
+    try {
+      const blob = await synthesizeSpeech(answerText, detectedLang);
+      if (blob && blob.size > 0 && typeof Audio !== 'undefined') {
+        const url = URL.createObjectURL(blob);
+        objectUrlRef.current = url;
+        const audio = new Audio(url);
+        audioRef.current = audio;
+        audio.onended = () => stopPlayback();
+        audio.onerror = () => {
+          stopPlayback();
+          setTtsNotice('Audio playback failed.');
+        };
+        setSpeaking(true);
+        await audio.play();
+        return;
+      }
+      throw new Error('Empty audio payload');
+    } catch {
+      // Fallback to browser Web Speech API when backend binary TTS isn't available
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
+        const utterance = new SpeechSynthesisUtterance(answerText);
+        utterance.lang = mapSpeechLocale(detectedLang);
+        utterance.onend = () => setSpeaking(false);
+        utterance.onerror = () => {
+          setSpeaking(false);
+          setTtsNotice('Speech synthesis is unavailable on this device.');
+        };
+        setSpeaking(true);
+        window.speechSynthesis.speak(utterance);
+      } else {
+        setTtsNotice('Audio playback is unavailable in this environment.');
+      }
+    } finally {
+      setLoadingAudio(false);
+    }
+  }
 
   return (
     <MessagePrimitive.Root className="chat-message assistant-message">
@@ -115,6 +207,47 @@ export function AssistantMessage() {
         <div className="message-header-row">
           <div className="message-sender">KrishiVaani</div>
           <ActionBarPrimitive.Root className="kv-action-bar" hideWhenRunning>
+            <button
+              type="button"
+              className={`kv-copy-btn ${speaking ? 'is-speaking' : ''}`}
+              onClick={handleToggleSpeak}
+              disabled={loadingAudio}
+              aria-label={speaking ? 'Stop audio playback' : 'Listen to answer'}
+              title={speaking ? 'Stop speaking' : loadingAudio ? 'Generating audio...' : 'Listen'}
+            >
+              {speaking ? (
+                <>
+                  <Square size={12} strokeWidth={2} aria-hidden="true" />
+                  <span>Stop</span>
+                </>
+              ) : (
+                <>
+                  <Volume2 size={13} strokeWidth={1.75} aria-hidden="true" />
+                  <span>{loadingAudio ? 'Loading...' : 'Listen'}</span>
+                </>
+              )}
+            </button>
+
+            {onEvaluate && (
+              <button
+                type="button"
+                className="kv-copy-btn"
+                onClick={() =>
+                  onEvaluate({
+                    questionId: custom?.questionId || null,
+                    query: custom?.query || '',
+                    answer: answerText,
+                    language: detectedLang,
+                  })
+                }
+                aria-label="Rate answer"
+                title="Evaluate response"
+              >
+                <Star size={13} strokeWidth={1.75} aria-hidden="true" />
+                <span>Rate</span>
+              </button>
+            )}
+
             <ActionBarPrimitive.Copy
               className="kv-copy-btn"
               copiedDuration={1800}
@@ -136,9 +269,11 @@ export function AssistantMessage() {
           </ActionBarPrimitive.Root>
         </div>
 
-        <div className="message-bubble">
+        <div className="message-bubble" dir="auto">
           <MessagePrimitive.Parts components={{ Text: AssistantMarkdownText }} />
         </div>
+
+        {ttsNotice && <small className="kv-tts-notice">{ttsNotice}</small>}
 
         <SourceList sources={sources} />
 
@@ -160,7 +295,9 @@ function Message({ message }) {
       <div className="message-content">
         <div className="message-sender">{isUser ? 'You' : 'KrishiVaani'}</div>
 
-        <div className="message-bubble">{formatMessage(message.content)}</div>
+        <div className="message-bubble" dir="auto">
+          {formatMessage(message.content)}
+        </div>
 
         {!isUser && <SourceList sources={message.sources} />}
 

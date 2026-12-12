@@ -6,11 +6,13 @@ export function detectLanguage(text) {
   return 'en';
 }
 
-export async function sendChatMessage(text, language = detectLanguage(text)) {
-  const response = await apiClient.post('/api/v1/chat/message', {
+export async function sendChatMessage(text, language = detectLanguage(text), sessionId) {
+  const body = {
     content: text,
     language,
-  });
+    ...(sessionId ? { sessionId } : {}),
+  };
+  const response = await apiClient.post('/api/v1/chat/message', body);
 
   const payload = response.data;
   const chatDto = payload?.data;
@@ -43,10 +45,10 @@ export async function deleteChatMessage(id) {
   await apiClient.delete(`/api/v1/chat/history/${id}`);
 }
 
-export async function transcribeAudio(audioBlob, language = 'hi') {
+export async function transcribeAudio(audioBlob, language = 'auto') {
   const formData = new FormData();
   formData.append('audio', audioBlob, 'voice-query.webm');
-  formData.append('language', language === 'auto' ? 'hi' : language);
+  formData.append('language', language || 'auto');
 
   const response = await apiClient.post('/api/v1/voice/transcribe', formData, {
     headers: { 'Content-Type': 'multipart/form-data' },
@@ -57,4 +59,39 @@ export async function transcribeAudio(audioBlob, language = 'hi') {
     throw new Error('No speech could be transcribed from the recording.');
   }
   return text.trim();
+}
+
+export async function synthesizeSpeech(text, language = detectLanguage(text)) {
+  const resolvedLang = language === 'auto' || !language ? detectLanguage(text) : language;
+  const response = await apiClient.post(
+    '/api/v1/voice/tts',
+    { text, language: resolvedLang },
+    { responseType: 'blob' }
+  );
+  return response.data;
+}
+
+export async function sendVoiceQuery(audioBlob, language = 'auto', sessionId, includeAudio = true) {
+  const formData = new FormData();
+  formData.append('audio', audioBlob, 'voice-query.webm');
+  formData.append('language', language || 'auto');
+  formData.append('includeAudio', String(includeAudio));
+  if (sessionId) {
+    formData.append('sessionId', sessionId);
+  }
+
+  const response = await apiClient.post('/api/v1/voice/query', formData, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+  });
+
+  const data = response.data?.data;
+  if (!data?.answer) {
+    throw new Error('Voice pipeline did not return an answer.');
+  }
+  return data;
+}
+
+export async function submitEvaluationFeedback(feedback) {
+  const response = await apiClient.post('/api/v1/feedback', feedback);
+  return response.data?.data;
 }

@@ -8,6 +8,8 @@ vi.mock('../services/chatService', async () => {
     ...actual,
     getChatHistory: vi.fn(),
     sendChatMessage: vi.fn(),
+    synthesizeSpeech: vi.fn(),
+    submitEvaluationFeedback: vi.fn(),
   };
 });
 
@@ -40,7 +42,11 @@ describe('Chat Component', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
 
     await waitFor(() => {
-      expect(chatService.sendChatMessage).toHaveBeenCalledWith('How to treat wheat rust?', 'hi');
+      expect(chatService.sendChatMessage).toHaveBeenCalledWith(
+        'How to treat wheat rust?',
+        'hi',
+        expect.any(String)
+      );
     });
 
     expect(await screen.findByText('Use Propiconazole 25 EC.')).toBeInTheDocument();
@@ -95,14 +101,50 @@ describe('Chat Component', () => {
     await waitFor(() => {
       expect(chatService.sendChatMessage).toHaveBeenCalledWith(
         'How do I identify and treat wheat rust disease?',
-        'en'
+        'en',
+        expect.any(String)
       );
     });
 
     expect(await screen.findByText('Apply Propiconazole 25 EC at 1 ml/litre.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /copy answer/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /listen to answer/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /rate answer/i })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /record voice question/i }));
     expect(await screen.findByRole('alert')).toHaveTextContent(/voice recording is not supported/i);
+  });
+
+  it('renders Devanagari and Kannada responses and opens feedback modal from Rate button', async () => {
+    chatService.sendChatMessage
+      .mockResolvedValueOnce({
+        id: 31,
+        answer: 'धान की फसल में पत्तियां पीली नाइट्रोजन की कमी से होती हैं।',
+        sources: [],
+      })
+      .mockResolvedValueOnce({
+        id: 32,
+        answer: 'ಭತ್ತದ ಬೆಳೆಯಲ್ಲಿ ಎಲೆಗಳು ಹಳದಿ ಬಣ್ಣಕ್ಕೆ ತಿರುಗಲು ಸಾರಜನಕದ ಕೊರತೆ ಕಾರಣ.',
+        sources: [],
+      });
+
+    render(<Chat />);
+
+    fireEvent.click(screen.getByRole('button', { name: /धान में ब्लास्ट रोग की रोकथाम/i }));
+    expect(
+      await screen.findByText('धान की फसल में पत्तियां पीली नाइट्रोजन की कमी से होती हैं।')
+    ).toBeInTheDocument();
+
+    const input = screen.getByLabelText('Your message');
+    fireEvent.change(input, { target: { value: 'ಹತ್ತಿ ಬೆಳೆಗೆ ನೀರಾವರಿ?' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
+    expect(
+      await screen.findByText('ಭತ್ತದ ಬೆಳೆಯಲ್ಲಿ ಎಲೆಗಳು ಹಳದಿ ಬಣ್ಣಕ್ಕೆ ತಿರುಗಲು ಸಾರಜನಕದ ಕೊರತೆ ಕಾರಣ.')
+    ).toBeInTheDocument();
+
+    const rateButtons = screen.getAllByRole('button', { name: /rate answer/i });
+    fireEvent.click(rateButtons[0]);
+    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    expect(screen.getByLabelText('Farmer Question')).toHaveValue('धान में ब्लास्ट रोग की रोकथाम कैसे करें?');
   });
 });

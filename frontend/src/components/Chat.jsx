@@ -9,6 +9,7 @@ import {
 import {
   ArrowDown,
   ArrowUp,
+  ClipboardCheck,
   Languages,
   LogOut,
   Menu,
@@ -25,6 +26,8 @@ import LoadingSpinner from './LoadingSpinner';
 import ErrorState from './ErrorState';
 import { KrishiVaaniLogo } from './KrishiVaaniLogo';
 import { AssistantMessage, UserMessage } from './Message';
+import { ChatActionsContext } from './ChatActionsContext';
+import FeedbackModal from './FeedbackModal';
 import {
   detectLanguage,
   getChatHistory,
@@ -70,6 +73,9 @@ function convertMessage(message) {
       custom: {
         sources: Array.isArray(message.sources) ? message.sources : [],
         time: message.time || '',
+        query: message.query || '',
+        language: message.language || '',
+        questionId: message.questionId || null,
       },
     },
   };
@@ -192,6 +198,8 @@ function Chat() {
   const [loading, setLoading] = useState(false);
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [feedbackOpen, setFeedbackOpen] = useState(false);
+  const [feedbackDraft, setFeedbackDraft] = useState(null);
 
   const activeConversation = useMemo(
     () => conversations.find((c) => c.id === activeId) || null,
@@ -215,6 +223,9 @@ function Chat() {
           if (q.answer) {
             rows.push({
               id: `a-${q.id}`,
+              questionId: q.id,
+              query: q.content,
+              language: q.language || detectLanguage(q.answer),
               role: 'assistant',
               content: q.answer,
               sources: Array.isArray(q.sources) ? q.sources : [],
@@ -292,9 +303,12 @@ function Chat() {
       setLoading(true);
       try {
         const resolvedLang = language === 'auto' ? detectLanguage(text) : language;
-        const { id, answer, sources } = await sendChatMessage(text, resolvedLang);
+        const { id, answer, sources } = await sendChatMessage(text, resolvedLang, targetId);
         const assistantMessage = {
           id: id || `a-${Date.now() + 1}`,
+          questionId: typeof id === 'number' ? id : null,
+          query: text,
+          language: resolvedLang,
           role: 'assistant',
           content: answer,
           sources,
@@ -350,6 +364,30 @@ function Chat() {
     setLastFailedMessage('');
     setMobileSidebarOpen(false);
   }
+
+  function handleOpenEvaluate(payload) {
+    if (payload) {
+      setFeedbackDraft(payload);
+    } else {
+      const lastAssistant = [...messages].reverse().find((m) => m.role === 'assistant');
+      const lastUser = [...messages].reverse().find((m) => m.role === 'user');
+      setFeedbackDraft({
+        questionId: lastAssistant?.questionId || null,
+        query: lastAssistant?.query || lastUser?.content || '',
+        answer: lastAssistant?.content || '',
+        language: lastAssistant?.language || (language === 'auto' ? 'en' : language),
+      });
+    }
+    setFeedbackOpen(true);
+  }
+
+  const chatActions = useMemo(
+    () => ({
+      onEvaluate: handleOpenEvaluate,
+    }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [messages, language]
+  );
 
   const isEmpty = messages.length === 0;
 
@@ -479,6 +517,17 @@ function Chat() {
             <button
               type="button"
               className="logout-button"
+              onClick={() => handleOpenEvaluate()}
+              aria-label="Open evaluation feedback form"
+              title="Evaluate AI response"
+            >
+              <ClipboardCheck size={15} strokeWidth={1.75} aria-hidden="true" />
+              <span>Evaluate</span>
+            </button>
+
+            <button
+              type="button"
+              className="logout-button"
               onClick={() => {
                 removeToken();
                 window.location.href = '/login';
@@ -490,7 +539,8 @@ function Chat() {
           </div>
         </header>
 
-        <AssistantRuntimeProvider runtime={runtime}>
+        <ChatActionsContext.Provider value={chatActions}>
+          <AssistantRuntimeProvider runtime={runtime}>
           <ThreadPrimitive.Root className="kv-thread">
             {isEmpty ? (
               <div className="kv-empty-viewport">
@@ -573,8 +623,18 @@ function Chat() {
               </>
             )}
           </ThreadPrimitive.Root>
-        </AssistantRuntimeProvider>
+          </AssistantRuntimeProvider>
+        </ChatActionsContext.Provider>
       </main>
+
+      {feedbackOpen && (
+        <FeedbackModal
+          key={`${feedbackDraft?.questionId || 'new'}-${feedbackDraft?.answer?.slice(0, 16) || 'empty'}`}
+          isOpen
+          initialData={feedbackDraft}
+          onClose={() => setFeedbackOpen(false)}
+        />
+      )}
     </div>
   );
 }
