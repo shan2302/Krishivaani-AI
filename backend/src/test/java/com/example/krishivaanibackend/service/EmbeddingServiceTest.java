@@ -44,13 +44,21 @@ class EmbeddingServiceTest {
         AgriculturalDocument doc = new AgriculturalDocument("Soil pH", "Apply lime.", "soil-health", "GoI");
 
         embeddingService.embedAndStore(doc);
+        embeddingService.embedAndStore(doc);
 
         @SuppressWarnings("unchecked")
         ArgumentCaptor<List<Document>> captor = ArgumentCaptor.forClass(List.class);
-        verify(vectorStore).add(captor.capture());
+        verify(vectorStore, times(2)).add(captor.capture());
         assertThat(captor.getValue()).hasSize(1);
         assertThat(captor.getValue().get(0).getMetadata())
                 .containsEntry("title", "Soil pH")
                 .containsEntry("category", "soil-health");
+
+        // Ids must be valid UUIDs (PgVectorStore requirement) and stable across calls,
+        // otherwise every restart inserts another duplicate vector row.
+        String firstId = captor.getAllValues().get(0).get(0).getId();
+        String secondId = captor.getAllValues().get(1).get(0).getId();
+        assertThat(java.util.UUID.fromString(firstId)).isNotNull();
+        assertThat(secondId).isEqualTo(firstId);
     }
 }
