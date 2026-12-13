@@ -1,0 +1,36 @@
+page_start,page_end,section,language,in_kb_scope,text_encoding,language_basis
+1,16,Front matter (cover; forewords; contents),mixed,no,mixed (pp.3-12 Hindi in legacy Kruti Dev font),pages 3-12: Kruti Dev Hindi word signature (248 hits); front matter is not advisory content
+17,20,Andaman and Nicobar Islands,hi,yes,legacy font (Kruti Dev) - extracts as Latin,Kruti Dev Hindi word signature: 590 hits vs 3 English words; pp.19-20 text layer also holds Telugu from the facing spread page
+21,34,Andhra Pradesh,te,no,Unicode,Telugu script detected
+35,38,Arunachal Pradesh,hi,yes,legacy font (Kruti Dev) - extracts as Latin,Kruti Dev Hindi word signature: 618 hits vs 1 English word; pp.37-38 text layer also holds Bengali-Assamese from the facing spread page
+39,46,Assam,as,no,Unicode,Bengali-Assamese script detected
+47,52,Bihar,hi,yes,legacy font (Kruti Dev) - extracts as Latin,Kruti Dev Hindi word signature: 1192 hits; OCR sample p.48 reads as Hindi
+53,58,Chhattisgarh,hi,yes,legacy font (Kruti Dev) - extracts as Latin,Kruti Dev Hindi word signature: 1190 hits vs 3 English words
+59,62,Goa,kok,no,Unicode Devanagari,text sample p.60 is Konkani (e.g. आनी; वाठारांतली)
+63,78,Gujarat,gu,no,Unicode,Gujarati script detected
+79,84,Haryana and Delhi,hi,yes,legacy font (Kruti Dev) - extracts as Latin,Kruti Dev Hindi word signature: 1019 hits vs 8 English words
+85,100,Himachal Pradesh,hi,yes,Unicode Devanagari with dropped conjuncts (U+FFFD),text sample p.90 is Hindi (धान की किस्म ... रोपाई करें)
+101,108,Jammu and Kashmir (Devanagari part),doi,no,Unicode Devanagari with dropped conjuncts,text sample p.104 is Dogri (छिड़को; खातर; अते)
+109,122,Jammu and Kashmir (remaining part),und,no,Unicode Perso-Arabic script,Arabic-script letters are 89% of letters (Urdu or Kashmiri; not distinguished)
+123,126,Jharkhand,hi,yes,legacy font (Kruti Dev) - extracts as Latin,Kruti Dev Hindi word signature: 888 hits vs 1 English word
+127,140,Karnataka,kn,yes,Unicode Kannada with broken conjuncts (e.g. ಪಿತಿ for ಪ್ರತಿ),Kannada script; OCR sample p.132 reads as correct Kannada; pp.127-128 text layer also holds Latin text and pp.139-140 Malayalam from facing spread pages
+141,146,Kerala,ml,no,Unicode,Malayalam script detected
+147,150,Ladakh,und,no,Unicode Tibetan script,Tibetan-script letters are 91% of letters (Ladakhi/Bhoti; not distinguished)
+151,152,Lakshadweep,ml,no,Unicode,Malayalam-script letters are 98% of letters
+153,158,Madhya Pradesh,hi,yes,legacy font (Kruti Dev) - extracts as Latin,Kruti Dev Hindi word signature: 1164 hits vs 2 English words
+159,164,Maharashtra,mr,no,Unicode Devanagari,text sample p.160 is Marathi (मक्याची पेरणी ... करावी)
+165,168,Manipur,mni,no,legacy font - extracts as Latin,no Hindi or English signature
+169,172,Meghalaya,und,no,Latin-script local language,no Hindi signature; few English function words
+173,176,Mizoram,und,no,Latin-script local language,no Hindi signature
+177,182,Nagaland,und,no,Latin-script local language,no Hindi signature
+183,188,Odisha,or,no,Unicode,Odia script detected
+189,208,Punjab,pa,no,legacy font - extracts as Latin,weak Hindi signature (246 hits over 20 pages); treated as Punjabi and excluded
+209,224,Rajasthan,hi,yes,legacy font (Kruti Dev) - extracts as Latin,Kruti Dev Hindi word signature: 3432 hits vs 8 English words
+225,228,Sikkim,und,no,mixed,weak signature (12 hits)
+229,240,Tamil Nadu and Puducherry,ta,no,Unicode,Tamil script detected
+241,252,Telangana,te,no,Unicode,Telugu script detected
+253,254,Tripura,bn,no,Unicode,Bengali script detected
+255,268,Uttar Pradesh,hi,yes,Unicode Devanagari with dropped conjuncts (U+FFFD),text sample p.260 is Hindi (नर्सरी जून के प्रथम पखवाड़े में बोएं); pp.255-256 text layer also holds Bengali from the facing spread page
+269,278,Uttarakhand,hi,yes,legacy font (Kruti Dev) - extracts as Latin,Kruti Dev Hindi word signature: 2894 hits vs 4 English words
+279,292,West Bengal,bn,no,Unicode,Bengali script detected
+293,294,Back matter,mixed,no,mixed,not advisory content

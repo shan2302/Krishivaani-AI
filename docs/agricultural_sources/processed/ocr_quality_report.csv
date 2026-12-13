@@ -1,0 +1,107 @@
+page,language,section,ocr_chars,target_script_share,mean_word_confidence,words,review_status
+17,hi,Andaman and Nicobar Islands,3095,0.979,89.6,579,ocr_unreviewed
+18,hi,Andaman and Nicobar Islands,3141,0.986,90.3,574,ocr_unreviewed
+19,hi,Andaman and Nicobar Islands,3263,0.984,92.7,613,ocr_unreviewed
+20,hi,Andaman and Nicobar Islands,1638,0.274,41.0,288,excluded_target_script_below_0.5
+35,hi,Arunachal Pradesh,3037,0.975,87.4,574,ocr_unreviewed
+36,hi,Arunachal Pradesh,4944,0.973,87.5,932,ocr_unreviewed
+37,hi,Arunachal Pradesh,2646,0.971,91.7,505,ocr_unreviewed
+38,hi,Arunachal Pradesh,1657,0.472,53.2,340,excluded_target_script_below_0.5
+47,hi,Bihar,2926,0.966,88.1,550,ocr_unreviewed
+48,hi,Bihar,3553,0.981,90.4,685,ocr_unreviewed
+49,hi,Bihar,4001,0.978,90.5,789,ocr_unreviewed
+50,hi,Bihar,3558,0.99,92.1,679,ocr_unreviewed
+51,hi,Bihar,1568,0.962,91.1,310,ocr_unreviewed
+52,hi,Bihar,2425,0.979,88.6,454,ocr_unreviewed
+53,hi,Chhattisgarh,3695,0.979,89.1,678,ocr_unreviewed
+54,hi,Chhattisgarh,3567,0.962,87.4,652,ocr_unreviewed
+55,hi,Chhattisgarh,3690,0.981,88.2,691,ocr_unreviewed
+56,hi,Chhattisgarh,3263,0.989,92.2,649,ocr_unreviewed
+57,hi,Chhattisgarh,3648,0.973,92.8,711,ocr_unreviewed
+58,hi,Chhattisgarh,1194,0.99,93.4,227,ocr_unreviewed
+79,hi,Haryana and Delhi,2386,0.974,87.6,445,ocr_unreviewed
+80,hi,Haryana and Delhi,3433,0.988,88.4,630,ocr_unreviewed
+81,hi,Haryana and Delhi,3081,0.98,86.0,561,ocr_unreviewed
+82,hi,Haryana and Delhi,2891,0.975,89.2,554,ocr_unreviewed
+83,hi,Haryana and Delhi,3444,0.981,89.7,663,ocr_unreviewed
+84,hi,Haryana and Delhi,3137,0.986,92.6,625,ocr_unreviewed
+85,hi,Himachal Pradesh,1388,0.959,94.5,279,ocr_unreviewed
+86,hi,Himachal Pradesh,1652,0.997,93.7,313,ocr_unreviewed
+87,hi,Himachal Pradesh,2752,0.974,93.2,529,ocr_unreviewed
+88,hi,Himachal Pradesh,2130,0.981,88.7,388,ocr_unreviewed
+89,hi,Himachal Pradesh,2181,0.962,90.6,426,ocr_unreviewed
+90,hi,Himachal Pradesh,2461,0.962,86.8,454,ocr_unreviewed
+91,hi,Himachal Pradesh,2230,0.951,90.1,429,ocr_unreviewed
+92,hi,Himachal Pradesh,2490,0.977,90.6,462,ocr_unreviewed
+93,hi,Himachal Pradesh,1884,0.943,88.8,373,ocr_unreviewed
+94,hi,Himachal Pradesh,2456,0.973,86.4,480,ocr_unreviewed
+95,hi,Himachal Pradesh,2920,0.97,91.9,576,ocr_unreviewed
+96,hi,Himachal Pradesh,1937,0.977,91.2,367,ocr_unreviewed
+97,hi,Himachal Pradesh,2221,0.973,90.7,405,ocr_unreviewed
+98,hi,Himachal Pradesh,3068,0.975,89.7,560,ocr_unreviewed
+99,hi,Himachal Pradesh,3281,0.986,93.2,591,ocr_unreviewed
+100,hi,Himachal Pradesh,1719,0.967,91.9,311,ocr_unreviewed
+123,hi,Jharkhand,1989,0.976,92.0,402,ocr_unreviewed
+124,hi,Jharkhand,3544,0.969,86.9,631,ocr_unreviewed
+125,hi,Jharkhand,4418,0.979,89.9,851,ocr_unreviewed
+126,hi,Jharkhand,3829,0.981,90.7,735,ocr_unreviewed
+127,kn,Karnataka,1662,0.303,55.4,423,excluded_target_script_below_0.5
+128,kn,Karnataka,1514,0.99,93.7,195,ocr_unreviewed
+129,kn,Karnataka,3056,0.963,88.9,419,ocr_unreviewed
+130,kn,Karnataka,3071,0.98,91.6,379,ocr_unreviewed
+131,kn,Karnataka,2775,0.96,89.0,391,ocr_unreviewed
+132,kn,Karnataka,3076,0.969,90.3,407,ocr_unreviewed
+133,kn,Karnataka,3560,0.976,93.0,458,ocr_unreviewed
+134,kn,Karnataka,3122,0.98,88.0,433,ocr_unreviewed
+135,kn,Karnataka,2567,0.973,88.4,336,ocr_unreviewed
+136,kn,Karnataka,3062,0.96,85.6,408,ocr_unreviewed
+137,kn,Karnataka,2804,0.958,84.6,406,ocr_unreviewed
+138,kn,Karnataka,2395,0.993,89.8,293,ocr_unreviewed
+139,kn,Karnataka,714,0.981,89.2,93,ocr_unreviewed
+140,kn,Karnataka,1904,0.346,40.8,252,excluded_target_script_below_0.5
+153,hi,Madhya Pradesh,2465,0.983,86.8,455,ocr_unreviewed
+154,hi,Madhya Pradesh,3810,0.972,87.8,698,ocr_unreviewed
+155,hi,Madhya Pradesh,3917,0.972,88.2,751,ocr_unreviewed
+156,hi,Madhya Pradesh,3617,0.985,92.5,720,ocr_unreviewed
+157,hi,Madhya Pradesh,4014,0.989,92.8,771,ocr_unreviewed
+158,hi,Madhya Pradesh,676,0.956,90.8,128,ocr_unreviewed
+209,hi,Rajasthan,4182,0.991,93.5,806,ocr_unreviewed
+210,hi,Rajasthan,4510,0.98,87.6,795,ocr_unreviewed
+211,hi,Rajasthan,4679,0.981,87.0,843,ocr_unreviewed
+212,hi,Rajasthan,4257,0.985,86.7,765,ocr_unreviewed
+213,hi,Rajasthan,4779,0.978,86.0,860,ocr_unreviewed
+214,hi,Rajasthan,4307,0.992,86.9,775,ocr_unreviewed
+215,hi,Rajasthan,4664,0.988,88.0,825,ocr_unreviewed
+216,hi,Rajasthan,4425,0.98,87.6,799,ocr_unreviewed
+217,hi,Rajasthan,4636,0.986,89.0,858,ocr_unreviewed
+218,hi,Rajasthan,4092,0.977,90.3,790,ocr_unreviewed
+219,hi,Rajasthan,4728,0.987,91.5,917,ocr_unreviewed
+220,hi,Rajasthan,4484,0.984,90.2,855,ocr_unreviewed
+221,hi,Rajasthan,3816,0.969,88.9,725,ocr_unreviewed
+222,hi,Rajasthan,4773,0.989,91.6,909,ocr_unreviewed
+223,hi,Rajasthan,4529,0.986,91.1,883,ocr_unreviewed
+224,hi,Rajasthan,3576,0.986,93.1,703,ocr_unreviewed
+255,hi,Uttar Pradesh,918,0.346,53.1,195,excluded_target_script_below_0.5
+256,hi,Uttar Pradesh,1669,0.98,90.8,326,ocr_unreviewed
+257,hi,Uttar Pradesh,3071,0.983,89.8,557,ocr_unreviewed
+258,hi,Uttar Pradesh,3016,0.974,88.7,555,ocr_unreviewed
+259,hi,Uttar Pradesh,2522,0.961,89.5,476,ocr_unreviewed
+260,hi,Uttar Pradesh,2577,0.987,91.0,482,ocr_unreviewed
+261,hi,Uttar Pradesh,3028,0.972,88.4,570,ocr_unreviewed
+262,hi,Uttar Pradesh,1761,0.974,87.5,322,ocr_unreviewed
+263,hi,Uttar Pradesh,2695,0.986,91.3,497,ocr_unreviewed
+264,hi,Uttar Pradesh,2361,0.978,86.7,431,ocr_unreviewed
+265,hi,Uttar Pradesh,3013,0.96,89.8,555,ocr_unreviewed
+266,hi,Uttar Pradesh,2895,0.981,90.2,567,ocr_unreviewed
+267,hi,Uttar Pradesh,2947,0.984,92.8,555,ocr_unreviewed
+268,hi,Uttar Pradesh,311,0.922,92.3,62,ocr_unreviewed
+269,hi,Uttarakhand,4547,0.991,86.3,844,ocr_unreviewed
+270,hi,Uttarakhand,4280,0.977,87.4,812,ocr_unreviewed
+271,hi,Uttarakhand,5204,0.975,88.5,974,ocr_unreviewed
+272,hi,Uttarakhand,5345,0.988,89.4,1040,ocr_unreviewed
+273,hi,Uttarakhand,4151,0.966,87.4,782,ocr_unreviewed
+274,hi,Uttarakhand,5117,0.985,88.9,932,ocr_unreviewed
+275,hi,Uttarakhand,5888,0.979,92.1,1108,ocr_unreviewed
+276,hi,Uttarakhand,3299,0.994,92.8,594,ocr_unreviewed
+277,hi,Uttarakhand,5666,0.985,91.7,1050,ocr_unreviewed
+278,hi,Uttarakhand,3406,0.98,92.4,651,ocr_unreviewed
