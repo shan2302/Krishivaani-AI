@@ -72,3 +72,84 @@ Paths are relative to `backend/src/main/java/com/example/krishivaanibackend/` un
 4. **Seed rollback.** `EmbeddingService.embedAll()` is `@Transactional`, so when embedding fails
    the four seed documents are not saved either (observed: 0 rows). Harmless, but worth knowing
    when reading row counts.
+
+---
+
+# Phase 1 — changes and evidence (2026-12-13)
+
+Paths are relative to `backend/src/main/java/com/example/krishivaanibackend/` unless stated.
+All counts come from `DocumentIngestionPipelineRealPdfEvidenceTest` (`sh mvnw test
+-Dtest=DocumentIngestionPipelineRealPdfEvidenceTest -Dkv.evidence=true`), which runs the production
+chunking settings on the real files with a mocked vector store.
+
+## Ingestion fixes (KV-047, KV-048, KV-049)
+
+| Finding (Phase 0) | Change | Evidence after the change |
+|---|---|---|
+| Tika returned one document per PDF with no page numbers | `service/DocumentIngestionPipeline.java:164` `extractPdfPages()` reads PDFs page by page with PDFBox; every page keeps `page` metadata | English PDF: 302 non-blank pages → 599 chunks, all carrying `page` |
+| ICAR pages are two-page spreads whose text layer also holds the facing page, so plain extraction duplicates text | `:147` `VisibleAreaTextStripper` keeps only glyphs inside the page's crop box | Extracted English text fell from 1,636,833 to 817,362 chars; pages whose text equals the previous page: 1 (English), 0 (regional) |
+| No overlap (Spring AI's `TokenTextSplitter` has none) | `:307` `withOverlap()` prepends up to `krishivaani.ingestion.chunk-overlap-chars=200` chars of the previous chunk of the same page, cut at whitespace | Unit test `DocumentIngestionPipelineChunkingTest` (overlap stays within a page) |
+| After 500 chunks the splitter appended the rest as one giant chunk (47% / 88% of the text) | The splitter's per-input cap is applied per page; the per-upload limit `max-num-chunks=5000` throws (`:263`) instead of truncating | Largest chunk: 2,348 chars (English), 2,379 chars (regional) — no overflow chunk |
+| No `language`, `crop`, `page` on chunks | `:248` `buildChunks()` writes `page`, `language` (explicit upload value, else detected from the chunk's script by `service/ChunkMetadataTagger.java:199`) and `crop` (`:234`, English/Hindi/Kannada vocabularies mapped to one English name) | English PDF: en = 599 chunks, 36 crops tagged. Hindi OCR text: hi = 653, 30 crops. Kannada OCR text: kn = 119 (+1 detected en; stored as kn because the uploader passes `language=kn`), 20 crops |
+
+Regional PDF with the same pipeline (for reference, it is **not** ingested raw): 289 pages, 1,701 chunks,
+languages bn=197, en=478, gu=89, hi=228, kn=128, ml=85, or=52, ta=57, te=272, und=115. Most "en"
+chunks there are legacy-font Hindi that extracts as Latin text, which is why Hindi/Kannada are OCR'd.
+
+## Metadata filtering (KV-053, KV-072)
+
+- `service/MetadataFilter.java:51` `toExpression()` builds `language == … AND crop == … AND category == …`
+  with Spring AI's `FilterExpressionBuilder` (values normalised: `Hindi` → `hi`, `paddy`/`धान`/`ಭತ್ತ` → `Rice`).
+- `service/RagService.java:85` `retrieve()` searches with the filter; if nothing comes back it retries
+  **without the language condition only** (`:94`), keeping crop and category.
+- `service/KnowledgeServiceImpl.java:110` `retrieveCitations(…, MetadataFilter)` and
+  `GET /api/v1/knowledge/search?language=&crop=&category=` expose the same filter; upload accepts
+  `language` and `crop`.
+- Verified against a real PostgreSQL 16 + pgvector 0.6.0 table by
+  `integration/PgVectorMetadataFilterIntegrationTest` (6 tests, opt-in with `-Dkv.pgvector.url=…`):
+  metadata stored as JSON, cosine ranking, language filter, crop filter (crop is a list; jsonpath `==`
+  matches list members), crop AND category combined, and the language fallback keeping the crop condition. Unit tests: `RagServiceMetadataFilterTest` (4), `ChunkMetadataTaggerTest` (13),
+  `DocumentIngestionPipelineChunkingTest` (6).
+
+## Regional sources (KV-094, KV-095 preparation)
+
+- `docs/agricultural_sources/metadata/regional_edition_page_map.csv`: state section → language, text encoding
+  and the evidence for the language. In scope: 92 Hindi pages (11 states/UTs) and 14 Kannada pages (Karnataka).
+- `research/scripts/prepare_regional_sources.py`: Tesseract OCR of those pages →
+  `docs/agricultural_sources/processed/ICAR_KHARIF_2025_REGIONAL_{HI,KN}.txt` plus
+  `ocr_quality_report.csv`. 5 section-boundary pages whose letters are mostly another script are left out
+  (target-script share < 0.5). Kept: Hindi 89 pages, Kannada 12 pages; median page confidence 89.9 / 89.1.
+  **The OCR text is unreviewed**: numbers and variety codes are sometimes misread.
+- Live ingestion: **NOT COMPUTED** (no Gemini key). See `docs/task-evidence/ingestion_runs.md`.
+
+## Source audit (KV-046, KV-133)
+
+- `documents.json`: file paths corrected to the files on disk, SHA-256 and page counts added, OCR outputs
+  listed as derived texts.
+- `verification_log.csv`: 2 verified documents + 29 candidates from ICAR institutes, SAUs (UAS Bangalore,
+  PAU), ICAR-CRIDA, IMD, ICRISAT and Vikaspedia, each with the URL found, status
+  `pending_download_and_review`. Language split of the candidates: English 19, Hindi 4, Kannada 1,
+  multilingual 1, to-verify 5. **Kannada sources are the gap**: only one Kannada candidate (IMD agromet
+  bulletin) was found by search. None was downloaded: their hosts are not reachable from the build
+  environment.
+
+## Top-K sweep (KV-071)
+
+- `research/scripts/topk_sweep.py`: K = 3, 5, 8, 10 over the answerable English questions; hit rate,
+  precision@K, MRR; raw responses cached in `research/results/raw/topk_sweep.jsonl`. Scoring was checked
+  against a mock backend with known answers.
+- Result: **NOT COMPUTED** — the backend cannot embed queries without the Gemini key
+  (`research/results/tables/kv071_topk_sweep.csv`, `research/results/kv071_topk_sweep_note.md`).
+
+## Verdicts after Phase 1
+
+| Task | Verdict |
+|---|---|
+| KV-047 | Done – verified (page-level PDF extraction) |
+| KV-048 | Done – verified offline (overlap, no overflow chunk); live embedding still blocked |
+| KV-049 | Done – verified offline (page, language, crop on every chunk) |
+| KV-053 | Done – verified on real pgvector with a test embedding model; live Gemini search blocked |
+| KV-072 | Done – verified on real pgvector; live search blocked |
+| KV-046 / KV-133 | Audit done; candidates need manual download and review |
+| KV-094 / KV-095 | Inputs and runner ready; live ingestion NOT COMPUTED (needs key) |
+| KV-071 | Script ready and checked; numbers NOT COMPUTED (needs key) |
