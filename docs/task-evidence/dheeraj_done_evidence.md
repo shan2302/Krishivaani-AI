@@ -153,3 +153,31 @@ chunks there are legacy-font Hindi that extracts as Latin text, which is why Hin
 | KV-046 / KV-133 | Audit done; candidates need manual download and review |
 | KV-094 / KV-095 | Inputs and runner ready; live ingestion NOT COMPUTED (needs key) |
 | KV-071 | Script ready and checked; numbers NOT COMPUTED (needs key) |
+
+## Phase 2: evaluation datasets (KV-150, KV-151, KV-152, KV-099)
+
+Location: `docs/research/datasets/` (the existing convention). Details: `docs/research/datasets/README.md`
+sections 9 to 11.
+
+- **KV-150 English, 50 -> 100.** The 48 original answerable rows were re-checked against the visible text
+  of each cited page: 46 rows had at least one field that did not match the page (93 field changes, e.g. wrong
+  page in the spread, wrong doses, wrong varieties, wrong state). Each change is logged in
+  `english_corrections_log.csv`. Added ENQ051-ENQ098 (48 answerable, 16 more state sections) and
+  ENQ099/ENQ100 (unanswerable controls: MSP and PMFBY do not occur in the document). IDs unchanged.
+  The teammate's `validate_english_dataset.py` passes on the 100-row file.
+- **KV-151 Hindi, 100.** 40 `native_source` questions written from the Hindi pages of the regional
+  edition (9 states); 60 `machine_translated_needs_review` translations of English questions. The OCR
+  misreads digits, so all numbers come from the page's own text layer (Kruti Dev or Unicode).
+- **KV-152 / KV-099 Kannada, 100.** 41 `native_source` questions from the Karnataka pages 128-139
+  (the only Kannada pages); 59 `machine_translated_needs_review` translations.
+- **Shortfall (reported, not padded):** 100 per language is reached only with translations; 60 Hindi and
+  59 Kannada rows still need review by a native speaker.
+- **Validation** (`research/scripts/validate_datasets.py`, output in `validation_report.txt`): PASS.
+  All numbers in the reference answer are on the cited page for 89/89 English, 91/91 Hindi and 94/94
+  Kannada answerable rows that contain numbers. A negative run with 4 injected faults failed on all 4.
+
+| Task | Verdict |
+|---|---|
+| KV-150 | Done – verified (100 rows, page-checked, validators pass) |
+| KV-151 | Done – 100 rows; 60 translated rows need native-speaker review |
+| KV-152 / KV-099 | Done – 100 rows; 59 translated rows need native-speaker review |
