@@ -14,9 +14,11 @@
                 "Pest Management",
                 "Disease Management"
             ],
-            "source_url": "https://icar.gov.in/en/icar-kharif-agro-advisories-farmers-2025-1",
-            "file": "raw/ICAR/English/ICAR_Kharif_Agro_Advisories_2025_English.pdf",
-            "verification_status": "pending_review"
+            "source_url": "https://www.icar.org.in/en/icar-kharif-agro-advisories-farmers-2025",
+            "file": "raw/ICAR/English/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf",
+            "verification_status": "pending_review",
+            "sha256": "544c04c8cfa7d77972e32a446a629b868d9031e538236c2037eb2f196e78e246",
+            "pdf_pages": 310
         },
         {
             "document_id": "ICAR_KHARIF_2025_REGIONAL",
@@ -32,9 +34,27 @@
                 "Pest Management",
                 "Disease Management"
             ],
-            "source_url": "https://icar.gov.in/en/icar-kharif-agro-advisories-farmers-2025-regional-languages-edition-1",
-            "file": "raw/ICAR/Regional_Languages/ICAR_Kharif_Agro_Advisories_2025_Regional_Languages.pdf",
-            "verification_status": "pending_review"
+            "source_url": "https://icar.org.in/sites/default/files/Circulars/ICAR-Kharif-Agro-Advisories-for-Farmers-2025__multi-language.pdf",
+            "file": "raw/ICAR/Regional_Languages/ICAR-Kharif-Agro-Advisories-for-Farmers-2025__multi-language (1).pdf",
+            "verification_status": "pending_review",
+            "sha256": "c19d05014d4b8de1acc5a5a8e7eb0feb8d6f079893e2ac735ca8dc6cfa5e8525",
+            "pdf_pages": 294,
+            "page_language_map": "metadata/regional_edition_page_map.csv",
+            "derived_texts": [
+                {
+                    "language": "Hindi",
+                    "file": "processed/ICAR_KHARIF_2025_REGIONAL_HI.txt",
+                    "method": "Tesseract OCR (hin+eng, 300 dpi) of the in-scope Hindi state sections",
+                    "review_status": "ocr_unreviewed"
+                },
+                {
+                    "language": "Kannada",
+                    "file": "processed/ICAR_KHARIF_2025_REGIONAL_KN.txt",
+                    "method": "Tesseract OCR (kan+eng, 300 dpi) of the Karnataka section (pp.127-140)",
+                    "review_status": "ocr_unreviewed"
+                }
+            ]
         }
-    ]
+    ],
+    "candidates_note": "Candidate documents that are not yet downloaded are listed in verification_log.csv with status pending_download_and_review; only files on disk are listed here."
 }

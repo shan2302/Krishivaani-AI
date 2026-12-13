@@ -62,7 +62,7 @@ class KnowledgeServiceTest {
 
         when(ingestionPipeline.extractDocuments(file)).thenReturn(extracted);
         when(documentRepository.save(any(AgriculturalDocument.class))).thenReturn(savedEntity);
-        when(ingestionPipeline.chunkAndStore(extracted, savedEntity, "https://icar.org.in")).thenReturn(2);
+        when(ingestionPipeline.chunkAndStore(eq(extracted), eq(savedEntity), eq("https://icar.org.in"), any())).thenReturn(2);
 
         KnowledgeService.IngestResult result = knowledgeService.ingestFile(
                 file, "Wheat Guide", "pest-control", "ICAR", "https://icar.org.in");
@@ -85,7 +85,7 @@ class KnowledgeServiceTest {
         when(ingestionPipeline.extractDocuments(file)).thenReturn(List.of(new Document("Lime soil if pH < 6.0")));
         when(documentRepository.save(any(AgriculturalDocument.class)))
                 .thenAnswer(invocation -> invocation.getArgument(0));
-        when(ingestionPipeline.chunkAndStore(any(), any(), eq(null))).thenReturn(1);
+        when(ingestionPipeline.chunkAndStore(any(), any(), eq(null), any())).thenReturn(1);
 
         KnowledgeService.IngestResult result = knowledgeService.ingestFile(
                 file, "   ", "soil-health", "GoI", null);

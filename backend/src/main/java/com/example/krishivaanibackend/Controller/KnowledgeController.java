@@ -4,6 +4,7 @@ import com.example.krishivaanibackend.dto.ApiResponse;
 import com.example.krishivaanibackend.dto.KnowledgeSearchResponseDTO;
 import com.example.krishivaanibackend.dto.SourceCitationDTO;
 import com.example.krishivaanibackend.service.KnowledgeService;
+import com.example.krishivaanibackend.service.MetadataFilter;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -33,9 +34,14 @@ public class KnowledgeController {
             @RequestParam(value = "source", required = false)
             String source,
             @RequestParam(value = "sourceUrl", required = false)
-            String sourceUrl
+            String sourceUrl,
+            @RequestParam(value = "language", required = false)
+            String language,
+            @RequestParam(value = "crop", required = false)
+            String crop
     ){
-        KnowledgeService.IngestResult result = knowledgeService.ingestFile(file, title, category, source, sourceUrl);
+        KnowledgeService.IngestResult result =
+                knowledgeService.ingestFile(file, title, category, source, sourceUrl, language, crop);
         Map<String, Object> payload = new LinkedHashMap<>();
         payload.put("documentId", result.document().getId());
         payload.put("title", result.document().getTitle());
@@ -48,9 +54,13 @@ public class KnowledgeController {
     public ResponseEntity<ApiResponse<KnowledgeSearchResponseDTO>> searchKnowledge(
             @RequestParam("query") String query,
             @RequestParam(value = "topK", defaultValue = "4") int topK,
-            @RequestParam(value = "threshold", defaultValue = "0.3") double threshold
+            @RequestParam(value = "threshold", defaultValue = "0.3") double threshold,
+            @RequestParam(value = "language", required = false) String language,
+            @RequestParam(value = "crop", required = false) String crop,
+            @RequestParam(value = "category", required = false) String category
     ) {
-        List<SourceCitationDTO> citations = knowledgeService.retrieveCitations(query, topK, threshold);
+        List<SourceCitationDTO> citations = knowledgeService.retrieveCitations(
+                query, topK, threshold, MetadataFilter.of(language, crop, category));
         KnowledgeSearchResponseDTO response = new KnowledgeSearchResponseDTO(query, citations.size(), citations);
         return ResponseEntity.ok(ApiResponse.ok(response, "Knowledge search completed."));
     }

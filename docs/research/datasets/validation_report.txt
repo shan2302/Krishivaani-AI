@@ -1,0 +1,23 @@
+
+== eval_en.csv
+rows=100 answerable=96 translation_status={'native_source': 100}
+grounding: 89/89 answerable rows with numbers have all numbers on the cited page
+categories: {'Pest and disease management': 20, 'Fertilizer and nutrient management': 19, 'Sowing and planting practices': 17, 'Seed treatment and seed selection': 14, 'Weather-related agricultural advice': 6, 'Harvesting and post-harvest practices': 6, 'Weed management': 6, 'Crop selection and suitable growing conditions': 6, 'Crop-specific seasonal advisories': 4, 'Irrigation and water management': 2}
+difficulty: {'easy': 35, 'medium': 51, 'hard': 14}
+crops: {'Rice': 39, '(none)': 15, 'Maize': 12, 'Groundnut': 5, 'Coconut': 3, 'Sunflower': 3, 'Sugarcane': 2, 'Pearl Millet': 2, 'Black Gram': 2, 'Chilli': 2, 'Pigeonpea': 2, 'Black Pepper': 1, 'Castor': 1, 'Sorghum': 1, 'Foxtail Millet': 1, 'Sesame': 1, 'Pumpkin': 1, 'Brinjal': 1, 'Saffron': 1, 'Citrus': 1, 'Tomato': 1, 'Strawberry': 1, 'Banana': 1, 'Arecanut': 1}
+
+== eval_hi.csv
+rows=100 answerable=100 translation_status={'native_source': 40, 'machine_translated_needs_review': 60}
+grounding: 91/91 answerable rows with numbers have all numbers on the cited page
+categories: {'Fertilizer and nutrient management': 23, 'Pest and disease management': 21, 'Sowing and planting practices': 21, 'Seed treatment and seed selection': 13, 'Crop selection and suitable growing conditions': 6, 'Harvesting and post-harvest practices': 5, 'Weed management': 5, 'Weather-related agricultural advice': 3, 'Crop-specific seasonal advisories': 2, 'Irrigation and water management': 1}
+difficulty: {'medium': 57, 'easy': 36, 'hard': 7}
+crops: {'Rice': 41, 'Maize': 14, '(none)': 12, 'Pearl Millet': 5, 'Groundnut': 4, 'Pigeonpea': 3, 'Coconut': 2, 'Sunflower': 2, 'Sugarcane': 2, 'Chilli': 2, 'Mango': 1, 'Green Gram': 1, 'Black Pepper': 1, 'Castor': 1, 'Sorghum': 1, 'Foxtail Millet': 1, 'Sesame': 1, 'Pumpkin': 1, 'Black Gram': 1, 'Brinjal': 1, 'Saffron': 1, 'Citrus': 1, 'Tomato': 1}
+
+== eval_kn.csv
+rows=100 answerable=100 translation_status={'native_source': 41, 'machine_translated_needs_review': 59}
+grounding: 94/94 answerable rows with numbers have all numbers on the cited page
+categories: {'Pest and disease management': 21, 'Fertilizer and nutrient management': 18, 'Sowing and planting practices': 18, 'Seed treatment and seed selection': 11, 'Weed management': 7, 'Irrigation and water management': 7, 'Crop selection and suitable growing conditions': 7, 'Weather-related agricultural advice': 4, 'Crop-specific seasonal advisories': 4, 'Harvesting and post-harvest practices': 3}
+difficulty: {'easy': 31, 'medium': 60, 'hard': 9}
+crops: {'Rice': 26, 'Maize': 14, '(none)': 11, 'Sunflower': 5, 'Groundnut': 5, 'Sugarcane': 5, 'Tomato': 4, 'Pigeonpea': 3, 'Chilli': 3, 'Coconut': 3, 'Green Gram': 2, 'Cotton': 2, 'Onion': 2, 'Arecanut': 2, 'Pearl Millet': 2, 'Banana': 1, 'Black Pepper': 1, 'Castor': 1, 'Sorghum': 1, 'Foxtail Millet': 1, 'Sesame': 1, 'Pumpkin': 1, 'Black Gram': 1, 'Brinjal': 1, 'Saffron': 1, 'Citrus': 1}
+
+RESULT: PASS
