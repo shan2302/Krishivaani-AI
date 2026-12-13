@@ -37,7 +37,8 @@ public class KnowledgeServiceImpl implements KnowledgeService {
     }
 
     @Override
-    public IngestResult ingestFile(MultipartFile file, String title, String category, String source, String sourceUrl) {
+    public IngestResult ingestFile(MultipartFile file, String title, String category, String source, String sourceUrl,
+                                   String language, String crop) {
         if (file == null || file.isEmpty()) {
             throw new KnowledgeIngestionException("File must not be null or empty.");
         }
@@ -56,7 +57,8 @@ public class KnowledgeServiceImpl implements KnowledgeService {
                 new AgriculturalDocument(resolvedTitle, combinedText, category, source)
         );
 
-        int chunksStored = ingestionPipeline.chunkAndStore(extracted, saved, sourceUrl);
+        int chunksStored = ingestionPipeline.chunkAndStore(extracted, saved, sourceUrl,
+                new DocumentIngestionPipeline.ChunkTags(language, crop));
         return new IngestResult(saved, chunksStored);
     }
 
@@ -77,7 +79,8 @@ public class KnowledgeServiceImpl implements KnowledgeService {
     }
 
     @Override
-    public List<Document> retrieveRelevantDocuments(String query, int topK, double similarityThreshold) {
+    public List<Document> retrieveRelevantDocuments(String query, int topK, double similarityThreshold,
+                                                    MetadataFilter filter) {
         if (query == null || query.isBlank()) {
             throw new IllegalArgumentException("Search query must not be null or blank.");
         }
@@ -87,22 +90,26 @@ public class KnowledgeServiceImpl implements KnowledgeService {
                 ? similarityThreshold
                 : DEFAULT_SIMILARITY_THRESHOLD;
 
-        List<Document> results = vectorStore.similaritySearch(
-                SearchRequest.builder()
-                        .query(query.trim())
-                        .topK(effectiveTopK)
-                        .similarityThreshold(effectiveThreshold)
-                        .build()
-        );
-        log.info("Knowledge retrieval: query='{}', topK={}, threshold={}, hits={}",
-                query, effectiveTopK, effectiveThreshold, results != null ? results.size() : 0);
+        SearchRequest.Builder request = SearchRequest.builder()
+                .query(query.trim())
+                .topK(effectiveTopK)
+                .similarityThreshold(effectiveThreshold);
+        MetadataFilter effectiveFilter = filter != null ? filter : MetadataFilter.none();
+        var expression = effectiveFilter.toExpression();
+        if (expression != null) {
+            request.filterExpression(expression);
+        }
+        List<Document> results = vectorStore.similaritySearch(request.build());
+        log.info("Knowledge retrieval: query='{}', topK={}, threshold={}, filter={}, hits={}",
+                query, effectiveTopK, effectiveThreshold, effectiveFilter, results != null ? results.size() : 0);
 
         return results != null ? results : List.of();
     }
 
     @Override
-    public List<SourceCitationDTO> retrieveCitations(String query, int topK, double similarityThreshold) {
-        return retrieveRelevantDocuments(query, topK, similarityThreshold)
+    public List<SourceCitationDTO> retrieveCitations(String query, int topK, double similarityThreshold,
+                                                     MetadataFilter filter) {
+        return retrieveRelevantDocuments(query, topK, similarityThreshold, filter)
                 .stream()
                 .map(SourceCitationDTO::from)
                 .toList();

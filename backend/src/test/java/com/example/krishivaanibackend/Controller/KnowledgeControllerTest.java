@@ -40,7 +40,7 @@ class KnowledgeControllerTest {
     void uploadKnowledgeFile_returns201() throws Exception {
         MockMultipartFile file = new MockMultipartFile("file", "guide.txt", "text/plain", "Wheat guide".getBytes());
         AgriculturalDocument doc = new AgriculturalDocument("Wheat", "Wheat guide", "crop", "ICAR");
-        when(knowledgeService.ingestFile(any(), any(), any(), any(), any()))
+        when(knowledgeService.ingestFile(any(), any(), any(), any(), any(), any(), any()))
                 .thenReturn(new KnowledgeService.IngestResult(doc, 2));
 
         mockMvc.perform(multipart("/api/v1/knowledge/upload").file(file).param("title", "Wheat"))
@@ -53,7 +53,7 @@ class KnowledgeControllerTest {
     @Test
     void uploadKnowledgeFile_whenIngestionFails_returns422() throws Exception {
         MockMultipartFile emptyFile = new MockMultipartFile("file", "empty.txt", "text/plain", new byte[0]);
-        when(knowledgeService.ingestFile(any(), any(), any(), any(), any()))
+        when(knowledgeService.ingestFile(any(), any(), any(), any(), any(), any(), any()))
                 .thenThrow(new KnowledgeIngestionException("File must not be null or empty."));
 
         mockMvc.perform(multipart("/api/v1/knowledge/upload").file(emptyFile))
@@ -67,7 +67,7 @@ class KnowledgeControllerTest {
         citation.setTitle("Wheat Rust Control");
         citation.setSource("ICAR");
         citation.setLanguage("en");
-        when(knowledgeService.retrieveCitations("wheat rust", 4, 0.3)).thenReturn(List.of(citation));
+        when(knowledgeService.retrieveCitations(eq("wheat rust"), eq(4), eq(0.3), any())).thenReturn(List.of(citation));
 
         mockMvc.perform(get("/api/v1/knowledge/search").param("query", "wheat rust"))
                 .andExpect(status().isOk())
@@ -77,7 +77,7 @@ class KnowledgeControllerTest {
 
     @Test
     void searchKnowledge_blankQuery_returns400() throws Exception {
-        when(knowledgeService.retrieveCitations(eq("  "), anyInt(), anyDouble()))
+        when(knowledgeService.retrieveCitations(eq("  "), anyInt(), anyDouble(), any()))
                 .thenThrow(new IllegalArgumentException("Search query must not be null or blank."));
 
         mockMvc.perform(get("/api/v1/knowledge/search").param("query", "  "))

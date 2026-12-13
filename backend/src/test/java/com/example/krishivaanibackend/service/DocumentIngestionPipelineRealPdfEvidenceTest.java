@@ -37,12 +37,15 @@ class DocumentIngestionPipelineRealPdfEvidenceTest {
     private static final int CHUNK_SIZE = 500;
     private static final int MIN_CHUNK_SIZE_CHARS = 200;
     private static final int MIN_CHUNK_LENGTH_TO_EMBED = 20;
-    private static final int MAX_NUM_CHUNKS = 500;
+    private static final int MAX_NUM_CHUNKS = 5000;
+    private static final int CHUNK_OVERLAP_CHARS = 200;
 
     @ParameterizedTest
     @ValueSource(strings = {
             "../docs/agricultural_sources/raw/ICAR/English/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf",
-            "../docs/agricultural_sources/raw/ICAR/Regional_Languages/ICAR-Kharif-Agro-Advisories-for-Farmers-2025__multi-language (1).pdf"
+            "../docs/agricultural_sources/raw/ICAR/Regional_Languages/ICAR-Kharif-Agro-Advisories-for-Farmers-2025__multi-language (1).pdf",
+            "../docs/agricultural_sources/processed/ICAR_KHARIF_2025_REGIONAL_HI.txt",
+            "../docs/agricultural_sources/processed/ICAR_KHARIF_2025_REGIONAL_KN.txt"
     })
     @SuppressWarnings("unchecked")
     void extractsChunksAndTagsRealIcarPdf(String relativePath) throws Exception {
@@ -52,10 +55,11 @@ class DocumentIngestionPipelineRealPdfEvidenceTest {
 
         VectorStore vectorStore = mock(VectorStore.class);
         DocumentIngestionPipeline pipeline = new DocumentIngestionPipeline(
-                vectorStore, CHUNK_SIZE, MIN_CHUNK_SIZE_CHARS, MIN_CHUNK_LENGTH_TO_EMBED, MAX_NUM_CHUNKS);
+                vectorStore, CHUNK_SIZE, MIN_CHUNK_SIZE_CHARS, MIN_CHUNK_LENGTH_TO_EMBED, MAX_NUM_CHUNKS, CHUNK_OVERLAP_CHARS);
 
         MockMultipartFile file = new MockMultipartFile(
-                "file", pdf.getFileName().toString(), "application/pdf", Files.readAllBytes(pdf));
+                "file", pdf.getFileName().toString(),
+                pdf.toString().endsWith(".pdf") ? "application/pdf" : "text/plain", Files.readAllBytes(pdf));
 
         long t0 = System.nanoTime();
         List<Document> raw = pipeline.extractDocuments(file);
@@ -81,6 +85,22 @@ class DocumentIngestionPipelineRealPdfEvidenceTest {
         int maxRegularChunkChars = chunks.subList(0, chunks.size() - 1).stream()
                 .mapToInt(c -> c.getText().length()).max().orElse(0);
 
+        java.util.Map<Object, Long> byLanguage = chunks.stream().collect(java.util.stream.Collectors.groupingBy(
+                c -> c.getMetadata().getOrDefault("language", "none"), java.util.TreeMap::new, java.util.stream.Collectors.counting()));
+        java.util.Map<String, Long> byCrop = chunks.stream()
+                .flatMap(c -> ((List<String>) c.getMetadata().getOrDefault("crop", List.of())).stream())
+                .collect(java.util.stream.Collectors.groupingBy(x -> x, java.util.TreeMap::new, java.util.stream.Collectors.counting()));
+        int maxChunkChars = chunks.stream().mapToInt(c -> c.getText().length()).max().orElse(0);
+        double meanChunkChars = chunks.stream().mapToInt(c -> c.getText().length()).average().orElse(0);
+        int identicalNeighbourPages = 0;
+        for (int i = 1; i < raw.size(); i++) {
+            String a = raw.get(i - 1).getText().replaceAll("\\s+", " ").trim();
+            String b = raw.get(i).getText().replaceAll("\\s+", " ").trim();
+            if (!a.isEmpty() && a.equals(b)) identicalNeighbourPages++;
+        }
+        System.out.printf("EVIDENCE3|file=%s|pagesWithTextIdenticalToPreviousPage=%d%n", pdf.getFileName(), identicalNeighbourPages);
+        System.out.printf("EVIDENCE2|file=%s|rawDocs(pages)=%d|chunks=%d|maxChunkChars=%d|meanChunkChars=%.0f|byLanguage=%s|byCrop=%s%n",
+                pdf.getFileName(), raw.size(), chunks.size(), maxChunkChars, meanChunkChars, byLanguage, byCrop);
         System.out.printf(
                 "EVIDENCE|file=%s|rawDocs=%d|extractedChars=%d|extractMs=%d|chunksStored=%d|maxNumChunks=%d"
                         + "|chunksWithPage=%d|chunksWithLanguage=%d|chunksWithCrop=%d|lastChunkIndex=%d"

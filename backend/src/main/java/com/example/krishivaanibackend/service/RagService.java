@@ -50,10 +50,19 @@ public class RagService {
     }
 
     public RagAnswerResult answerWithCitations(String query, String language) {
+        return answerWithCitations(query, language, null, null);
+    }
+
+    /**
+     * KV-072: RAG answer restricted to chunks matching the optional crop / category metadata, in
+     * addition to the language filter. Blank crop/category mean "no restriction".
+     */
+    public RagAnswerResult answerWithCitations(String query, String language, String crop, String category) {
         String resolvedLang = languageDetectionService.detect(query, language);
 
         // 1. Retrieve similar documents (language-filtered with cross-lingual fallback)
-        List<Document> docs = retrieveSimilarDocuments(query, resolvedLang);
+        List<Document> docs = retrieve(query, MetadataFilter.of(resolvedLang, crop, category),
+                TOP_K, SIMILARITY_THRESHOLD, true);
 
         // 2. Map retrieved documents to source citations
         List<SourceCitationDTO> citations = docs.stream()
@@ -65,27 +74,24 @@ public class RagService {
         return new RagAnswerResult(answer, citations);
     }
 
-    private List<Document> retrieveSimilarDocuments(String query, String resolvedLang) {
-        String safeLang = resolvedLang != null ? resolvedLang.replace("'", "") : "en";
+    /**
+     * KV-053 / KV-071 / KV-072: top-K retrieval with metadata filtering.
+     *
+     * <p>Over-fetches {@code topK * FETCH_MULTIPLIER} candidates, drops duplicate chunk texts and
+     * returns at most {@code topK}. When the filtered search finds nothing and
+     * {@code crossLingualFallback} is true, the language condition is dropped (crop/category are
+     * kept) and the search is repeated across all languages.
+     */
+    public List<Document> retrieve(String query, MetadataFilter filter, int topK, double similarityThreshold,
+                                   boolean crossLingualFallback) {
+        MetadataFilter effective = filter != null ? filter : MetadataFilter.none();
+        int k = topK > 0 ? topK : TOP_K;
         List<Document> docs = List.of();
         try {
-            SearchRequest filtered = SearchRequest.builder()
-                    .query(query)
-                    .topK(TOP_K * FETCH_MULTIPLIER)
-                    .similarityThreshold(SIMILARITY_THRESHOLD)
-                    .filterExpression("language == '" + safeLang + "'")
-                    .build();
-
-            docs = vectorStore.similaritySearch(filtered);
-            if (docs == null || docs.isEmpty()) {
+            docs = search(query, effective, k, similarityThreshold);
+            if ((docs == null || docs.isEmpty()) && crossLingualFallback && effective.normalizedLanguage() != null) {
                 // Cross-lingual fallback using multilingual Gemini embeddings
-                docs = vectorStore.similaritySearch(
-                        SearchRequest.builder()
-                                .query(query)
-                                .topK(TOP_K * FETCH_MULTIPLIER)
-                                .similarityThreshold(SIMILARITY_THRESHOLD)
-                                .build()
-                );
+                docs = search(query, effective.withoutLanguage(), k, similarityThreshold);
             }
             if (docs == null) {
                 docs = List.of();
@@ -97,12 +103,24 @@ public class RagService {
 
         // Repeated ingestion can store the same chunk several times; keep only distinct
         // chunks so users never see the same citation twice and the prompt stays lean.
-        docs = deduplicateAndLimit(docs, TOP_K);
-        log.info("RAG retrieval: query='{}', lang='{}', docs_found={}", query, safeLang, docs.size());
+        docs = deduplicateAndLimit(docs, k);
+        log.info("RAG retrieval: query='{}', filter={}, docs_found={}", query, effective, docs.size());
         for (Document doc : docs) {
             log.info("Retrieved document: title='{}', score={}", doc.getMetadata().get("title"), doc.getScore());
         }
         return docs;
+    }
+
+    private List<Document> search(String query, MetadataFilter filter, int topK, double similarityThreshold) {
+        SearchRequest.Builder request = SearchRequest.builder()
+                .query(query)
+                .topK(topK * FETCH_MULTIPLIER)
+                .similarityThreshold(similarityThreshold);
+        var expression = filter.toExpression();
+        if (expression != null) {
+            request.filterExpression(expression);
+        }
+        return vectorStore.similaritySearch(request.build());
     }
 
     private List<Document> deduplicateAndLimit(List<Document> docs, int limit) {
