@@ -57,8 +57,15 @@ public class KnowledgeServiceImpl implements KnowledgeService {
                 new AgriculturalDocument(resolvedTitle, combinedText, category, source)
         );
 
-        int chunksStored = ingestionPipeline.chunkAndStore(extracted, saved, sourceUrl,
-                new DocumentIngestionPipeline.ChunkTags(language, crop));
+        int chunksStored;
+        try {
+            chunksStored = ingestionPipeline.chunkAndStore(extracted, saved, sourceUrl,
+                    new DocumentIngestionPipeline.ChunkTags(language, crop));
+        } catch (RuntimeException ex) {
+            // Don't leave a document row without vectors behind; a retry would duplicate it.
+            documentRepository.delete(saved);
+            throw ex;
+        }
         return new IngestResult(saved, chunksStored);
     }
 
@@ -114,4 +121,4 @@ public class KnowledgeServiceImpl implements KnowledgeService {
                 .map(SourceCitationDTO::from)
                 .toList();
     }
-}
+}

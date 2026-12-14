@@ -54,6 +54,13 @@ public class DocumentIngestionPipeline {
     private final int maxNumChunks;
     private final int chunkOverlapChars;
 
+    /** Chunks per vectorStore.add call; keeps each embedding request under the provider's batch cap. */
+    private int embedBatchSize = 50;
+    /** How often a rate-limited (HTTP 429) batch is retried before the upload fails. */
+    private int embedMaxRetries = 6;
+    /** Wait before retrying a rate-limited batch; per-minute quotas reset within a minute. */
+    private long embedRetryWaitMs = 65_000;
+
     /** Optional per-upload tags. {@code language == null} → detect per chunk; {@code crop == null} → detect per chunk. */
     public record ChunkTags(String language, String crop) {
         public static ChunkTags none() {
@@ -93,6 +100,30 @@ public class DocumentIngestionPipeline {
                 .build();
     }
 
+    @Autowired
+    void configureEmbedding(
+            @Value("${krishivaani.ingestion.embed-batch-size:50}") int embedBatchSize,
+            @Value("${krishivaani.ingestion.embed-max-retries:6}") int embedMaxRetries,
+            @Value("${krishivaani.ingestion.embed-retry-wait-ms:65000}") long embedRetryWaitMs) {
+        this.embedBatchSize = Math.max(1, embedBatchSize);
+        this.embedMaxRetries = Math.max(0, embedMaxRetries);
+        this.embedRetryWaitMs = Math.max(0, embedRetryWaitMs);
+    }
+
+    /** Postgres text columns reject NUL (0x00), which some PDFs emit; drop it from extracted text. */
+    static List<Document> stripNulChars(List<Document> docs) {
+        List<Document> out = new ArrayList<>(docs.size());
+        for (Document d : docs) {
+            String text = d.getText();
+            if (text != null && text.indexOf('\u0000') >= 0) {
+                out.add(new Document(text.replace("\u0000", ""), new HashMap<>(d.getMetadata())));
+            } else {
+                out.add(d);
+            }
+        }
+        return out;
+    }
+
     public List<Document> extractDocuments(MultipartFile file){
         if(file == null ||  file.isEmpty()){
             throw new KnowledgeIngestionException("Uploaded file must not be null or empty.");
@@ -124,7 +155,7 @@ public class DocumentIngestionPipeline {
                 throw new KnowledgeIngestionException("No readable text could be extracted from file: " + filename);
 
             }
-            return rawDocs;
+            return stripNulChars(rawDocs);
         }catch (IOException ex){
             throw new KnowledgeIngestionException("Failed to read uploaded file: " + filename, ex);
         }catch (KnowledgeIngestionException ex) {
@@ -233,14 +264,66 @@ public class DocumentIngestionPipeline {
         List<Document> enrichedChunks = buildChunks(rawDocuments, savedEntity, sourceUrl,
                 tags != null ? tags : ChunkTags.none());
 
+        for (int from = 0; from < enrichedChunks.size(); from += embedBatchSize) {
+            List<Document> batch = enrichedChunks.subList(from, Math.min(from + embedBatchSize, enrichedChunks.size()));
+            addBatchWithRetry(batch, from, enrichedChunks.size(), savedEntity);
+        }
+        log.info("Stored {} chunks in PgVector for documentId={}, title='{}'",
+                enrichedChunks.size(), savedEntity.getId(), savedEntity.getTitle());
+        return enrichedChunks.size();
+    }
+
+    private void addBatchWithRetry(List<Document> batch, int offset, int total, AgriculturalDocument savedEntity) {
+        for (int attempt = 0; ; attempt++) {
+            try {
+                vectorStore.add(batch);
+                log.info("Embedded chunks {}-{} of {} for documentId={}",
+                        offset + 1, offset + batch.size(), total, savedEntity.getId());
+                return;
+            } catch (Exception ex) {
+                if (isRateLimited(ex) && attempt < embedMaxRetries) {
+                    log.warn("Embedding rate-limited at chunk {} of {} (attempt {}/{}); waiting {} ms",
+                            offset + 1, total, attempt + 1, embedMaxRetries, embedRetryWaitMs);
+                    sleep(embedRetryWaitMs);
+                    continue;
+                }
+                log.error("Failed to embed/store chunks {}-{} of {} for documentId={}: {}",
+                        offset + 1, offset + batch.size(), total, savedEntity.getId(), rootMessage(ex));
+                throw new KnowledgeIngestionException(
+                        "Failed to embed or store chunks in PgVector for document: " + savedEntity.getTitle(), ex);
+            }
+        }
+    }
+
+    static boolean isRateLimited(Throwable ex) {
+        for (Throwable t = ex; t != null; t = t.getCause()) {
+            String m = t.getMessage();
+            if (m != null && (m.contains("429") || m.contains("RESOURCE_EXHAUSTED")
+                    || m.toLowerCase(Locale.ROOT).contains("quota"))) {
+                return true;
+            }
+            if (t.getCause() == t) {
+                break;
+            }
+        }
+        return false;
+    }
+
+    private static String rootMessage(Throwable ex) {
+        Throwable t = ex;
+        while (t.getCause() != null && t.getCause() != t) {
+            t = t.getCause();
+        }
+        String m = t.getMessage();
+        return t.getClass().getSimpleName() + (m == null ? "" : ": " + (m.length() > 300 ? m.substring(0, 300) : m));
+    }
+
+    private static void sleep(long ms) {
         try {
-            vectorStore.add(enrichedChunks);
-            log.info("Stored {} chunks in PgVector for documentId={}, title='{}'",
-                    enrichedChunks.size(), savedEntity.getId(), savedEntity.getTitle());
-            return enrichedChunks.size();
-        } catch (Exception ex) {
-            throw new KnowledgeIngestionException(
-                    "Failed to embed or store chunks in PgVector for document: " + savedEntity.getTitle(), ex);
+            Thread.sleep(ms);
+        } catch (InterruptedException ie) {
+            Thread.currentThread().interrupt();
+            throw new KnowledgeIngestionException("Interrupted while waiting for embedding rate limit", ie);
         }
     }
 
