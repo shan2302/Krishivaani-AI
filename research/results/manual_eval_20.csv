@@ -79,20 +79,151 @@ eval_no,id,language,translation_status,category,question,reference_answer,source
 - **Propanil** can be used if the water depth is a little deeper (5â€‘10â€¯cm) **and** the rice seedlings have already emerged.  
 
 Always follow the label, wear PPE, and keep records. If you are unsure about the exact product formulation available in your area, contact your local Krishi Vigyan Kendra (KVK) or the State Agricultural Department for the latest approved list. Happy and weedâ€‘free rice growing!",,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
-2,ENQ034,en,native_source,Crop selection and suitable growing conditions,Which submergence-tolerant rice varieties are recommended for flash-flood prone areas of Assam?,"Submergence-tolerant rice varieties for flash-flood situations are Ranjit Sub-1, Bahadur Sub-1, Jalashree, Jalkunwari, and Dholi.",ICAR_KHARIF_2025_EN,PDF page 40,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
-3,ENQ042,en,native_source,Harvesting and post-harvest practices,At what stage should paddy be harvested based on grain colour?,When 85% of the grains turn straw coloured.,ICAR_KHARIF_2025_EN,PDF page 87,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
-4,ENQ054,en,native_source,Weather-related agricultural advice,How much rainfall should be received before sowing kharif crops in Karnataka?,Sowing should not be carried out unless 50-60 mm rainfall is received over 2-3 days; sow only when sufficient moisture is available in the root zone.,ICAR_KHARIF_2025_EN,PDF page 126,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
-5,ENQ066,en,native_source,Pest and disease management,How is bacterial leaf blight in rice controlled in Chhattisgarh?,"Drain excess water and spray a mixture of Validamycin 1250 ml, Streptomycin 30 g and Potash 37.5 kg per ha; do not apply urea during this period.",ICAR_KHARIF_2025_EN,PDF page 56,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
-6,ENQ068,en,native_source,Seed treatment and seed selection,How should paddy seed be soaked and treated before nursery sowing in Haryana?,"Soak 1 ha seed (20-30 kg) for 24 hours in 25 litres of water with 25 g bavistin and 2.5 g streptocycline, then cover with wet gunny bags for 24-36 hours for germination.",ICAR_KHARIF_2025_EN,PDF page 77,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
-7,ENQ089,en,native_source,Fertilizer and nutrient management,What is TNAU Panchagavya and how is it used?,"A 3% foliar spray of an organic growth promoter containing nutrients and hormones; it boosts yield by 25-30%, improves quality and acts as a pest repellent.",ICAR_KHARIF_2025_EN,PDF page 253,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
-8,HIQ008,hi,native_source,Fertilizer and nutrient management,बिहार में मूंगफली में जिप्सम और जिंक का प्रयोग कैसे करें?,बेहतर फली विकास के लिए फूल आने पर 250 किग्रा/हेक्टेयर जिप्सम डालें; जिंक की कमी वाली मिट्टी में 25 किग्रा ZnSO₄/हेक्टेयर डालें।,ICAR_KHARIF_2025_REGIONAL,"PDF page 48 (Hindi, Bihar)",NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
+2,ENQ034,en,native_source,Crop selection and suitable growing conditions,Which submergence-tolerant rice varieties are recommended for flash-flood prone areas of Assam?,"Submergence-tolerant rice varieties for flash-flood situations are Ranjit Sub-1, Bahadur Sub-1, Jalashree, Jalkunwari, and Dholi.",ICAR_KHARIF_2025_EN,PDF page 40,"I’m sorry, but I don’t have the specific agricultural information needed to answer that question. If you can provide the relevant source material or details about the recommended submergence‑tolerant rice varieties for flash‑flood‑prone areas of Assam, I’ll be able to give you a clear, accurate response.",,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
+3,ENQ042,en,native_source,Harvesting and post-harvest practices,At what stage should paddy be harvested based on grain colour?,When 85% of the grains turn straw coloured.,ICAR_KHARIF_2025_EN,PDF page 87,"I’m sorry, but the information needed to answer that question (the specific grain‑colour stages that indicate the right time to harvest paddy) was not included in the material you provided. Without those details, I can’t give a reliable answer. If you can share the relevant guidance or reference material, I’ll be happy to help you interpret it.",,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
+4,ENQ054,en,native_source,Weather-related agricultural advice,How much rainfall should be received before sowing kharif crops in Karnataka?,Sowing should not be carried out unless 50-60 mm rainfall is received over 2-3 days; sow only when sufficient moisture is available in the root zone.,ICAR_KHARIF_2025_EN,PDF page 126,"I’m sorry, but the specific rainfall requirement that should be met before sowing Kharif crops in Karnataka isn’t provided in the information you’ve given. To give an accurate answer, I would need the relevant agricultural guidelines or data (e.g., recommendations from the Karnataka Department of Agriculture, research bulletins, or regional farming manuals) that state the minimum or optimal rainfall amount required before planting Kharif crops in that state. Without that evidence, I can’t give a definitive figure. If you can share the relevant source or guideline, I’ll be happy to provide a clear, step‑by‑step answer.",,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
+5,ENQ066,en,native_source,Pest and disease management,How is bacterial leaf blight in rice controlled in Chhattisgarh?,"Drain excess water and spray a mixture of Validamycin 1250 ml, Streptomycin 30 g and Potash 37.5 kg per ha; do not apply urea during this period.",ICAR_KHARIF_2025_EN,PDF page 56,"I’m sorry, but the information you’ve provided does not include any specific agricultural context about bacterial leaf blight (BLB) in rice for the state of Chhattisgarh. Without details such as the prevalent BLB strains, local rice varieties grown, typical cropping practices, or existing extension recommendations for that region, I cannot give a precise, evidence‑based control strategy.
+
+**What is missing?**  
+- Data on the dominant BLB races or pathogen strains in Chhattisgarh.  
+- Information on the rice varieties currently cultivated (e.g., whether they are BLB‑susceptible or have known resistance).  
+- Details of the prevailing agronomic practices (planting dates, irrigation methods, fertilizer regimes).  
+- Any existing state‑level extension guidelines or recommended chemical/biological control products approved for use in Chhattisgarh.  
+
+If you can provide any of the above details, I’ll be able to give you a clear, step‑by‑step management plan tailored to the local conditions.",,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
+6,ENQ068,en,native_source,Seed treatment and seed selection,How should paddy seed be soaked and treated before nursery sowing in Haryana?,"Soak 1 ha seed (20-30 kg) for 24 hours in 25 litres of water with 25 g bavistin and 2.5 g streptocycline, then cover with wet gunny bags for 24-36 hours for germination.",ICAR_KHARIF_2025_EN,PDF page 77,"I’m sorry, but the information you’ve asked for isn’t available in the agricultural context you provided. To give a precise, step‑by‑step method for soaking and treating paddy seed before nursery sowing in Haryana, I would need details such as:
+
+- The specific rice variety being used  
+- The prevailing pest or disease pressure in the area  
+- Any recommended seed‑treatment chemicals or bio‑agents approved for that region  
+- Local extension recommendations (e.g., recommended soaking time, temperature, and drying procedures)
+
+Without these details, I cannot give an accurate, location‑specific protocol. If you can supply the missing information, I’ll be happy to provide a clear, practical guide.",,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
+7,ENQ089,en,native_source,Fertilizer and nutrient management,What is TNAU Panchagavya and how is it used?,"A 3% foliar spray of an organic growth promoter containing nutrients and hormones; it boosts yield by 25-30%, improves quality and acts as a pest repellent.",ICAR_KHARIF_2025_EN,PDF page 253,"**TNAU Panchagavya – What it is and how it is used**
+
+---
+
+### 1. What is Panchagavya?
+Panchagavya is a traditional Indian organic formulation made from **five (pancha) products of the cow (gavya)**:
+
+| Component | Typical proportion (by volume) |
+|-----------|--------------------------------|
+| Cow dung | 1 part |
+| Cow urine | 1 part |
+| Fresh milk | 1 part |
+| Curd (yogurt) | 1 part |
+| Ghee (clarified butter) | 1 part |
+
+The mixture is allowed to ferment for a few days, producing a nutrient‑rich liquid that contains nitrogen, phosphorus, potassium, micronutrients, beneficial microbes, enzymes, and plant growth‑promoting hormones.
+
+---
+
+### 2. TNAU’s (Tamil Nadu Agricultural University) Version
+TNAU has standardized the preparation and application guidelines for Panchagavya so that it can be used reliably by farmers. The university’s protocol emphasizes:
+
+* **Clean, fresh cow products** – to avoid contamination.
+* **Controlled fermentation** – usually 3–5 days in a shaded, ventilated container.
+* **Dilution before use** – to prevent phytotoxicity and to make the product economical.
+
+---
+
+### 3. How to Prepare TNAU Panchagavya (Step‑by‑Step)
+
+1. **Collect the raw materials**  
+   - Fresh cow dung (well‑mixed, no straw).  
+   - Fresh cow urine (collected in a clean container).  
+   - Fresh milk, curd, and ghee (all at room temperature).
+
+2. **Mix the five ingredients** in equal volumes in a clean, non‑metallic container (plastic or earthen pot).  
+   Example: 5 L each → total 25 L mixture.
+
+3. **Add water** (optional) – TNAU often recommends adding 10 % water to improve flow, but keep the mixture thick enough to stay together.
+
+4. **Cover loosely** with a cloth or lid that allows air exchange.  
+   - Place the container in a shaded, well‑ventilated area (avoid direct sunlight).
+
+5. **Ferment for 3–5 days**  
+   - Stir once a day with a clean wooden stick.  
+   - A mild sour smell indicates proper fermentation; a foul odor means contamination – discard the batch.
+
+6. **Filter (optional)** – Strain through a clean muslin cloth to remove solid particles if you plan to use it as a foliar spray.
+
+7. **Store** the fermented liquid in a clean, airtight container. Use within 2 weeks for best activity.
+
+---
+
+### 4. How to Use TNAU Panchagavya
+
+| Application | Dilution rate | Method | Timing |
+|-------------|---------------|--------|--------|
+| **Seed treatment** | 1 L Panchagavya + 9 L water (1:10) | Soak seeds for 30 min before sowing | Just before planting |
+| **Soil drench (root zone)** | 1 L + 19 L water (1:20) | Apply around the base of seedlings or transplant holes | At planting and every 15–20 days during early growth |
+| **Foliar spray** | 1 L + 99 L water (1:100) | Spray on leaves until runoff, preferably in early morning or late evening | Every 10–15 days, avoid during high heat |
+| **Mulch/compost enhancer** | Undiluted or 1:2 with water | Mix into compost piles or apply as a thin layer over mulch | During composting or as a top‑dressing |
+
+**Key points while applying**
+
+* **Do not use undiluted Panchagavya directly on crops** – it can cause leaf burn.  
+* **Avoid application during heavy rain** – runoff reduces effectiveness.  
+* **Rotate with other organic inputs** (e.g., vermicompost, farmyard manure) for balanced nutrition.  
+* **Observe plant response** – if any phytotoxic symptoms appear, increase dilution or reduce frequency.
+
+---
+
+### 5. Benefits Reported by TNAU Trials
+
+* **Improved seed germination** (up to 10‑15 % increase).  
+* **Enhanced root development** – deeper, more fibrous roots.  
+* **Higher chlorophyll content** → greener leaves and better photosynthesis.  
+* **Reduced incidence of certain soil‑borne diseases** (thanks to antagonistic microbes).  
+* **Better yield** in cereals, pulses, vegetables, and horticultural crops when used as part of an integrated nutrient management plan.
+
+---
+
+### 6. Safety & Precautions
+
+| Issue | Recommendation |
+|-------|----------------|
+| **Pathogen risk** | Use only fresh, clean cow products; discard any batch that smells foul or shows mold. |
+| **Metal containers** | Avoid metal vessels (they can react with the acidic ferment). |
+| **Allergic reactions** | Wear gloves while handling; wash hands after use. |
+| **Storage** | Keep in a cool, dark place; use within 2 weeks to retain microbial activity. |
+
+---
+
+### 7. When Panchagavya May Not Be Sufficient
+
+* For **high‑yield commercial fields** that need precise N‑P‑K ratios, Panchagavya should complement, not replace, a balanced fertilizer program.  
+* In **alkaline or highly saline soils**, additional soil amendments (lime, gypsum) may be required.  
+
+If you need exact dosage tables for a specific crop (e.g., rice, maize, tomato), please refer to the latest TNAU extension bulletin or contact your local Krishi Vigyan Kendra, as those details can vary with crop stage and local conditions.  
+
+---
+
+**Bottom line:** TNAU Panchagavya is a scientifically‑standardized, fermented liquid made from five cow products. When prepared and diluted as per TNAU guidelines, it can be used for seed treatment, soil drench, and foliar spray to improve plant vigor, soil health, and yields, especially in organic or low‑input farming systems.",,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
+8,HIQ008,hi,native_source,Fertilizer and nutrient management,बिहार में मूंगफली में जिप्सम और जिंक का प्रयोग कैसे करें?,बेहतर फली विकास के लिए फूल आने पर 250 किग्रा/हेक्टेयर जिप्सम डालें; जिंक की कमी वाली मिट्टी में 25 किग्रा ZnSO₄/हेक्टेयर डालें।,ICAR_KHARIF_2025_REGIONAL,"PDF page 48 (Hindi, Bihar)","**बिहार में मूंगफली (मूंगफली) में जिप्सम और जिंक का प्रयोग – सरल चरण‑बद्ध मार्गदर्शन**
+
+---
+
+### 1. मिट्टी की जांच (सॉइल टेस्ट)  
+1. खेत की 2‑3 जगह से मिट्टी के नमूने एकत्र करें।  
+2. नजदीकी कृषि विज्ञान केंद्र (कृषि प्रयोगशाला) में pH, उपलब्ध जिंक और कैल्शियम/सल्फेट (जिप्सम) की मात्रा जांच कराएँ।  
+3. यदि pH 6‑7 के बीच है और जिंक की मात्रा 0.5‑1 mg kg⁻¹ से कम है, तथा कैल्शियम/सल्फेट की कमी दिखे, तो जिप्सम‑जिंक का प्रयोग आवश्यक है।
+
+---
+
+### 2. जिप्सम (कैल्सियम सल्फेट) का उपयोग  
+
+| चरण | कार्य | मात्रा | विधि |
+|------|------|--------|------|
+| 2.1 | बुआई से पहले (बेसिक एप्लिकेशन) | 2‑3 टन / हैक्टेयर | जिप्सम को हल्के‑से‑बारीक पाउडर बनाकर, हल्की हलचल के साथ खेत की सतह पर बिखेरें और हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की हल्की",,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
 9,HIQ014,hi,native_source,Sowing and planting practices,छत्तीसगढ़ में अरहर की बुवाई कब तक और किस दूरी व बीज दर से करनी चाहिए?,"जून के अंत तक बुवाई पूरी करें; पंक्तियों के बीच 60-90 सेमी, पौधों के बीच 15-20 सेमी की दूरी और बीज दर 12-15 किलोग्राम प्रति हेक्टेयर।",ICAR_KHARIF_2025_REGIONAL,"PDF page 54 (Hindi, Chhattisgarh)",NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
 10,HIQ041,hi,machine_translated_needs_review,Weather-related agricultural advice,भारत में 2025 के खरीफ मानसून मौसम के लिए आईएमडी का वर्षा पूर्वानुमान क्या है?,"आईएमडी ने सामान्य से अधिक मानसून का पूर्वानुमान दिया है, जिसमें कुल वर्षा दीर्घावधि औसत (LPA) 87 सेमी का 105% रहने की संभावना है।",ICAR_KHARIF_2025_EN,PDF page 13,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
 11,HIQ046,hi,machine_translated_needs_review,Harvesting and post-harvest practices,अचानक बारिश में भीगे हुए कटे धान के बंडलों में बीज अंकुरण रोकने के लिए किसान क्या करें?,बीज अंकुरण रोकने के लिए भीगे बंडलों पर 5% नमक के घोल का छिड़काव करें; बारिश रुकने के बाद बंडलों को पलटकर सुखाएँ और गहाई करें।,ICAR_KHARIF_2025_EN,PDF page 23,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
 12,HIQ071,hi,machine_translated_needs_review,Pest and disease management,किंग मिर्च में सफेद मक्खी का प्रकोप आर्थिक दहलीज से ऊपर हो तो कौन सा रासायनिक छिड़काव करें?,प्रकोप की शुरुआत में नीम तेल (1500 ppm) छिड़कें; सफेद मक्खी ETL से ऊपर हो तो बुप्रोफेज़िन 1 मिली/लीटर का साप्ताहिक अंतराल पर छिड़काव करें।,ICAR_KHARIF_2025_EN,PDF page 38,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
 13,HIQ081,hi,machine_translated_needs_review,Weed management,हिमाचल प्रदेश में रोपित धान में खरपतवार नियंत्रण के लिए कौन से शाकनाशी सुझाए गए हैं?,रोपाई के 72 घंटे के भीतर ब्यूटाक्लोर 5G 30 किग्रा/हेक्टेयर या ब्यूटाक्लोर 50EC 3 लीटर/हेक्टेयर (मिलाकर); अंकुरण-पश्चात रोपाई के 20-25 दिन बाद बिसपायरीबैक सोडियम 250 मिली/हेक्टेयर।,ICAR_KHARIF_2025_EN,PDF page 87,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
 14,HIQ087,hi,machine_translated_needs_review,Crop-specific seasonal advisories,पूर्ण फूल अवस्था में मिर्च में फूल और फल गिरने से रोकने के लिए क्या छिड़कें?,पूर्ण फूल अवस्था पर 50 ppm NAA का छिड़काव।,ICAR_KHARIF_2025_EN,PDF page 103,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
-15,KNQ011,kn,native_source,Weed management,ಕರ್ನಾಟಕದಲ್ಲಿ ಮೆಕ್ಕೆಜೋಳದ ಕಳೆ ನಿಯಂತ್ರಣ ಹೇಗೆ?,ಬಿತ್ತನೆಯ 30 ಮತ್ತು 40 ದಿನಗಳ ನಂತರ ಕಳೆ ತೆಗೆಯಿರಿ; ಬೆಳೆ ಮೊಳಕೆಯಾಗುವ ಮೊದಲು ಅಟ್ರಾಜಿನ್ 50% WP 2-2.5 ಕೆಜಿ/ಹೆಕ್ಟೇರ್; ಮೊಳಕೆಯೊಡೆದ ನಂತರ ಟೆಂಬೊಟ್ರಿಯೋನ್ 42% SC 287.5 ಮಿಲಿ/ಹೆಕ್ಟೇರ್ ಅಥವಾ ಟೆಂಬೊಟ್ರಿಯೋನ್ 34.4% SC 285 ಮಿಲಿ/ಹೆಕ್ಟೇರ್ ಸಿಂಪಡಿಸಿ.,ICAR_KHARIF_2025_REGIONAL,"PDF page 130 (Kannada, Karnataka)",NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
+15,KNQ011,kn,native_source,Weed management,ಕರ್ನಾಟಕದಲ್ಲಿ ಮೆಕ್ಕೆಜೋಳದ ಕಳೆ ನಿಯಂತ್ರಣ ಹೇಗೆ?,ಬಿತ್ತನೆಯ 30 ಮತ್ತು 40 ದಿನಗಳ ನಂತರ ಕಳೆ ತೆಗೆಯಿರಿ; ಬೆಳೆ ಮೊಳಕೆಯಾಗುವ ಮೊದಲು ಅಟ್ರಾಜಿನ್ 50% WP 2-2.5 ಕೆಜಿ/ಹೆಕ್ಟೇರ್; ಮೊಳಕೆಯೊಡೆದ ನಂತರ ಟೆಂಬೊಟ್ರಿಯೋನ್ 42% SC 287.5 ಮಿಲಿ/ಹೆಕ್ಟೇರ್ ಅಥವಾ ಟೆಂಬೊಟ್ರಿಯೋನ್ 34.4% SC 285 ಮಿಲಿ/ಹೆಕ್ಟೇರ್ ಸಿಂಪಡಿಸಿ.,ICAR_KHARIF_2025_REGIONAL,"PDF page 130 (Kannada, Karnataka)","ನೀಡಿರುವ ಪ್ರಶ್ನೆಗೆ ಸಂಬಂಧಿಸಿದಂತೆ ನಿರ್ದಿಷ್ಟ ಕೃಷಿ ಮಾಹಿತಿ (ಉದಾಹರಣೆಗೆ, ಯಾವ ರೋಗ, ಹವಾಮಾನ ಪರಿಸ್ಥಿತಿ, ಬೆಳೆ ಹಂತ, ಬಳಸುತ್ತಿರುವ ಬೀಜ ಪ್ರಕಾರ, ಸ್ಥಳೀಯ ಪರಿಸರ ಇತ್ಯಾದಿ) ನೀಡಲಾಗಿಲ್ಲ. ಆದ್ದರಿಂದ, ಸರಿಯಾದ ಮತ್ತು ವಿವರವಾದ ಕಳೆ ನಿಯಂತ್ರಣ ಕ್ರಮಗಳನ್ನು ನೀಡಲು ಸಾಕಷ್ಟು ಮಾಹಿತಿ ಇಲ್ಲ. ದಯವಿಟ್ಟು ಈ ವಿಷಯಗಳ ಬಗ್ಗೆ ಹೆಚ್ಚಿನ ವಿವರಗಳನ್ನು ನೀಡಿದರೆ, ನಿಮಗೆ ಸೂಕ್ತ ಹಾಗೂ ಪ್ರಾಯೋಗಿಕ ಸಲಹೆಗಳನ್ನು ನೀಡಲು ಸಾಧ್ಯವಾಗುತ್ತದೆ.",,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
 16,KNQ040,kn,native_source,Irrigation and water management,ಕರ್ನಾಟಕದಲ್ಲಿ ಅಡಿಕೆ ತೋಟಕ್ಕೆ ಎಷ್ಟು ನೀರು ಮತ್ತು ಎಷ್ಟು ದಿನಗಳಿಗೊಮ್ಮೆ ನೀಡಬೇಕು?,"ಬೇಸಿನ್ ವಿಧಾನದಲ್ಲಿ ಪ್ರತಿ ಬಾರಿ ಪ್ರತಿ ಮರಕ್ಕೆ ಸುಮಾರು 175-200 ಲೀಟರ್; ನವೆಂಬರ್-ಡಿಸೆಂಬರ್‌ನಲ್ಲಿ 7-8 ದಿನಗಳಿಗೊಮ್ಮೆ, ಜನವರಿ-ಫೆಬ್ರವರಿಯಲ್ಲಿ 6 ದಿನಗಳಿಗೊಮ್ಮೆ ಮತ್ತು ಮಾರ್ಚ್‌ನಿಂದ ಮೇ ಅವಧಿಯಲ್ಲಿ 4-5 ದಿನಗಳಿಗೊಮ್ಮೆ.",ICAR_KHARIF_2025_REGIONAL,"PDF page 138 (Kannada, Karnataka)",NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
 17,KNQ042,kn,machine_translated_needs_review,Weather-related agricultural advice,2025ರ ಮುಂಗಾರು (ಖರೀಫ್) ಹಂಗಾಮಿಗೆ ಭಾರತದಾದ್ಯಂತ ಐಎಂಡಿ ಮಳೆ ಮುನ್ಸೂಚನೆ ಏನು?,ಐಎಂಡಿ ಸಾಮಾನ್ಯಕ್ಕಿಂತ ಹೆಚ್ಚಿನ ಮುಂಗಾರನ್ನು ಮುನ್ಸೂಚಿಸಿದೆ; ಒಟ್ಟು ಮಳೆ ದೀರ್ಘಾವಧಿ ಸರಾಸರಿ (LPA) 87 ಸೆಂ.ಮೀ.ನ 105% ಇರುವ ನಿರೀಕ್ಷೆ ಇದೆ.,ICAR_KHARIF_2025_EN,PDF page 13,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
 18,KNQ047,kn,machine_translated_needs_review,Harvesting and post-harvest practices,ಅನಿರೀಕ್ಷಿತ ಮಳೆಯಲ್ಲಿ ನೆನೆದ ಕೊಯ್ದ ಭತ್ತದ ಸಿವುಡುಗಳಲ್ಲಿ ಬೀಜ ಮೊಳಕೆಯಾಗುವುದನ್ನು ತಡೆಯಲು ರೈತರು ಏನು ಮಾಡಬೇಕು?,ಬೀಜ ಮೊಳಕೆ ತಡೆಯಲು ನೆನೆದ ಸಿವುಡುಗಳ ಮೇಲೆ 5% ಉಪ್ಪಿನ ದ್ರಾವಣ ಸಿಂಪಡಿಸಿ; ಮಳೆ ನಿಂತ ನಂತರ ಸಿವುಡುಗಳನ್ನು ತಿರುವಿ ಒಣಗಿಸಿ ಒಕ್ಕಣೆ ಮಾಡಿ.,ICAR_KHARIF_2025_EN,PDF page 23,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,

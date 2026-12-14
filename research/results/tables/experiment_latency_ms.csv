@@ -1,10 +1,10 @@
 language,experiment,n,mean_ms,median_ms,p95_ms
-en,A,26,10546.0,11537,17494
+en,A,100,7282.6,7040,14588
 en,B,0,NOT COMPUTED: no cached answers,,
 en,C,0,NOT COMPUTED: no cached answers,,
-hi,A,0,NOT COMPUTED: no cached answers,,
+hi,A,13,7974.9,8224,12604
 hi,B,0,NOT COMPUTED: no cached answers,,
 hi,C,0,NOT COMPUTED: no cached answers,,
-kn,A,0,NOT COMPUTED: no cached answers,,
+kn,A,12,7701.0,7701,11319
 kn,B,0,NOT COMPUTED: no cached answers,,
 kn,C,0,NOT COMPUTED: no cached answers,,
