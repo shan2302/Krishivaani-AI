@@ -24,6 +24,10 @@ public class RagService {
     private static final int FETCH_MULTIPLIER = 3; // Over-fetch so duplicate chunks can be dropped
     private static final double SIMILARITY_THRESHOLD = 0.3; // Similarity threshold for filtering documents
 
+    /** KV-153: the production retrieval settings, exposed so the research harness can use the same ones. */
+    public static final int PRODUCTION_TOP_K = TOP_K;
+    public static final double PRODUCTION_SIMILARITY_THRESHOLD = SIMILARITY_THRESHOLD;
+
     private final VectorStore vectorStore;
     private final ChatClient chatClient;
     private final LanguageDetectionService languageDetectionService;
@@ -75,6 +79,19 @@ public class RagService {
     }
 
     /**
+     * KV-153 / KV-100 / KV-129: answer from a context the caller has already retrieved, using the
+     * production prompt. The research harness uses this to control retrieval per experiment
+     * (e.g. English-only chunks for Experiment B) while keeping generation identical.
+     */
+    public RagAnswerResult answerFromDocuments(String query, String answerLanguage, List<Document> docs) {
+        List<Document> context = docs != null ? docs : List.of();
+        List<SourceCitationDTO> citations = context.stream()
+                .map(SourceCitationDTO::from)
+                .toList();
+        return new RagAnswerResult(generateAnswerFromDocs(query, answerLanguage, context), citations);
+    }
+
+    /**
      * KV-053 / KV-071 / KV-072: top-K retrieval with metadata filtering.
      *
      * <p>Over-fetches {@code topK * FETCH_MULTIPLIER} candidates, drops duplicate chunk texts and
@@ -84,21 +101,27 @@ public class RagService {
      */
     public List<Document> retrieve(String query, MetadataFilter filter, int topK, double similarityThreshold,
                                    boolean crossLingualFallback) {
-        MetadataFilter effective = filter != null ? filter : MetadataFilter.none();
-        int k = topK > 0 ? topK : TOP_K;
-        List<Document> docs = List.of();
         try {
-            docs = search(query, effective, k, similarityThreshold);
-            if ((docs == null || docs.isEmpty()) && crossLingualFallback && effective.normalizedLanguage() != null) {
-                // Cross-lingual fallback using multilingual Gemini embeddings
-                docs = search(query, effective.withoutLanguage(), k, similarityThreshold);
-            }
-            if (docs == null) {
-                docs = List.of();
-            }
+            return retrieveOrThrow(query, filter, topK, similarityThreshold, crossLingualFallback);
         } catch (Exception ex) {
             log.warn("Vector retrieval unavailable for query='{}': {}", query, ex.getMessage());
-            docs = List.of();
+            return List.of();
+        }
+    }
+
+    /**
+     * KV-153 / KV-097: same as {@link #retrieve} but a vector-store failure is thrown instead of
+     * being turned into an empty result, so an evaluation run can tell "nothing relevant" apart
+     * from "retrieval failed". The chat path keeps using {@link #retrieve}.
+     */
+    public List<Document> retrieveOrThrow(String query, MetadataFilter filter, int topK, double similarityThreshold,
+                                          boolean crossLingualFallback) {
+        MetadataFilter effective = filter != null ? filter : MetadataFilter.none();
+        int k = topK > 0 ? topK : TOP_K;
+        List<Document> docs = search(query, effective, k, similarityThreshold);
+        if ((docs == null || docs.isEmpty()) && crossLingualFallback && effective.normalizedLanguage() != null) {
+            // Cross-lingual fallback using multilingual Gemini embeddings
+            docs = search(query, effective.withoutLanguage(), k, similarityThreshold);
         }
 
         // Repeated ingestion can store the same chunk several times; keep only distinct
