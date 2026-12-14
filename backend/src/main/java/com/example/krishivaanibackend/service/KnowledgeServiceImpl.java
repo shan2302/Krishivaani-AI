@@ -9,6 +9,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.ai.document.Document;
 import org.springframework.ai.vectorstore.SearchRequest;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.ai.vectorstore.filter.FilterExpressionBuilder;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -62,7 +63,14 @@ public class KnowledgeServiceImpl implements KnowledgeService {
             chunksStored = ingestionPipeline.chunkAndStore(extracted, saved, sourceUrl,
                     new DocumentIngestionPipeline.ChunkTags(language, crop));
         } catch (RuntimeException ex) {
-            // Don't leave a document row without vectors behind; a retry would duplicate it.
+            // Don't leave a partial upload behind (batches stored before the failure, or a row
+            // without vectors); a retry would duplicate it.
+            try {
+                vectorStore.delete(new FilterExpressionBuilder()
+                        .eq("documentId", String.valueOf(saved.getId())).build());
+            } catch (RuntimeException cleanupEx) {
+                log.warn("Could not remove partial vectors for documentId={}: {}", saved.getId(), cleanupEx.toString());
+            }
             documentRepository.delete(saved);
             throw ex;
         }

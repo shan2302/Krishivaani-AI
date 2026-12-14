@@ -122,6 +122,25 @@ class KnowledgeServiceErrorHandlingTest {
     }
 
     @Test
+    @DisplayName("ingestFile removes partial vectors and the document row when chunk storage fails")
+    void ingestFile_storeFailure_removesPartialUpload() {
+        MockMultipartFile file = new MockMultipartFile(
+                "file", "hi.txt", "text/plain", "धान".getBytes(StandardCharsets.UTF_8));
+        List<Document> extracted = List.of(new Document("धान की खेती"));
+        AgriculturalDocument saved = new AgriculturalDocument("Title", "धान की खेती", "crops", "ICAR");
+        when(ingestionPipeline.extractDocuments(file)).thenReturn(extracted);
+        when(documentRepository.save(any(AgriculturalDocument.class))).thenReturn(saved);
+        when(ingestionPipeline.chunkAndStore(eq(extracted), eq(saved), isNull(), any()))
+                .thenThrow(new KnowledgeIngestionException("429 quota"));
+
+        assertThrows(KnowledgeIngestionException.class,
+                () -> knowledgeService.ingestFile(file, "Title", "crops", "ICAR", null, "hi", null));
+
+        verify(vectorStore).delete(any(org.springframework.ai.vectorstore.filter.Filter.Expression.class));
+        verify(documentRepository).delete(saved);
+    }
+
+    @Test
     @DisplayName("retrieveCitations rejects null or blank query with IllegalArgumentException")
     void retrieveCitations_nullOrBlankQuery_throwsAndSkipsVectorStore() {
         assertThrows(IllegalArgumentException.class, () -> knowledgeService.retrieveCitations(null, 4, 0.3));

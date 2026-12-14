@@ -315,7 +315,7 @@ public class DocumentIngestionPipeline {
             t = t.getCause();
         }
         String m = t.getMessage();
-        return t.getClass().getSimpleName() + (m == null ? "" : ": " + (m.length() > 300 ? m.substring(0, 300) : m));
+        return t.getClass().getSimpleName() + (m == null ? "" : ": " + (m.length() > 1000 ? m.substring(0, 1000) : m));
     }
 
     private static void sleep(long ms) {
