@@ -11,6 +11,7 @@ every bar carries a printed value and each figure has its CSV table next to it.
 from __future__ import annotations
 
 import math
+import os
 from pathlib import Path
 
 import run_experiments as rx
@@ -101,7 +102,8 @@ def answers(mode: str, lang: str) -> dict[str, dict]:
     return rx.latest_ok(RAW / f"answers_{mode}_{lang}.jsonl")
 
 
-def verdicts(mode: str, lang: str, judge_model: str = "openai/gpt-oss-120b") -> dict[str, dict]:
+def verdicts(mode: str, lang: str, judge_model: str | None = None) -> dict[str, dict]:
+    judge_model = judge_model or os.environ.get("KV_JUDGE_MODEL", "openai/gpt-oss-120b")
     return {k.split("|")[0]: v for k, v in rx.latest_ok(RAW / f"judge_{mode}_{lang}.jsonl").items()
             if k.endswith("|" + judge_model)}
 
@@ -124,7 +126,8 @@ def _ci(pair):
     return None if pair is None else f"{pair[0]:.3f}-{pair[1]:.3f}"
 
 
-def experiment_metrics(mode: str, judge_model: str = "openai/gpt-oss-120b") -> list[dict]:
+def experiment_metrics(mode: str, judge_model: str | None = None) -> list[dict]:
+    judge_model = judge_model or os.environ.get("KV_JUDGE_MODEL", "openai/gpt-oss-120b")
     """One row per language for one experiment. Missing parts say NOT COMPUTED with the reason."""
     rows = rx.load_rows()
     by_id = {lang: {r["id"]: r for r in rows[lang]} for lang in rx.LANGS}
@@ -177,7 +180,8 @@ def experiment_metrics(mode: str, judge_model: str = "openai/gpt-oss-120b") -> l
     return out
 
 
-def paired_tests(judge_model: str = "openai/gpt-oss-120b") -> list[dict]:
+def paired_tests(judge_model: str | None = None) -> list[dict]:
+    judge_model = judge_model or os.environ.get("KV_JUDGE_MODEL", "openai/gpt-oss-120b")
     """B vs A, C vs A, C vs B per language on the same answerable questions, with Holm-adjusted p."""
     out = []
     for lang in rx.LANGS:

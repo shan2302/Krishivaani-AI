@@ -8,6 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from evaluate_stt_wer import character_error_rate, evaluate_records, normalize_text, word_error_rate
 from analyze_hallucinations import analyze_experiments, format_markdown_table
+from evaluate_language_quality import evaluate_language_records, score_response_language_quality
 
 
 class EvaluationMetricsTests(unittest.TestCase):
@@ -82,6 +83,23 @@ class EvaluationMetricsTests(unittest.TestCase):
         md = format_markdown_table(summary)
         self.assertIn("A_LLM_ONLY", md)
         self.assertIn("C_MULTILINGUAL_RAG", md)
+
+    def test_evaluate_language_quality_hindi_and_kannada(self) -> None:
+        hi_score = score_response_language_quality("* धान की रोपाई के समय 20 किग्रा यूरिया डालें।", "hi")
+        self.assertTrue(hi_score["script_compliant"])
+        self.assertGreater(hi_score["target_script_purity"], 0.9)
+
+        kn_score = score_response_language_quality("* ಭತ್ತದ ಬೆಳೆಗೆ ಸಮತೋಲಿತ ರಸಗೊಬ್ಬರ ಬಳಸಿ.", "kn")
+        self.assertTrue(kn_score["script_compliant"])
+        self.assertGreater(kn_score["target_script_purity"], 0.9)
+
+        agg = evaluate_language_records([
+            {"language": "hi", "answer": "* धान के ब्लास्ट रोग में ट्राइसाइक्लाज़ोल छिड़कें।", "languageQualityRating": 5},
+            {"language": "kn", "answer": "* ಗೋಧಿ ತುಕ್ಕು ರೋಗ ನಿಯಂತ್ರಣಕ್ಕೆ ಔಷಧಿ ಸಿಂಪಡಿಸಿ.", "languageQualityRating": 4},
+        ])
+        self.assertEqual(agg["total_samples"], 2)
+        self.assertEqual(agg["summary_by_language"]["hi"]["script_compliance_rate_percent"], 100.0)
+        self.assertEqual(agg["summary_by_language"]["kn"]["mean_human_language_quality_1to5"], 4.0)
 
 
 if __name__ == "__main__":

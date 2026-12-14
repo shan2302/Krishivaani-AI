@@ -187,4 +187,21 @@ class RagServiceTest {
         assertThat(result.answer()).isEqualTo("General wheat rust advice.");
         assertThat(result.sources()).isEmpty();
     }
+
+    @Test
+    void answerWithRag_hindiAndKannadaPromptsContainNativeGroundingInstructions() {
+        when(vectorStore.similaritySearch(any(SearchRequest.class))).thenReturn(List.of());
+        mockChatClientFlow("दिए गए संदर्भ के अनुसार उपचार करें।");
+        ragService.answerWithRag("धान में रोग का इलाज?", "hi");
+
+        mockChatClientFlow("ನೀಡಿರುವ ಮಾಹಿತಿಯ ಪ್ರಕಾರ ಚಿಕಿತ್ಸೆ ನೀಡಿ.");
+        ragService.answerWithRag("ಭತ್ತದ ರೋಗ ಪರಿಹಾರ?", "kn");
+
+        ArgumentCaptor<String> promptCaptor = ArgumentCaptor.forClass(String.class);
+        verify(requestSpec, times(2)).user(promptCaptor.capture());
+        assertThat(promptCaptor.getAllValues().get(0))
+                .contains("केवल दिए गए कृषि संदर्भ के आधार पर ही उत्तर दें");
+        assertThat(promptCaptor.getAllValues().get(1))
+                .contains("ನೀಡಿರುವ ಕೃಷಿ ಮಾಹಿತಿಯ ಆಧಾರದ ಮೇಲೆ ಮಾತ್ರ ಉತ್ತರಿಸಿ");
+    }
 }

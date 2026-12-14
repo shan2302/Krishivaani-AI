@@ -151,3 +151,8 @@ credentials/
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+
+# Local Piper TTS neural voice models (downloaded at setup)
+backend/models/
+*.onnx
+*.onnx.json

@@ -188,7 +188,7 @@ public class RagService {
                 
                 Formatting Guidelines:
                 - Use bullet points (*) and numbered steps.
-                - Do NOT use markdown tables or pipe symbols ().
+                - Do NOT use markdown tables or pipe symbols (|).
                 - Keep chemical/fertilizer terms understandable for farmers.
                 
                 Retrieved Agricultural Context:

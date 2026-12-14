@@ -182,4 +182,67 @@ class VoiceControllerTest {
                 .andExpect(jsonPath("$.data.answer").value("Irrigate at 0.8 ETc."))
                 .andExpect(jsonPath("$.data.ttsStatus").value("UNAVAILABLE"));
     }
+
+    @Test
+    void transcribe_kannadaAudio_returnsKannadaTranscription() throws Exception {
+        MockMultipartFile audio = new MockMultipartFile("audio", "query_kn.wav", "audio/wav", "RIFFDATA".getBytes());
+        when(speechService.transcribe(any(), eq("kn"))).thenReturn("ಭತ್ತದ ಬೆಳೆಗೆ ಯಾವ ಗೊಬ್ಬರ ಬೇಕು?");
+        when(languageDetectionService.detect("ಭತ್ತದ ಬೆಳೆಗೆ ಯಾವ ಗೊಬ್ಬರ ಬೇಕು?", "kn")).thenReturn("kn");
+
+        mockMvc.perform(multipart("/api/v1/voice/transcribe").file(audio).param("language", "kn"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.transcription").value("ಭತ್ತದ ಬೆಳೆಗೆ ಯಾವ ಗೊಬ್ಬರ ಬೇಕು?"))
+                .andExpect(jsonPath("$.language").value("kn"));
+    }
+
+    @Test
+    void synthesizeSpeech_hindiRequest_returnsPiperAudioWav() throws Exception {
+        byte[] fakeWav = new byte[]{'R', 'I', 'F', 'F', 1, 2, 3, 4, 'W', 'A', 'V', 'E'};
+        when(speechService.synthesize("धान में ब्लास्ट रोग नियंत्रण के लिए ट्राइसाइक्लाज़ोल का छिड़काव करें।", "hi"))
+                .thenReturn(new SpeechService.TtsAudio(fakeWav, "audio/wav", "piper"));
+
+        TtsRequestDTO req = new TtsRequestDTO("धान में ब्लास्ट रोग नियंत्रण के लिए ट्राइसाइक्लाज़ोल का छिड़काव करें।", "hi");
+
+        mockMvc.perform(post("/api/v1/voice/tts")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(req)))
+                .andExpect(status().isOk())
+                .andExpect(header().string("Content-Type", "audio/wav"))
+                .andExpect(header().string("X-TTS-Engine", "piper"))
+                .andExpect(content().bytes(fakeWav));
+    }
+
+    @Test
+    void voiceQuery_hindiEndToEnd_returnsHindiAnswerAndTtsAudio() throws Exception {
+        MockMultipartFile audio = new MockMultipartFile("audio", "farmer_hi.webm", "audio/webm", "AUDIO".getBytes());
+        when(speechService.transcribe(any(), eq("hi"))).thenReturn("धान के ब्लास्ट रोग का उपचार क्या है?");
+        when(languageDetectionService.detect("धान के ब्लास्ट रोग का उपचार क्या है?", "hi")).thenReturn("hi");
+
+        SourceCitationDTO citation = new SourceCitationDTO();
+        citation.setTitle("ICAR Kharif Agro-Advisories for Farmers 2025 - Hindi");
+        citation.setSource("ICAR");
+
+        when(ragService.answerWithCitations("धान के ब्लास्ट रोग का उपचार क्या है?", "hi"))
+                .thenReturn(new RagService.RagAnswerResult("ट्राइसाइक्लाज़ोल 75 WP 0.6 ग्राम/लीटर पानी में छिड़कें।", List.of(citation)));
+
+        Question q = new Question("धान के ब्लास्ट रोग का उपचार क्या है?", "hi");
+        q.setAnswer("ट्राइसाइक्लाज़ोल 75 WP 0.6 ग्राम/लीटर पानी में छिड़कें।");
+        when(questionService.submitQuestion("धान के ब्लास्ट रोग का उपचार क्या है?", "hi")).thenReturn(q);
+        when(questionService.updateAnswer(any(), eq("ट्राइसाइक्लाज़ोल 75 WP 0.6 ग्राम/लीटर पानी में छिड़कें।"))).thenReturn(q);
+
+        byte[] wav = new byte[]{'R', 'I', 'F', 'F', 5, 6, 7, 8};
+        when(speechService.synthesize("ट्राइसाइक्लाज़ोल 75 WP 0.6 ग्राम/लीटर पानी में छिड़कें।", "hi"))
+                .thenReturn(new SpeechService.TtsAudio(wav, "audio/wav", "piper"));
+
+        mockMvc.perform(multipart("/api/v1/voice/query")
+                        .file(audio)
+                        .param("language", "hi")
+                        .param("sessionId", "voice-hi-1"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.success").value(true))
+                .andExpect(jsonPath("$.data.language").value("hi"))
+                .andExpect(jsonPath("$.data.ttsStatus").value("GENERATED"))
+                .andExpect(jsonPath("$.data.ttsEngine").value("piper"))
+                .andExpect(jsonPath("$.data.sources[0].title").value("ICAR Kharif Agro-Advisories for Farmers 2025 - Hindi"));
+    }
 }

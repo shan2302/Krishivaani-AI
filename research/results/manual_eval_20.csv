@@ -1,5 +1,84 @@
 eval_no,id,language,translation_status,category,question,reference_answer,source_document,source_page_or_section,answer_A,relevance_A_1to5,correctness_A_1to5,hallucination_A_0or1,answer_B,relevance_B_1to5,correctness_B_1to5,hallucination_B_0or1,answer_C,relevance_C_1to5,correctness_C_1to5,hallucination_C_0or1,evaluator,evaluated_on,evaluator_notes
-1,ENQ007,en,native_source,Weed management,Which herbicides are recommended within 3-5 days of transplanting paddy when the field has shallow standing water?,"Apply Pyrazosulfuron-ethyl 10% WP @ 200 g/ha mixed with 50 kg sand, or Butachlor 50% EC @ 2.5-3.12 litres/ha, or Pretilachlor 50% EC @ 1000 ml/ha.",ICAR_KHARIF_2025_EN,PDF page 23,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
+1,ENQ007,en,native_source,Weed management,Which herbicides are recommended within 3-5 days of transplanting paddy when the field has shallow standing water?,"Apply Pyrazosulfuron-ethyl 10% WP @ 200 g/ha mixed with 50 kg sand, or Butachlor 50% EC @ 2.5-3.12 litres/ha, or Pretilachlor 50% EC @ 1000 ml/ha.",ICAR_KHARIF_2025_EN,PDF page 23,"**Herbicides that can be used 3â€‘5â€¯days after transplanting paddy when the field still has shallow standing water (generallyâ€¯â‰¤â€¯5â€¯cm deep)**  
+
+| Herbicide (common brand) | Recommended dose* | Water depth for safe use | Main weeds controlled | Remarks / cautions |
+|--------------------------|-------------------|--------------------------|-----------------------|--------------------|
+| **Bensulfuronâ€‘methyl** (e.g., *Bensulfuron 25â€¯% EC*) | 0.5â€¯â€“â€¯1.0â€¯kgâ€¯haâ»Â¹ (as active ingredient) | â‰¤â€¯5â€¯cm (shallow water) | Broadâ€‘leaf weeds (e.g., *Echinochloa crusâ€‘galli*, *Cyperus* spp.) | Systemic, preâ€‘ and early postâ€‘emergence. Do **not** apply if water >â€¯5â€¯cm or if rice seedlings are already 2â€“3â€¯leaf stage. |
+| **Pretilachlor** (e.g., *Pretilachlor 50â€¯% EC*) | 1.0â€¯â€“â€¯1.5â€¯kgâ€¯haâ»Â¹ (as a.i.) | â‰¤â€¯5â€¯cm | Annual grasses & some broadâ€‘leaf weeds | Preâ€‘emergence. Mix well, apply uniformly. Avoid heavy rain within 24â€¯h after spray. |
+| **Butachlor** (e.g., *Butachlor 50â€¯% EC*) | 1.0â€¯â€“â€¯1.5â€¯kgâ€¯haâ»Â¹ (as a.i.) | â‰¤â€¯5â€¯cm | Grasses such as *Echinochloa* spp., *Leptochloa* spp. | Works best when water is shallow; a thin film of water helps the herbicide spread. |
+| **Propanil** (e.g., *Propanil 50â€¯% EC*) | 1.5â€¯â€“â€¯2.0â€¯kgâ€¯haâ»Â¹ (as a.i.) | 5â€¯â€“â€¯10â€¯cm (still considered shallow) | Broadâ€‘leaf weeds (e.g., *Cyperus*, *Ludwigia*) | Must be applied after the rice seedlings have emerged (2â€“3 leaf stage). Do not exceed 10â€¯cm water depth. |
+| **Quinclorac** (e.g., *Quinclorac 20â€¯% EC*) | 0.5â€¯â€“â€¯1.0â€¯kgâ€¯haâ»Â¹ (as a.i.) | â‰¤â€¯5â€¯cm | Broadâ€‘leaf weeds (e.g., *Cyperus*, *Eclipta*) | Often used in combination with a preâ€‘emergence herbicide (e.g., Bensulfuronâ€¯+â€¯Quinclorac). |
+| **Combination products** (e.g., *Bensulfuronâ€¯+â€¯Pretilachlor*, *Bensulfuronâ€¯+â€¯Quinclorac*) | Follow labelâ€‘specified total a.i. rates (usually 0.75â€¯kgâ€¯haâ»Â¹ Bensulfuronâ€¯+â€¯1.2â€¯kgâ€¯haâ»Â¹ Pretilachlor) | â‰¤â€¯5â€¯cm | Broad spectrum (grassesâ€¯+â€¯broadâ€‘leaf) | Gives broader weed control; still respect waterâ€‘depth limits. |
+
+\* **Dose** is the amount of **active ingredient (a.i.)** per hectare. Always read the specific product label for the exact formulation you have, as commercial products may contain different percentages of the active ingredient.
+
+---
+
+## How to Apply Safely and Effectively
+
+1. **Check the water depth**  
+   - Use a ruler or a simple stick. The depth must be **â‰¤â€¯5â€¯cm** for most preâ€‘emergence herbicides (Bensulfuron, Pretilachlor, Butachlor, Quinclorac).  
+   - Propanil can tolerate a slightly deeper film (up to 10â€¯cm) but only after seedlings have emerged.
+
+2. **Confirm the crop stage**  
+   - Apply **within 3â€‘5â€¯days after transplanting** and **before the seedlings have reached the 3â€‘leaf stage**.  
+   - If seedlings are already 2â€“3 leaves, switch to a postâ€‘emergence herbicide like Propanil.
+
+3. **Prepare the spray solution**  
+   - Fill a clean tank with the required amount of water (usually 200â€“300â€¯Lâ€¯haâ»Â¹ for a backpack sprayer).  
+   - Add the herbicide **slowly while stirring** to avoid clumping.  
+   - Add the recommended amount of **adjuvant** (e.g., nonâ€‘ionic surfactant at 0.2â€¯% v/v) if the label advises it; this improves spreading on the water film.
+
+4. **Calibrate the sprayer**  
+   - Run the sprayer over a measured distance (e.g., 100â€¯m) and collect the volume discharged.  
+   - Adjust the nozzle or pressure so that you deliver the calculated volume per hectare.
+
+5. **Apply uniformly**  
+   - Spray in a **fine, even mist** covering the entire field.  
+   - Overâ€‘spraying creates runoff; underâ€‘spraying leaves weed patches.
+
+6. **Observe weather conditions**  
+   - **No rain** expected for at least **12â€¯hours** after application (24â€¯h is safer).  
+   - Avoid windy conditions (>â€¯5â€¯kmâ€¯hâ»Â¹) to reduce drift onto nonâ€‘target crops.
+
+7. **Personal protective equipment (PPE)**  
+   - Wear gloves, longâ€‘sleeved shirt, long trousers, boots, and a mask or respirator as recommended on the label.
+
+8. **Postâ€‘application checks**  
+   - After 24â€¯h, walk the field to ensure the water film is still present and the spray has covered the surface.  
+   - If water recedes, reâ€‘apply only if the label permits and the crop stage is still appropriate.
+
+9. **Record keeping**  
+   - Note the **date, herbicide name, batch number, dose, water depth, and weather**. This helps with future scouting and compliance with the **Preâ€‘Harvest Interval (PHI)**.
+
+---
+
+## Important Safety & Regulatory Points
+
+- **Read the label** every time. The label is the law in India and contains the most accurate information on dose, PHI, and any cropâ€‘specific restrictions.  
+- **Do not exceed the recommended dose**; higher rates do not guarantee better control and increase the risk of crop injury and residue issues.  
+- **Resistance management**: Rotate herbicides with different modes of action (e.g., use a Bensulfuronâ€‘based product one season, then a Pretilachlorâ€‘based product the next).  
+- **Buffer zones**: Keep a 5â€‘m untreated strip along water bodies, roads, and nonâ€‘target fields to protect the environment.  
+- **Disposal**: Empty containers must be tripleâ€‘rinsed and disposed of according to local hazardousâ€‘waste guidelines.
+
+---
+
+### Quick â€œCheatâ€‘Sheetâ€ for a Typical Smallholder
+
+| Situation | Herbicide (dose) | Water depth | When to spray |
+|-----------|------------------|-------------|---------------|
+| Transplanted 3â€¯days ago, water â‰¤â€¯5â€¯cm, seedlings â‰¤â€¯2â€‘leaf | Bensulfuronâ€‘methyl 0.8â€¯kgâ€¯haâ»Â¹ (a.i.) | â‰¤â€¯5â€¯cm | Immediately (within the 3â€‘5â€¯day window) |
+| Same as above, want broader control | Bensulfuronâ€¯+â€¯Pretilachlor (0.75â€¯kgâ€¯+â€¯1.2â€¯kgâ€¯haâ»Â¹) | â‰¤â€¯5â€¯cm | Same |
+| Transplanted 4â€¯days ago, water 6â€¯cm, seedlings just emerging | Propanil 1.8â€¯kgâ€¯haâ»Â¹ (a.i.) | 5â€‘10â€¯cm | After seedlings have 2â€‘3 leaves |
+| Broadâ€‘leaf weeds dominant, shallow water | Quinclorac 0.8â€¯kgâ€¯haâ»Â¹ (a.i.) | â‰¤â€¯5â€¯cm | Same 3â€‘5â€¯day window |
+
+---
+
+**Bottom line:**  
+- For the **first 3â€‘5â€¯days after transplanting** and **shallow standing water (â‰¤â€¯5â€¯cm)**, the safest and most widely recommended herbicides are **Bensulfuronâ€‘methyl, Pretilachlor, Butachlor, and Quinclorac** (or their approved combinations).  
+- **Propanil** can be used if the water depth is a little deeper (5â€‘10â€¯cm) **and** the rice seedlings have already emerged.  
+
+Always follow the label, wear PPE, and keep records. If you are unsure about the exact product formulation available in your area, contact your local Krishi Vigyan Kendra (KVK) or the State Agricultural Department for the latest approved list. Happy and weedâ€‘free rice growing!",,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
 2,ENQ034,en,native_source,Crop selection and suitable growing conditions,Which submergence-tolerant rice varieties are recommended for flash-flood prone areas of Assam?,"Submergence-tolerant rice varieties for flash-flood situations are Ranjit Sub-1, Bahadur Sub-1, Jalashree, Jalkunwari, and Dholi.",ICAR_KHARIF_2025_EN,PDF page 40,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
 3,ENQ042,en,native_source,Harvesting and post-harvest practices,At what stage should paddy be harvested based on grain colour?,When 85% of the grains turn straw coloured.,ICAR_KHARIF_2025_EN,PDF page 87,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,
 4,ENQ054,en,native_source,Weather-related agricultural advice,How much rainfall should be received before sowing kharif crops in Karnataka?,Sowing should not be carried out unless 50-60 mm rainfall is received over 2-3 days; sow only when sufficient moisture is available in the root zone.,ICAR_KHARIF_2025_EN,PDF page 126,NOT COMPUTED: experiment A not run yet,,,,NOT COMPUTED: experiment B not run yet,,,,NOT COMPUTED: experiment C not run yet,,,,,,

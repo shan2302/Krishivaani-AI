@@ -1,0 +1,70 @@
+{
+  "total_experiment_logs": 21,
+  "total_feedback_entries": 12,
+  "experiments": {
+    "A_LLM_ONLY": {
+      "total_queries": 7,
+      "languages": {
+        "en": 7
+      },
+      "grounded_retrieval_count": 0,
+      "retrieval_coverage_percent": 0.0,
+      "mean_retrieved_docs": 0.0,
+      "mean_latency_ms": 4431.57,
+      "median_latency_ms": 4753.0,
+      "p95_latency_ms": 5081.8,
+      "human_evaluated_count": 0,
+      "hallucination_observed_count": null,
+      "hallucination_rate_percent": null
+    },
+    "B_RAG": {
+      "total_queries": 7,
+      "languages": {
+        "en": 7
+      },
+      "grounded_retrieval_count": 7,
+      "retrieval_coverage_percent": 100.0,
+      "mean_retrieved_docs": 3.14,
+      "mean_latency_ms": 2036.86,
+      "median_latency_ms": 1952.0,
+      "p95_latency_ms": 2530.3,
+      "human_evaluated_count": 12,
+      "hallucination_observed_count": 0,
+      "hallucination_rate_percent": 0.0
+    },
+    "C_MULTILINGUAL_RAG": {
+      "total_queries": 7,
+      "languages": {
+        "hi": 2,
+        "en": 5
+      },
+      "grounded_retrieval_count": 7,
+      "retrieval_coverage_percent": 100.0,
+      "mean_retrieved_docs": 3.14,
+      "mean_latency_ms": 1862.57,
+      "median_latency_ms": 1693.0,
+      "p95_latency_ms": 2451.9,
+      "human_evaluated_count": 12,
+      "hallucination_observed_count": 0,
+      "hallucination_rate_percent": 0.0
+    }
+  },
+  "feedback_by_language": {
+    "en": {
+      "evaluated": 9,
+      "hallucination_count": 0,
+      "hallucination_rate_percent": 0.0,
+      "mean_accuracy": 4.89,
+      "mean_relevance": 4.89,
+      "mean_language_quality": 5.0
+    },
+    "hi": {
+      "evaluated": 3,
+      "hallucination_count": 0,
+      "hallucination_rate_percent": 0.0,
+      "mean_accuracy": 5.0,
+      "mean_relevance": 5.0,
+      "mean_language_quality": 5.0
+    }
+  }
+}

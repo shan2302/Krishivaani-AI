@@ -239,6 +239,8 @@ public class DocumentIngestionPipeline {
                     enrichedChunks.size(), savedEntity.getId(), savedEntity.getTitle());
             return enrichedChunks.size();
         } catch (Exception ex) {
+            log.error("Failed to embed or store {} chunks in PgVector for document '{}': {}",
+                    enrichedChunks.size(), savedEntity.getTitle(), ex.getMessage(), ex);
             throw new KnowledgeIngestionException(
                     "Failed to embed or store chunks in PgVector for document: " + savedEntity.getTitle(), ex);
         }

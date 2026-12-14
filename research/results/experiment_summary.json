@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-14T02:25:21Z",
-  "git_commit": "474d6ec",
-  "judge_model": "openai/gpt-oss-120b",
+  "generated_at": "2026-12-14T19:06:26Z",
+  "git_commit": "d2d9f4d",
+  "judge_model": "qwen/qwen3.8-27b",
   "computed": {
     "retrieval_kv153": false,
     "crosslang_kv097": false,
-    "answer_quality_kv100_kv129": false
+    "answer_quality_kv100_kv129": true
   },
   "tables": [
     "kv153_retrieval_precision_recall.csv",
@@ -16,6 +16,5 @@
     "kv100_kv129_per_question.csv",
     "experiment_paired_tests.csv",
     "experiment_latency_ms.csv"
-  ],
-  "status": "NOT COMPUTED: no cached experiment runs in research/results/raw/. Run the 'answers', 'crosslang' and 'judge' steps against a backend with the sources ingested."
+  ]
 }

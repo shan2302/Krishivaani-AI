@@ -36,6 +36,10 @@ public class SpeechService {
     private final String ttsProvider;
     private final String piperBin;
     private final String piperModel;
+    private final String piperModelEn;
+    private final String piperModelHi;
+    private final String piperModelKn;
+    private final boolean autoDetectPiper;
     private final String espeakBin;
     private final String ttsBaseUrl;
     private final String ttsApiKey;
@@ -46,30 +50,73 @@ public class SpeechService {
         this(groqApiKey, "auto", "piper", "", "espeak-ng", "", "", "tts-1", "alloy");
     }
 
+    public SpeechService(
+            String groqApiKey,
+            String ttsProvider,
+            String piperBin,
+            String piperModel,
+            String espeakBin,
+            String ttsBaseUrl,
+            String ttsApiKey,
+            String ttsModel,
+            String ttsVoice
+    ) {
+        this(groqApiKey, ttsProvider, piperBin, piperModel, "", "", "", false,
+                espeakBin, ttsBaseUrl, ttsApiKey, ttsModel, ttsVoice,
+                RestClient.builder().baseUrl("https://api.groq.com/openai/v1"));
+    }
+
     @Autowired
     public SpeechService(
             @Value("${spring.ai.openai.api-key:}") String groqApiKey,
             @Value("${krishivaani.tts.provider:auto}") String ttsProvider,
             @Value("${krishivaani.tts.piper-bin:piper}") String piperBin,
             @Value("${krishivaani.tts.piper-model:}") String piperModel,
+            @Value("${krishivaani.tts.piper-model-en:}") String piperModelEn,
+            @Value("${krishivaani.tts.piper-model-hi:}") String piperModelHi,
+            @Value("${krishivaani.tts.piper-model-kn:}") String piperModelKn,
+            @Value("${krishivaani.tts.auto-detect-piper:true}") boolean autoDetectPiper,
             @Value("${krishivaani.tts.espeak-bin:espeak-ng}") String espeakBin,
             @Value("${krishivaani.tts.base-url:}") String ttsBaseUrl,
             @Value("${krishivaani.tts.api-key:}") String ttsApiKey,
             @Value("${krishivaani.tts.model:tts-1}") String ttsModel,
             @Value("${krishivaani.tts.voice:alloy}") String ttsVoice
     ) {
+        this(groqApiKey, ttsProvider, piperBin, piperModel, piperModelEn, piperModelHi, piperModelKn,
+                autoDetectPiper, espeakBin, ttsBaseUrl, ttsApiKey, ttsModel, ttsVoice,
+                RestClient.builder().baseUrl("https://api.groq.com/openai/v1"));
+    }
+
+    SpeechService(
+            String groqApiKey,
+            String ttsProvider,
+            String piperBin,
+            String piperModel,
+            String piperModelEn,
+            String piperModelHi,
+            String piperModelKn,
+            boolean autoDetectPiper,
+            String espeakBin,
+            String ttsBaseUrl,
+            String ttsApiKey,
+            String ttsModel,
+            String ttsVoice,
+            RestClient.Builder restClientBuilder
+    ) {
         this.groqApiKey = groqApiKey;
         this.ttsProvider = ttsProvider != null ? ttsProvider.trim().toLowerCase(Locale.ROOT) : "auto";
         this.piperBin = piperBin != null && !piperBin.isBlank() ? piperBin.trim() : "piper";
         this.piperModel = piperModel != null ? piperModel.trim() : "";
+        this.piperModelEn = piperModelEn != null ? piperModelEn.trim() : "";
+        this.piperModelHi = piperModelHi != null ? piperModelHi.trim() : "";
+        this.piperModelKn = piperModelKn != null ? piperModelKn.trim() : "";
+        this.autoDetectPiper = autoDetectPiper;
         this.espeakBin = espeakBin != null && !espeakBin.isBlank() ? espeakBin.trim() : "espeak-ng";
         this.ttsBaseUrl = ttsBaseUrl != null ? ttsBaseUrl.trim().replaceAll("/+$", "") : "";
         this.ttsApiKey = ttsApiKey != null ? ttsApiKey.trim() : "";
         this.ttsModel = ttsModel != null && !ttsModel.isBlank() ? ttsModel.trim() : "tts-1";
         this.ttsVoice = ttsVoice != null && !ttsVoice.isBlank() ? ttsVoice.trim() : "alloy";
-        this.restClient = RestClient.builder()
-                .baseUrl("https://api.groq.com/openai/v1")
-                .build();
+        this.restClient = restClientBuilder.build();
     }
 
     public String transcribe(MultipartFile audioFile, String language) {
@@ -115,7 +162,7 @@ public class SpeechService {
             return synthesizeWithOpenAiCompatibleServer(cleanText);
         }
         if ("piper".equals(ttsProvider)) {
-            return synthesizeWithPiper(cleanText);
+            return synthesizeWithPiper(cleanText, resolvedLang);
         }
         if ("espeak".equals(ttsProvider)) {
             return synthesizeWithEspeak(cleanText, resolvedLang);
@@ -132,11 +179,12 @@ public class SpeechService {
                 log.warn("Configured TTS HTTP server failed, trying local CLI fallback: {}", ex.getMessage());
             }
         }
-        if (!piperModel.isBlank()) {
+        String resolvedPiperModel = resolvePiperModel(resolvedLang);
+        if (!resolvedPiperModel.isBlank()) {
             try {
-                return synthesizeWithPiper(cleanText);
+                return synthesizeWithPiper(cleanText, resolvedLang);
             } catch (Exception ex) {
-                log.warn("Piper TTS failed, trying eSpeak-NG fallback: {}", ex.getMessage());
+                log.warn("Piper TTS failed for lang={}, trying eSpeak-NG fallback: {}", resolvedLang, ex.getMessage());
             }
         }
         try {
@@ -183,15 +231,17 @@ public class SpeechService {
         return new TtsAudio(bytes, "audio/wav", "openai-compatible");
     }
 
-    private TtsAudio synthesizeWithPiper(String cleanText) {
-        if (piperModel.isBlank()) {
+    private TtsAudio synthesizeWithPiper(String cleanText, String lang) {
+        String modelPath = resolvePiperModel(lang);
+        if (modelPath.isBlank()) {
             throw new TtsUnavailableException("krishivaani.tts.piper-model is not configured.");
         }
+        String binPath = resolvePiperExecutable();
         Path tempOut = null;
         try {
             tempOut = Files.createTempFile("kv-piper-", ".wav");
             byte[] audio = runCommandAndReadFile(
-                    List.of(piperBin, "--model", piperModel, "--output_file", tempOut.toAbsolutePath().toString()),
+                    List.of(binPath, "--model", modelPath, "--output_file", tempOut.toAbsolutePath().toString()),
                     cleanText,
                     tempOut
             );
@@ -202,6 +252,51 @@ public class SpeechService {
         } finally {
             deleteQuietly(tempOut);
         }
+    }
+
+    String resolvePiperModel(String lang) {
+        String explicit = switch (normalizeLang(lang)) {
+            case "hi" -> !piperModelHi.isBlank() ? piperModelHi : piperModel;
+            case "kn" -> !piperModelKn.isBlank() ? piperModelKn : piperModel;
+            default -> !piperModelEn.isBlank() ? piperModelEn : piperModel;
+        };
+        if (!explicit.isBlank()) {
+            return explicit;
+        }
+        if (!autoDetectPiper) {
+            return "";
+        }
+        String fileName = switch (normalizeLang(lang)) {
+            case "hi" -> "hi_IN-pratham-medium.onnx";
+            case "kn" -> "kn_IN-google-medium.onnx";
+            default -> "en_US-lessac-low.onnx";
+        };
+        for (Path candidate : List.of(
+                Path.of("models", "piper", fileName),
+                Path.of("backend", "models", "piper", fileName)
+        )) {
+            if (Files.isRegularFile(candidate)) {
+                return candidate.toAbsolutePath().toString();
+            }
+        }
+        return "";
+    }
+
+    String resolvePiperExecutable() {
+        if (!"piper".equals(piperBin)) {
+            return piperBin;
+        }
+        for (Path candidate : List.of(
+                Path.of("..", "research", ".venv", "Scripts", "piper.exe"),
+                Path.of("research", ".venv", "Scripts", "piper.exe"),
+                Path.of("..", "research", ".venv", "bin", "piper"),
+                Path.of("research", ".venv", "bin", "piper")
+        )) {
+            if (Files.isRegularFile(candidate)) {
+                return candidate.toAbsolutePath().toString();
+            }
+        }
+        return piperBin;
     }
 
     private TtsAudio synthesizeWithEspeak(String cleanText, String lang) {

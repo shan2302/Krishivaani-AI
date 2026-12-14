@@ -1,5 +1,5 @@
 language,experiment,n_answerable_judged,relevance_mean_1to5,relevance_95ci_bootstrap,correctness_mean_1to5,correctness_95ci_bootstrap,hallucination_rate,hallucination_95ci_wilson,abstention_rate,controls_correctly_abstained
-en,A,0,NOT COMPUTED: no cached judge verdicts for A/en,,,,,,,
+en,A,26,2.692,1.923-3.462,2.692,1.923-3.462,0.077,0.021-0.241,0.500,n/a
 en,B,0,NOT COMPUTED: no cached judge verdicts for B/en,,,,,,,
 en,C,0,NOT COMPUTED: no cached judge verdicts for C/en,,,,,,,
 hi,A,0,NOT COMPUTED: no cached judge verdicts for A/hi,,,,,,,

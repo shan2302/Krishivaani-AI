@@ -1,60 +1,307 @@
 {
-    "documents": [
+  "documents": [
+    {
+      "document_id": "ICAR_KHARIF_2025_EN",
+      "title": "ICAR Kharif Agro-Advisories for Farmers 2025",
+      "organization": "Indian Council of Agricultural Research",
+      "year": 2025,
+      "language": "English",
+      "region": "India",
+      "document_type": "Agro-Advisory",
+      "topics": [
+        "Crop Production",
+        "Fertilizer Management",
+        "Pest Management",
+        "Disease Management"
+      ],
+      "source_url": "https://www.icar.org.in/en/icar-kharif-agro-advisories-farmers-2025",
+      "file": "raw/ICAR/English/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf",
+      "verification_status": "verified",
+      "sha256": "544c04c8cfa7d77972e32a446a629b868d9031e538236c2037eb2f196e78e246",
+      "pdf_pages": 310
+    },
+    {
+      "document_id": "ICAR_KHARIF_2025_REGIONAL",
+      "title": "ICAR Kharif Agro-Advisories for Farmers 2025 - Regional Languages",
+      "organization": "Indian Council of Agricultural Research",
+      "year": 2025,
+      "language": "Multilingual",
+      "region": "India",
+      "document_type": "Agro-Advisory",
+      "topics": [
+        "Crop Production",
+        "Fertilizer Management",
+        "Pest Management",
+        "Disease Management"
+      ],
+      "source_url": "https://icar.org.in/sites/default/files/Circulars/ICAR-Kharif-Agro-Advisories-for-Farmers-2025__multi-language.pdf",
+      "file": "raw/ICAR/Regional_Languages/ICAR-Kharif-Agro-Advisories-for-Farmers-2025__multi-language (1).pdf",
+      "verification_status": "verified",
+      "sha256": "c19d05014d4b8de1acc5a5a8e7eb0feb8d6f079893e2ac735ca8dc6cfa5e8525",
+      "pdf_pages": 294,
+      "page_language_map": "metadata/regional_edition_page_map.csv",
+      "derived_texts": [
         {
-            "document_id": "ICAR_KHARIF_2025_EN",
-            "title": "ICAR Kharif Agro-Advisories for Farmers 2025",
-            "organization": "Indian Council of Agricultural Research",
-            "year": 2025,
-            "language": "English",
-            "region": "India",
-            "document_type": "Agro-Advisory",
-            "topics": [
-                "Crop Production",
-                "Fertilizer Management",
-                "Pest Management",
-                "Disease Management"
-            ],
-            "source_url": "https://www.icar.org.in/en/icar-kharif-agro-advisories-farmers-2025",
-            "file": "raw/ICAR/English/ICAR-En-Kharif-Agro-Advisories-for-Farmers-2025.pdf",
-            "verification_status": "pending_review",
-            "sha256": "544c04c8cfa7d77972e32a446a629b868d9031e538236c2037eb2f196e78e246",
-            "pdf_pages": 310
+          "language": "Hindi",
+          "file": "processed/ICAR_KHARIF_2025_REGIONAL_HI.txt",
+          "method": "Tesseract OCR (hin+eng, 300 dpi) of the in-scope Hindi state sections",
+          "review_status": "ocr_unreviewed"
         },
         {
-            "document_id": "ICAR_KHARIF_2025_REGIONAL",
-            "title": "ICAR Kharif Agro-Advisories for Farmers 2025 - Regional Languages",
-            "organization": "Indian Council of Agricultural Research",
-            "year": 2025,
-            "language": "Multilingual",
-            "region": "India",
-            "document_type": "Agro-Advisory",
-            "topics": [
-                "Crop Production",
-                "Fertilizer Management",
-                "Pest Management",
-                "Disease Management"
-            ],
-            "source_url": "https://icar.org.in/sites/default/files/Circulars/ICAR-Kharif-Agro-Advisories-for-Farmers-2025__multi-language.pdf",
-            "file": "raw/ICAR/Regional_Languages/ICAR-Kharif-Agro-Advisories-for-Farmers-2025__multi-language (1).pdf",
-            "verification_status": "pending_review",
-            "sha256": "c19d05014d4b8de1acc5a5a8e7eb0feb8d6f079893e2ac735ca8dc6cfa5e8525",
-            "pdf_pages": 294,
-            "page_language_map": "metadata/regional_edition_page_map.csv",
-            "derived_texts": [
-                {
-                    "language": "Hindi",
-                    "file": "processed/ICAR_KHARIF_2025_REGIONAL_HI.txt",
-                    "method": "Tesseract OCR (hin+eng, 300 dpi) of the in-scope Hindi state sections",
-                    "review_status": "ocr_unreviewed"
-                },
-                {
-                    "language": "Kannada",
-                    "file": "processed/ICAR_KHARIF_2025_REGIONAL_KN.txt",
-                    "method": "Tesseract OCR (kan+eng, 300 dpi) of the Karnataka section (pp.127-140)",
-                    "review_status": "ocr_unreviewed"
-                }
-            ]
+          "language": "Kannada",
+          "file": "processed/ICAR_KHARIF_2025_REGIONAL_KN.txt",
+          "method": "Tesseract OCR (kan+eng, 300 dpi) of the Karnataka section (pp.127-140)",
+          "review_status": "ocr_unreviewed"
         }
-    ],
-    "candidates_note": "Candidate documents that are not yet downloaded are listed in verification_log.csv with status pending_download_and_review; only files on disk are listed here."
+      ]
+    },
+    {
+      "document_id": "CAND_EN_01",
+      "title": "Technologies developed by UAS Bangalore 2000-2025",
+      "organization": "University of Agricultural Sciences, Bangalore",
+      "year": 2025,
+      "language": "English",
+      "crop": "multiple",
+      "category": "crop-production",
+      "url": "https://www.uasbangalore.edu.in/wp-content/uploads/2026/05/technologies-developed-2000-2025.pdf",
+      "file": "raw/candidates/CAND_EN_01.pdf",
+      "sha256": "607e6ae34d375f8450e4560c5c38d0eabff7317f965c7a23c9a4f445c05f83f3",
+      "verified": true
+    },
+    {
+      "document_id": "CAND_EN_02",
+      "title": "UAS Bangalore technologies (English) 2025",
+      "organization": "University of Agricultural Sciences, Bangalore",
+      "year": 2025,
+      "language": "English",
+      "crop": "multiple",
+      "category": "crop-production",
+      "url": "https://www.uasbangalore.edu.in/wp-content/uploads/2025/06/technologies-E-2025.pdf",
+      "file": "raw/candidates/CAND_EN_02.pdf",
+      "sha256": "2feadf7db24ff183843f6a1d9dbc61ffadaf3a33c55e15fca296845a6c99af7f",
+      "verified": true
+    },
+    {
+      "document_id": "CAND_EN_03",
+      "title": "Technologies developed by UASB for inclusion in PoP 2000-2023",
+      "organization": "University of Agricultural Sciences, Bangalore",
+      "year": 2024,
+      "language": "English",
+      "crop": "multiple",
+      "category": "package-of-practices",
+      "url": "https://mail.uasbangalore.edu.in/wp-content/uploads/2024/10/Technologies-developed-by-UASB-for-inclusion-in-PoP-2000-2023.pdf",
+      "file": "raw/candidates/CAND_EN_03.pdf",
+      "sha256": "6e073e38e65ef639a8a73616465ba308c894bbb13cad82e3ee9e60f327af0da9",
+      "verified": true
+    },
+    {
+      "document_id": "CAND_EN_06",
+      "title": "Package of practices for kharif crops of Punjab",
+      "organization": "Punjab Agricultural University",
+      "year": null,
+      "language": "English",
+      "crop": "multiple",
+      "category": "package-of-practices",
+      "url": "https://www.pau.edu/content/ccil/pf/pp_kharif.pdf",
+      "file": "raw/candidates/CAND_EN_06.pdf",
+      "sha256": "30142d84b17afce725fe48bc5458b03bc029f3d57734e322bf5290a84f7215c0",
+      "verified": true
+    },
+    {
+      "document_id": "CAND_EN_10",
+      "title": "NAAS agromet bulletin 30 (December 2024)",
+      "organization": "ICAR-CRIDA",
+      "year": 2024,
+      "language": "English",
+      "crop": "multiple",
+      "category": "agromet-advisory",
+      "url": "https://icar-crida.res.in/WDU/Dec_2024/NAAS%20Bulletin-30-December-2024.pdf",
+      "file": "raw/candidates/CAND_EN_10.pdf",
+      "sha256": "d5736a067c956707436e06235e5c71a785e4ca11339b4f25ce7447c518101331",
+      "verified": true
+    },
+    {
+      "document_id": "CAND_EN_12",
+      "title": "The emerging threat of fall armyworm in India",
+      "organization": "ICRISAT (article in Indian Farming)",
+      "year": 2019,
+      "language": "English",
+      "crop": "Maize",
+      "category": "pest-management",
+      "url": "https://oar.icrisat.org/11057/1/The%20Emerging%20threat%20of%20Fall%20Armyworm%20in%20India.pdf",
+      "file": "raw/candidates/CAND_EN_12.pdf",
+      "sha256": "f78e5a3b3aeacb75e6969f9bfda3fd678299f6627b4436dafda98c92c5510788",
+      "verified": true
+    },
+    {
+      "document_id": "CAND_EN_13",
+      "title": "CICR technology book (50 years of technologies)",
+      "organization": "ICAR-Central Institute for Cotton Research",
+      "year": 2026,
+      "language": "English",
+      "crop": "Cotton",
+      "category": "crop-production",
+      "url": "https://cicr.org.in/wp-content/uploads/2026/05/Cotton-Tech-book.pdf",
+      "file": "raw/candidates/CAND_EN_13.pdf",
+      "sha256": "8ef1efb86f2daadf1a33a92145fd0c9482fdb3ddd88ef2b4185049a9fd82d447",
+      "verified": true
+    },
+    {
+      "document_id": "CAND_EN_14",
+      "title": "ICAR certified technologies of CICR",
+      "organization": "ICAR-Central Institute for Cotton Research",
+      "year": 2026,
+      "language": "English",
+      "crop": "Cotton",
+      "category": "crop-production",
+      "url": "https://cicr.org.in/wp-content/uploads/2026/01/CICR-Technologies.pdf",
+      "file": "raw/candidates/CAND_EN_14.pdf",
+      "sha256": "51ea049405521eeed27f635112ade030ccf358e0ac08f52d1289ae9e79cbc9e5",
+      "verified": true
+    },
+    {
+      "document_id": "CAND_EN_17",
+      "title": "Agriculture contingency plan for district Mandya",
+      "organization": "ICAR-CRIDA / UAS Bangalore",
+      "year": 2011,
+      "language": "English",
+      "crop": "multiple",
+      "category": "contingency-plan",
+      "url": "https://www.icar-crida.res.in/CP/Karnataka/GKVK,%20Bangalore/KAR16-MANDYA%2031.03.2011.pdf",
+      "file": "raw/candidates/CAND_EN_17.pdf",
+      "sha256": "e5401074a185e18aed9bb601b3049a65582140978865833105f7e994bc074a46",
+      "verified": true
+    },
+    {
+      "document_id": "CAND_EN_19",
+      "title": "CRRI Technology Bulletin No. 251 (direct-seeded rice)",
+      "organization": "ICAR-National Rice Research Institute",
+      "year": 2026,
+      "language": "to verify",
+      "crop": "Rice",
+      "category": "crop-production",
+      "url": "https://icar-crri.in/wp-content/uploads/2026/03/CRRI_Technology-Bulletin_No-251.pdf",
+      "file": "raw/candidates/CAND_EN_19.pdf",
+      "sha256": "549a4f59ddc3ee9bf30afd3c47dce085ea0df68fb6d8a8ed622bbeb2a4c717ba",
+      "verified": true
+    },
+    {
+      "document_id": "CAND_EN_20",
+      "title": "CRRI Technology Bulletin No. 260 (CR Dhan 108 production technology)",
+      "organization": "ICAR-National Rice Research Institute",
+      "year": 2026,
+      "language": "to verify",
+      "crop": "Rice",
+      "category": "crop-production",
+      "url": "https://icar-crri.in/wp-content/uploads/2026/03/CRRI_Technology-Bulletin_No-260.pdf",
+      "file": "raw/candidates/CAND_EN_20.pdf",
+      "sha256": "25b007a8d1a80814c45848df2bb3cdaf3b52873fc97ed343ec6703713502cc4d",
+      "verified": true
+    },
+    {
+      "document_id": "CAND_HI_05",
+      "title": "ICAR agro-advisory for Rabi (Hindi page)",
+      "organization": "ICAR",
+      "year": null,
+      "language": "Hindi",
+      "crop": "multiple",
+      "category": "agro-advisory",
+      "url": "https://www.icar.org.in/hi/node/21293",
+      "file": "raw/candidates/CAND_HI_05.pdf",
+      "sha256": "e674cd3b6a214696d24d6876892cee6ffab3ae7e9499017f573c25690e1b901e",
+      "verified": true
+    },
+    {
+      "document_id": "CAND_KN_01",
+      "title": "Karnataka agromet advisory bulletin (Kannada)",
+      "organization": "India Meteorological Department, Bengaluru",
+      "year": 2025,
+      "language": "Kannada",
+      "crop": "multiple",
+      "category": "agromet-advisory",
+      "url": "https://mausam.imd.gov.in/bengaluru/mcdata/agrometk.pdf",
+      "file": "raw/candidates/CAND_KN_01.pdf",
+      "sha256": "6d9a7279c6a1fab8f5adf57d59d4453fa47b5bd9b49517432c2f1b3f92591aa5",
+      "verified": true
+    },
+    {
+      "document_id": "AGRI_VERIFIED_18",
+      "title": "ICAR Annual Report 2025 26 English",
+      "organization": "ICAR",
+      "year": 2025,
+      "language": "English",
+      "crop": "multiple",
+      "category": "agro-advisory",
+      "url": "https://icar.org.in/sites/default/files/2026-11/ICAR%20Annual%20Report%202025-26%20English.pdf",
+      "file": "raw/candidates/AGRI_VERIFIED_18.pdf",
+      "sha256": "c223a5af64130eb20b2cb8657c85ed8f9d55a9642b42a81dcdd1ec0c171a844b",
+      "verified": true
+    },
+    {
+      "document_id": "AGRI_DOC_17",
+      "title": "Cotton varieties and genetic stocks",
+      "organization": "ICAR-CICR",
+      "year": 2025,
+      "language": "English",
+      "crop": "multiple",
+      "category": "agro-advisory",
+      "url": "https://cicr.org.in/wp-content/uploads/2026/01/Cotton-varieties-and-genetic-stocks.pdf",
+      "file": "raw/candidates/AGRI_DOC_17.pdf",
+      "sha256": "56b9635f2e8575c9075b5c597492cdb04c2c9d10676fe7e44b0e2e3a9588b3d8",
+      "verified": true
+    },
+    {
+      "document_id": "AGRI_DOC_20",
+      "title": "CRRIs varieties 1968 2024",
+      "organization": "ICAR-NRRI / CRRI",
+      "year": 2025,
+      "language": "English",
+      "crop": "multiple",
+      "category": "agro-advisory",
+      "url": "https://icar-crri.in/wp-content/uploads/2025/11/CRRIs-varieties-1968-2024.pdf",
+      "file": "raw/candidates/AGRI_DOC_20.pdf",
+      "sha256": "e7f2603967b3b01850a9fe30b0c266aea8a274c5b88b1ed2b3cbfcfd2b78d736",
+      "verified": true
+    },
+    {
+      "document_id": "AGRI_DOC_21",
+      "title": "Farmer FIRST success story",
+      "organization": "ICAR-NRRI / CRRI",
+      "year": 2025,
+      "language": "English",
+      "crop": "multiple",
+      "category": "agro-advisory",
+      "url": "https://icar-crri.in/wp-content/uploads/2026/01/Farmer-FIRST_success-story.pdf",
+      "file": "raw/candidates/AGRI_DOC_21.pdf",
+      "sha256": "b6496355b8a328431116aa1663862f0c2154cba285c8225ba70afb1cc3e1f044",
+      "verified": true
+    },
+    {
+      "document_id": "AGRI_DOC_22",
+      "title": "Report KVK Koderma",
+      "organization": "ICAR-NRRI / CRRI",
+      "year": 2025,
+      "language": "English",
+      "crop": "multiple",
+      "category": "agro-advisory",
+      "url": "https://icar-crri.in/wp-content/uploads/2020/03/Report_KVK_Koderma.pdf",
+      "file": "raw/candidates/AGRI_DOC_22.pdf",
+      "sha256": "2b6dea5dfdb6fec8b3cf8af905ad821c8a38d660b5d63aafbeb4f565fbd94aa3",
+      "verified": true
+    },
+    {
+      "document_id": "AGRI_DOC_23",
+      "title": "CICR Annual Report 2022",
+      "organization": "ICAR-CICR",
+      "year": 2023,
+      "language": "English",
+      "crop": "Cotton",
+      "category": "agro-advisory",
+      "url": "https://cicr.org.in/wp-content/uploads/2026/02/CICR_AR_2022.pdf",
+      "file": "raw/candidates/AGRI_DOC_23.pdf",
+      "sha256": "1a3ef13d9a05ef742016b3b7451b87d36c1e138bf8fef5ce26d959f24015e3f8",
+      "verified": true
+    }
+  ],
+  "candidates_note": "Candidate documents that are not yet downloaded are listed in verification_log.csv with status pending_download_and_review; only files on disk are listed here."
 }

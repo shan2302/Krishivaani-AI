@@ -159,7 +159,8 @@ class Fatal(Exception):
 
 def call_json(url: str, body: dict | None, headers: dict, timeout: float, retries: int) -> dict:
     data = json.dumps(body).encode("utf-8") if body is not None else None
-    hdrs = {"Content-Type": "application/json", "Accept": "application/json", **headers}
+    hdrs = {"Content-Type": "application/json", "Accept": "application/json",
+            "User-Agent": "KrishiVaani-Research/1.0", **headers}
     delay = 2.0
     for attempt in range(retries + 1):
         req = request.Request(url, data=data, headers=hdrs, method="POST" if data is not None else "GET")

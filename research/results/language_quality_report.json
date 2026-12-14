@@ -1,0 +1,33 @@
+{
+  "total_samples": 91,
+  "summary_by_language": {
+    "en": {
+      "samples": 68,
+      "mean_target_script_purity": 0.8971,
+      "script_compliance_rate_percent": 89.71,
+      "non_empty_rate_percent": 89.71,
+      "mean_human_language_quality_1to5": 5.0
+    },
+    "hi": {
+      "samples": 15,
+      "mean_target_script_purity": 0.9837,
+      "script_compliance_rate_percent": 100.0,
+      "non_empty_rate_percent": 100.0,
+      "mean_human_language_quality_1to5": 5.0
+    },
+    "ka": {
+      "samples": 1,
+      "mean_target_script_purity": 1.0,
+      "script_compliance_rate_percent": 100.0,
+      "non_empty_rate_percent": 100.0,
+      "mean_human_language_quality_1to5": null
+    },
+    "kn": {
+      "samples": 7,
+      "mean_target_script_purity": 0.9841,
+      "script_compliance_rate_percent": 100.0,
+      "non_empty_rate_percent": 100.0,
+      "mean_human_language_quality_1to5": null
+    }
+  }
+}
