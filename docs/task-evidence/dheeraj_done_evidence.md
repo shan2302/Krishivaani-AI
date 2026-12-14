@@ -181,3 +181,54 @@ sections 9 to 11.
 | KV-150 | Done – verified (100 rows, page-checked, validators pass) |
 | KV-151 | Done – 100 rows; 60 translated rows need native-speaker review |
 | KV-152 / KV-099 | Done – 100 rows; 59 translated rows need native-speaker review |
+
+## Phase 3: experiments A/B/C (KV-153, KV-100, KV-129, KV-073, KV-097)
+
+Design and status: `research/EXPERIMENTS.md`.
+
+- **Finding that required a backend addition.** In `/api/v1/experiments/rag`, Experiment B asks for
+  `"en"`, but `LanguageDetectionService.detect` decides from the question's script first. So for a
+  Hindi or Kannada question, B used the same Hindi/Kannada filter and fallback as C. The experiment
+  endpoints also return no citations, so precision/recall@K could not be measured. The teammate's
+  endpoints are left untouched. Added, additively:
+  - `RagService.retrieveOrThrow` and `RagService.answerFromDocuments`;
+  - `ResearchEvaluationService`;
+  - `POST /api/v1/research/evaluate` and `POST /api/v1/research/retrieve`.
+
+  B now retrieves English chunks only, and every run returns its citations.
+- **Tests.** 13 new tests: service 6, controller 4, RagService hooks 3. Full backend suite: 142 run,
+  0 failures, 4 skipped (the 4 skipped were already there).
+- **Harness.** `research/scripts/run_experiments.py` has five steps: answers, crosslang, judge,
+  metrics, manual-sheet.
+  - Raw calls are cached in `research/results/raw/*.jsonl` and resumed on re-run, with exponential
+    backoff that honours `Retry-After`.
+  - Judge prompts are saved in `research/prompts/`.
+  - Statistics: Wilson and bootstrap CIs, paired sign-flip test, exact McNemar.
+  - Checked end to end against a local mock server in a scratch copy of the repo: 108 answers, 340
+    retrievals, 108 judgements, an injected 503 retried, cache resume. No mock output is committed.
+- **KV-073.** `research/results/manual_eval_20.csv` has 20 questions (7 EN, 7 HI, 6 KN; seed 73;
+  at least 2 native rows per regional language). Score columns are blank; the answer columns say
+  NOT COMPUTED until the answers step has run.
+- **Computed: offline lexical page-retrieval baseline** (`research/scripts/lexical_baseline.py`).
+  This is not the KrishiVaani system.
+
+  | direction | n | hit@4 | random hit@4 |
+  |---|---|---|---|
+  | en>en | 96 | 0.844 | 0.013 |
+  | hi>hi | 40 | 0.775 | 0.045 |
+  | kn>kn (12-page corpus) | 41 | 0.829 | 0.333 |
+  | hi>en | 71 | 0.000 | — |
+  | kn>en | 70 | 0.000 | — |
+
+  64 of 71 Hindi and 65 of 70 Kannada queries share no token with any English page.
+- **NOT COMPUTED:** every system metric (KV-153, KV-097, KV-100, KV-129, latency). There is no
+  Gemini or Groq key and no PGVector database in this environment, so nothing could be ingested,
+  retrieved or judged. The tables in `research/results/tables/` say so cell by cell.
+
+| Task | Verdict |
+|---|---|
+| KV-153 | Harness done and tested; system numbers NOT COMPUTED (keys/DB) |
+| KV-097 | Harness done and tested; lexical baseline computed; system numbers NOT COMPUTED |
+| KV-100 | Judge prompt and harness done; NOT COMPUTED (no answers, no Groq key) |
+| KV-129 | Judge prompt and harness done; NOT COMPUTED (no answers, no Groq key) |
+| KV-073 | Sheet created with 20 questions; answers and human scores pending |

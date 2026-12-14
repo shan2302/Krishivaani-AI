@@ -1,0 +1,8 @@
+direction(query>chunks),n,precision@1,hit@1,precision@4,hit@4,precision@10,hit@10
+en>en,0,NOT COMPUTED: no cached retrieval runs for en>en,,,,,
+hi>hi,0,NOT COMPUTED: no cached retrieval runs for hi>hi,,,,,
+hi>en,0,NOT COMPUTED: no cached retrieval runs for hi>en,,,,,
+en>hi,0,NOT COMPUTED: no cached retrieval runs for en>hi,,,,,
+kn>kn,0,NOT COMPUTED: no cached retrieval runs for kn>kn,,,,,
+kn>en,0,NOT COMPUTED: no cached retrieval runs for kn>en,,,,,
+en>kn,0,NOT COMPUTED: no cached retrieval runs for en>kn,,,,,

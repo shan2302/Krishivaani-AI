@@ -1,0 +1,10 @@
+language,experiment,n_answerable_judged,relevance_mean_1to5,relevance_95ci_bootstrap,correctness_mean_1to5,correctness_95ci_bootstrap,hallucination_rate,hallucination_95ci_wilson,abstention_rate,controls_correctly_abstained
+en,A,0,NOT COMPUTED: no cached judge verdicts for A/en,,,,,,,
+en,B,0,NOT COMPUTED: no cached judge verdicts for B/en,,,,,,,
+en,C,0,NOT COMPUTED: no cached judge verdicts for C/en,,,,,,,
+hi,A,0,NOT COMPUTED: no cached judge verdicts for A/hi,,,,,,,
+hi,B,0,NOT COMPUTED: no cached judge verdicts for B/hi,,,,,,,
+hi,C,0,NOT COMPUTED: no cached judge verdicts for C/hi,,,,,,,
+kn,A,0,NOT COMPUTED: no cached judge verdicts for A/kn,,,,,,,
+kn,B,0,NOT COMPUTED: no cached judge verdicts for B/kn,,,,,,,
+kn,C,0,NOT COMPUTED: no cached judge verdicts for C/kn,,,,,,,
