@@ -232,3 +232,49 @@ Design and status: `research/EXPERIMENTS.md`.
 | KV-100 | Judge prompt and harness done; NOT COMPUTED (no answers, no Groq key) |
 | KV-129 | Judge prompt and harness done; NOT COMPUTED (no answers, no Groq key) |
 | KV-073 | Sheet created with 20 questions; answers and human scores pending |
+
+## Phase 4: notebooks, figures, tables, methodology (KV-054, KV-149, KV-154, KV-164, KV-163, KV-166, KV-165, KV-167)
+
+The notebooks live in `research/notebooks/`. All six were executed in place (`jupyter nbconvert
+--to notebook --execute --inplace`) on 2026-12-14 with 0 errors. Shared code is in
+`research/scripts/kv_results.py`.
+
+- **KV-054** `01_embedding_clusters`:
+  - The code reads vectors from PGVector (`KV_DB_URL`) and runs t-SNE coloured by language and crop
+    tag. It also reports two numbers: a silhouette score, and the share of chunks whose nearest
+    neighbour is in another language.
+  - Gemini embeddings: **NOT COMPUTED** (no database).
+  - Computed: a lexical reference, labelled as not Gemini. It uses TF-IDF vectors of 403 pages.
+    The silhouette score is 0.169. For every language, the nearest neighbour of 0.000 of pages is
+    in another language.
+- **KV-149** `02_exp_A` / `03_exp_B` / `04_exp_C`: each loads its cached runs and computes its
+  metrics into `kv149_exp_{A,B,C}_metrics.csv`. Every value is NOT COMPUTED (no cached runs).
+- **KV-163 / KV-166** `05_comparison_graphs`: the A vs B vs C comparison table,
+  `research/results/tables/kv163_kv166_experiment_comparison.csv`, is NOT COMPUTED cell by cell.
+- **KV-154 / KV-164** `05_comparison_graphs`: PNGs at 300 dpi in `research/results/figures/`.
+  - Drawn from real data: `fig_kv154_dataset_composition.png` and
+    `fig_kv164_lexical_baseline_hit_at_k.png`.
+  - The system figures (answer quality, hallucination rate, B/C retrieval, cross-language) are not
+    drawn while their inputs are NOT COMPUTED. Any older copy is deleted.
+  - These system plots were checked on mock data in a scratch copy of the repo; none of that output
+    is committed.
+- **KV-165** `06_final_analysis`:
+  - The H1/H0 verdict and the list of questions where RAG did not help are printed from the data,
+    with Holm correction across the 9 comparisons per metric (`kv165_paired_tests_holm.csv`).
+    Today both say NOT COMPUTED.
+  - The lexical-baseline interpretation is computed.
+- **KV-167** `docs/research/methodology_and_limitations.md`: knowledge base, OCR, chunking,
+  model versions, experiments, data, metric definitions, run dates and 12 limitations.
+- **Fix:** `research/requirements.txt` from Phase 2 pinned `pdfplumber==0.11.11`, which needs
+  Pillow 13 and conflicts with the existing `pillow==12.3.0`. It is now pinned to 0.11.10, the
+  version the Phase 2 validator actually ran with. Added scikit-learn and psycopg for notebook 01.
+  A fresh virtualenv installs the whole file and `pip check` reports no broken requirements.
+
+| Task | Verdict |
+|---|---|
+| KV-054 | Notebook done; Gemini clusters NOT COMPUTED (no DB); lexical reference computed |
+| KV-149 | Notebooks done; metrics NOT COMPUTED (no runs) |
+| KV-154 / KV-164 | Notebook done; 2 data figures + 1 reference figure; system figures NOT COMPUTED |
+| KV-163 / KV-166 | Comparison table exported; values NOT COMPUTED |
+| KV-165 | Notebook done; verdict NOT COMPUTED; baseline interpretation computed |
+| KV-167 | Done |
