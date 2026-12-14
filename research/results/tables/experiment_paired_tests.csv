@@ -1,0 +1,10 @@
+language,comparison,n_pairs,correctness_mean_diff,correctness_signflip_p,relevance_mean_diff,relevance_signflip_p,hallucination_only_first/only_second,hallucination_mcnemar_exact_p
+en,B vs A,0,NOT COMPUTED: no paired judge verdicts,,,,,
+en,C vs A,0,NOT COMPUTED: no paired judge verdicts,,,,,
+en,C vs B,0,NOT COMPUTED: no paired judge verdicts,,,,,
+hi,B vs A,0,NOT COMPUTED: no paired judge verdicts,,,,,
+hi,C vs A,0,NOT COMPUTED: no paired judge verdicts,,,,,
+hi,C vs B,0,NOT COMPUTED: no paired judge verdicts,,,,,
+kn,B vs A,0,NOT COMPUTED: no paired judge verdicts,,,,,
+kn,C vs A,0,NOT COMPUTED: no paired judge verdicts,,,,,
+kn,C vs B,0,NOT COMPUTED: no paired judge verdicts,,,,,

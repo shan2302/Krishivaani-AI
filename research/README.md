@@ -54,7 +54,12 @@ Deactivate with `deactivate`.
 
 ## Directory layout
 
-- `notebooks/` – Jupyter notebooks for exploratory analysis and result visualisation.
+- `notebooks/` – Jupyter notebooks, executed in place with `jupyter nbconvert --to notebook --execute --inplace`:
+  `01_embedding_clusters` (KV-054), `02_exp_A` / `03_exp_B` / `04_exp_C` (KV-149), `05_comparison_graphs`
+  (KV-154/164, KV-163/166), `06_final_analysis` (KV-165). Shared code: `scripts/kv_results.py`.
+  Figures go to `results/figures/` (PNG, 300 dpi); a figure whose inputs are NOT COMPUTED is not drawn.
 - `scripts/` – Reusable Python scripts (evaluation metrics, data processing, environment test).
-- `results/` – Outputs of real experiments (tables, figures). Kept empty until experiments are run.
+- `results/` – Outputs of real experiments (tables, figures). Tables that could not be computed say `NOT COMPUTED: <reason>`.
+- `prompts/` – LLM-judge prompts used by `scripts/run_experiments.py` (saved verbatim, versioned).
+- `EXPERIMENTS.md` – Design, metrics and status of Experiments A/B/C (KV-153, KV-100, KV-129, KV-073, KV-097).
 - `requirements.txt` – Pinned dependencies for reproducibility.

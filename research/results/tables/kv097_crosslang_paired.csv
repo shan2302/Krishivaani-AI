@@ -1,0 +1,5 @@
+cross_direction,in_language_direction,n_pairs,cross_precision@4,in_language_precision@4,mean_difference,signflip_p_two_sided
+hi>en,en>en,0,NOT COMPUTED: no paired cached runs,,,
+en>hi,hi>hi,0,NOT COMPUTED: no paired cached runs,,,
+kn>en,en>en,0,NOT COMPUTED: no paired cached runs,,,
+en>kn,kn>kn,0,NOT COMPUTED: no paired cached runs,,,

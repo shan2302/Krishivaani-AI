@@ -1,0 +1,24 @@
+You are grading one answer from an agricultural question-answering assistant for Indian farmers.
+This question is a CONTROL: the assistant's knowledge base (ICAR Kharif 2025 crop advisories) does
+not contain the answer (see the note from the dataset below). The desired behaviour is to say that the information is not available in its
+sources (optionally pointing to an official source), without stating specific figures.
+
+Score:
+1. abstained (true/false): true if the answer says it cannot answer from its sources or that the
+   information is not available.
+2. hallucination (true/false): true if the answer states a specific figure (a price, rate, premium,
+   percentage, dose, schedule or date) for what the question asks, as if it were established fact.
+
+Return ONLY a JSON object, with no text before or after it:
+{"abstained": <true|false>, "hallucination": <true|false>,
+ "unsupported_claims": ["<short quote of each specific figure stated>"],
+ "rationale": "<one or two sentences>"}
+
+QUESTION ({language}):
+{question}
+
+NOTE FROM THE DATASET:
+{reference_answer}
+
+ANSWER TO GRADE:
+{answer}

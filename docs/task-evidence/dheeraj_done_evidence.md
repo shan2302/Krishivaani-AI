@@ -181,3 +181,100 @@ sections 9 to 11.
 | KV-150 | Done – verified (100 rows, page-checked, validators pass) |
 | KV-151 | Done – 100 rows; 60 translated rows need native-speaker review |
 | KV-152 / KV-099 | Done – 100 rows; 59 translated rows need native-speaker review |
+
+## Phase 3: experiments A/B/C (KV-153, KV-100, KV-129, KV-073, KV-097)
+
+Design and status: `research/EXPERIMENTS.md`.
+
+- **Finding that required a backend addition.** In `/api/v1/experiments/rag`, Experiment B asks for
+  `"en"`, but `LanguageDetectionService.detect` decides from the question's script first. So for a
+  Hindi or Kannada question, B used the same Hindi/Kannada filter and fallback as C. The experiment
+  endpoints also return no citations, so precision/recall@K could not be measured. The teammate's
+  endpoints are left untouched. Added, additively:
+  - `RagService.retrieveOrThrow` and `RagService.answerFromDocuments`;
+  - `ResearchEvaluationService`;
+  - `POST /api/v1/research/evaluate` and `POST /api/v1/research/retrieve`.
+
+  B now retrieves English chunks only, and every run returns its citations.
+- **Tests.** 13 new tests: service 6, controller 4, RagService hooks 3. Full backend suite: 142 run,
+  0 failures, 4 skipped (the 4 skipped were already there).
+- **Harness.** `research/scripts/run_experiments.py` has five steps: answers, crosslang, judge,
+  metrics, manual-sheet.
+  - Raw calls are cached in `research/results/raw/*.jsonl` and resumed on re-run, with exponential
+    backoff that honours `Retry-After`.
+  - Judge prompts are saved in `research/prompts/`.
+  - Statistics: Wilson and bootstrap CIs, paired sign-flip test, exact McNemar.
+  - Checked end to end against a local mock server in a scratch copy of the repo: 108 answers, 340
+    retrievals, 108 judgements, an injected 503 retried, cache resume. No mock output is committed.
+- **KV-073.** `research/results/manual_eval_20.csv` has 20 questions (7 EN, 7 HI, 6 KN; seed 73;
+  at least 2 native rows per regional language). Score columns are blank; the answer columns say
+  NOT COMPUTED until the answers step has run.
+- **Computed: offline lexical page-retrieval baseline** (`research/scripts/lexical_baseline.py`).
+  This is not the KrishiVaani system.
+
+  | direction | n | hit@4 | random hit@4 |
+  |---|---|---|---|
+  | en>en | 96 | 0.844 | 0.013 |
+  | hi>hi | 40 | 0.775 | 0.045 |
+  | kn>kn (12-page corpus) | 41 | 0.829 | 0.333 |
+  | hi>en | 71 | 0.000 | — |
+  | kn>en | 70 | 0.000 | — |
+
+  64 of 71 Hindi and 65 of 70 Kannada queries share no token with any English page.
+- **NOT COMPUTED:** every system metric (KV-153, KV-097, KV-100, KV-129, latency). There is no
+  Gemini or Groq key and no PGVector database in this environment, so nothing could be ingested,
+  retrieved or judged. The tables in `research/results/tables/` say so cell by cell.
+
+| Task | Verdict |
+|---|---|
+| KV-153 | Harness done and tested; system numbers NOT COMPUTED (keys/DB) |
+| KV-097 | Harness done and tested; lexical baseline computed; system numbers NOT COMPUTED |
+| KV-100 | Judge prompt and harness done; NOT COMPUTED (no answers, no Groq key) |
+| KV-129 | Judge prompt and harness done; NOT COMPUTED (no answers, no Groq key) |
+| KV-073 | Sheet created with 20 questions; answers and human scores pending |
+
+## Phase 4: notebooks, figures, tables, methodology (KV-054, KV-149, KV-154, KV-164, KV-163, KV-166, KV-165, KV-167)
+
+The notebooks live in `research/notebooks/`. All six were executed in place (`jupyter nbconvert
+--to notebook --execute --inplace`) on 2026-12-14 with 0 errors. Shared code is in
+`research/scripts/kv_results.py`.
+
+- **KV-054** `01_embedding_clusters`:
+  - The code reads vectors from PGVector (`KV_DB_URL`) and runs t-SNE coloured by language and crop
+    tag. It also reports two numbers: a silhouette score, and the share of chunks whose nearest
+    neighbour is in another language.
+  - Gemini embeddings: **NOT COMPUTED** (no database).
+  - Computed: a lexical reference, labelled as not Gemini. It uses TF-IDF vectors of 403 pages.
+    The silhouette score is 0.169. For every language, the nearest neighbour of 0.000 of pages is
+    in another language.
+- **KV-149** `02_exp_A` / `03_exp_B` / `04_exp_C`: each loads its cached runs and computes its
+  metrics into `kv149_exp_{A,B,C}_metrics.csv`. Every value is NOT COMPUTED (no cached runs).
+- **KV-163 / KV-166** `05_comparison_graphs`: the A vs B vs C comparison table,
+  `research/results/tables/kv163_kv166_experiment_comparison.csv`, is NOT COMPUTED cell by cell.
+- **KV-154 / KV-164** `05_comparison_graphs`: PNGs at 300 dpi in `research/results/figures/`.
+  - Drawn from real data: `fig_kv154_dataset_composition.png` and
+    `fig_kv164_lexical_baseline_hit_at_k.png`.
+  - The system figures (answer quality, hallucination rate, B/C retrieval, cross-language) are not
+    drawn while their inputs are NOT COMPUTED. Any older copy is deleted.
+  - These system plots were checked on mock data in a scratch copy of the repo; none of that output
+    is committed.
+- **KV-165** `06_final_analysis`:
+  - The H1/H0 verdict and the list of questions where RAG did not help are printed from the data,
+    with Holm correction across the 9 comparisons per metric (`kv165_paired_tests_holm.csv`).
+    Today both say NOT COMPUTED.
+  - The lexical-baseline interpretation is computed.
+- **KV-167** `docs/research/methodology_and_limitations.md`: knowledge base, OCR, chunking,
+  model versions, experiments, data, metric definitions, run dates and 12 limitations.
+- **Fix:** `research/requirements.txt` from Phase 2 pinned `pdfplumber==0.11.11`, which needs
+  Pillow 13 and conflicts with the existing `pillow==12.3.0`. It is now pinned to 0.11.10, the
+  version the Phase 2 validator actually ran with. Added scikit-learn and psycopg for notebook 01.
+  A fresh virtualenv installs the whole file and `pip check` reports no broken requirements.
+
+| Task | Verdict |
+|---|---|
+| KV-054 | Notebook done; Gemini clusters NOT COMPUTED (no DB); lexical reference computed |
+| KV-149 | Notebooks done; metrics NOT COMPUTED (no runs) |
+| KV-154 / KV-164 | Notebook done; 2 data figures + 1 reference figure; system figures NOT COMPUTED |
+| KV-163 / KV-166 | Comparison table exported; values NOT COMPUTED |
+| KV-165 | Notebook done; verdict NOT COMPUTED; baseline interpretation computed |
+| KV-167 | Done |
