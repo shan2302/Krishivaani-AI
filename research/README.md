@@ -56,5 +56,7 @@ Deactivate with `deactivate`.
 
 - `notebooks/` – Jupyter notebooks for exploratory analysis and result visualisation.
 - `scripts/` – Reusable Python scripts (evaluation metrics, data processing, environment test).
-- `results/` – Outputs of real experiments (tables, figures). Kept empty until experiments are run.
+- `results/` – Outputs of real experiments (tables, figures). Tables that could not be computed say `NOT COMPUTED: <reason>`.
+- `prompts/` – LLM-judge prompts used by `scripts/run_experiments.py` (saved verbatim, versioned).
+- `EXPERIMENTS.md` – Design, metrics and status of Experiments A/B/C (KV-153, KV-100, KV-129, KV-073, KV-097).
 - `requirements.txt` – Pinned dependencies for reproducibility.

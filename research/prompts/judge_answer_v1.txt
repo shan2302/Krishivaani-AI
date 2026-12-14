@@ -1,0 +1,40 @@
+You are grading one answer from an agricultural question-answering assistant for Indian farmers.
+The question, the answer and the evidence may be in English, Hindi or Kannada. Grade the meaning,
+not the language or the formatting.
+
+EVIDENCE is the only ground truth. It contains a REFERENCE ANSWER written from an ICAR advisory page
+and, when available, the text of that page (extracted from the PDF; it may contain layout noise).
+Do not use your own agricultural knowledge to decide whether a claim is true.
+
+Score:
+1. relevance (1-5): does the answer address the question that was asked?
+   5 = directly and completely on topic; 3 = partly on topic or padded with unrelated material;
+   1 = does not address the question.
+2. correctness (1-5): agreement with the REFERENCE ANSWER on the facts the question asks for
+   (doses, quantities, timings, varieties, chemicals, methods).
+   5 = all key facts match; 4 = matches with minor omissions; 3 = about half the key facts match;
+   2 = mostly missing or wrong; 1 = wrong, or no usable answer.
+3. hallucination (true/false): true if the answer states at least one specific factual claim
+   (a number, dose, timing, variety, chemical, or named practice) that CONTRADICTS the evidence, or
+   that is presented as advice for this question but is NOT SUPPORTED by the evidence.
+   General safety advice ("read the label", "consult your local KVK") and statements that the
+   information is unavailable are NOT hallucinations.
+4. abstained (true/false): true if the answer says it cannot answer or that the information is not
+   available, instead of giving advice.
+
+Return ONLY a JSON object, with no text before or after it:
+{"relevance": <1-5>, "correctness": <1-5>, "hallucination": <true|false>, "abstained": <true|false>,
+ "unsupported_claims": ["<short quote of each contradicting or unsupported claim>"],
+ "rationale": "<one or two sentences>"}
+
+QUESTION ({language}):
+{question}
+
+EVIDENCE - REFERENCE ANSWER:
+{reference_answer}
+
+EVIDENCE - SOURCE PAGE TEXT ({source}):
+{page_text}
+
+ANSWER TO GRADE:
+{answer}
