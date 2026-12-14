@@ -59,6 +59,16 @@ class SpringAIConfigTest {
     }
 
     @Test
+    void isDailyQuotaExhausted_distinguishesPerMinuteVsDailyLimits() {
+        assertThat(SpringAIConfig.RateLimitRetryingEmbeddingModel.isDailyQuotaExhausted(
+                "429 embed_content_free_tier_requests, limit: 100, Embed content requests per minute limit exceeded. Please retry in 46.1s."))
+                .isFalse();
+        assertThat(SpringAIConfig.RateLimitRetryingEmbeddingModel.isDailyQuotaExhausted(
+                "429 Quota exceeded for metric: embed_content_free_tier_requests, requests per day limit exceeded"))
+                .isTrue();
+    }
+
+    @Test
     void rateLimitRetryingEmbeddingModel_succeedsWhenDelegateSucceeds() {
         EmbeddingModel delegate = new EmbeddingModel() {
             @Override

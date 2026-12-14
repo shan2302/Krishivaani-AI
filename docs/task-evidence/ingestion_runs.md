@@ -108,3 +108,37 @@ python research/scripts/ingest_sources.py --base-url http://localhost:8080
 - **Hindi (`KV-094`, 653 chunks) & Kannada (`KV-095`, 120 chunks) Blocker:**
   - `gemini-embedding-2-preview` Free Tier daily quota (`generativelanguage.googleapis.com/embed_content_free_tier_requests`, limit `1,000` requests/day) is currently exhausted (`HTTP 429` daily quota probe).
   - Live `hi`/`kn` vector ingestion remains `NOT COMPUTED` until the daily Gemini embedding quota resets or a billing-enabled `GEMINI_API_KEY` is configured.
+
+## Run on 2026-12-14T19:56:15Z
+
+- Backend: `http://localhost:8080`
+- Before:
+  - `vectors_total`: `596`
+  - `vectors_by_language`: `<none>=4; en=592`
+  - `vectors_by_title`: `Drip Irrigation for Cotton=1; ICAR Kharif Agro-Advisories for Farmers 2025=592; Paddy Blast Disease=1; Soil pH Correction=1; Wheat Rust Control=1`
+  - `documents_total`: `5`
+- Uploads:
+  - `KV-095` `ICAR_KHARIF_2025_REGIONAL_KN.txt` (`language=kn`): `{"error": "HTTP 422: {\"status\":422,\"error\":\"Unprocessable Entity\",\"message\":\"Failed to embed or store chunks in PgVector for document: ICAR Kharif Agro-Advisories for Farmers 2025 - Kannada (regional edition, OCR)\",\"details\":[],\"path\":\"/api/v1/knowledge/upload\",\"timestamp\":\"2026-12-15T01:26:07.3587499\"}"}`
+  - `KV-094` `ICAR_KHARIF_2025_REGIONAL_HI.txt` (`language=hi`): `{"error": "HTTP 422: {\"status\":422,\"error\":\"Unprocessable Entity\",\"message\":\"Failed to embed or store chunks in PgVector for document: ICAR Kharif Agro-Advisories for Farmers 2025 - Hindi (regional edition, OCR)\",\"details\":[],\"path\":\"/api/v1/knowledge/upload\",\"timestamp\":\"2026-12-15T01:26:13.8929613\"}"}`
+- After:
+  - `vectors_total`: `596`
+  - `vectors_by_language`: `<none>=4; en=592`
+  - `vectors_by_title`: `Drip Irrigation for Cotton=1; ICAR Kharif Agro-Advisories for Farmers 2025=592; Paddy Blast Disease=1; Soil pH Correction=1; Wheat Rust Control=1`
+  - `documents_total`: `7`
+
+## Run on 2026-12-14T20:07:32Z
+
+- Backend: `http://localhost:8080`
+- Before:
+  - `vectors_total`: `596`
+  - `vectors_by_language`: `<none>=4; en=592`
+  - `vectors_by_title`: `Drip Irrigation for Cotton=1; ICAR Kharif Agro-Advisories for Farmers 2025=592; Paddy Blast Disease=1; Soil pH Correction=1; Wheat Rust Control=1`
+  - `documents_total`: `5`
+- Uploads:
+  - `KV-095` `ICAR_KHARIF_2025_REGIONAL_KN.txt` (`language=kn`): `{"documentId": 29, "title": "ICAR Kharif Agro-Advisories for Farmers 2025 - Kannada (regional edition, OCR)", "chunksStored": 120}`
+  - `KV-094` `ICAR_KHARIF_2025_REGIONAL_HI.txt` (`language=hi`): `{"documentId": 30, "title": "ICAR Kharif Agro-Advisories for Farmers 2025 - Hindi (regional edition, OCR)", "chunksStored": 653}`
+- After:
+  - `vectors_total`: `1369`
+  - `vectors_by_language`: `<none>=4; en=592; hi=653; kn=120`
+  - `vectors_by_title`: `Drip Irrigation for Cotton=1; ICAR Kharif Agro-Advisories for Farmers 2025=592; ICAR Kharif Agro-Advisories for Farmers 2025 - Hindi (regional edition, OCR)=653; ICAR Kharif Agro-Advisories for Farmers 2025 - Kannada (regional edition, OCR)=120; Paddy Blast Disease=1; Soil pH Correction=1; Wheat Rust Control=1`
+  - `documents_total`: `7`

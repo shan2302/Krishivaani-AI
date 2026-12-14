@@ -225,12 +225,12 @@ public class SpringAIConfig {
             return false;
         }
 
-        private static boolean isDailyQuotaExhausted(String msg) {
+        static boolean isDailyQuotaExhausted(String msg) {
             if (msg == null || msg.isBlank()) {
                 return false;
             }
             String lower = msg.toLowerCase(java.util.Locale.ROOT);
-            if (lower.contains("requests per day") || lower.contains("free_tier_requests")) {
+            if (lower.contains("requests per day") || lower.contains("per_day")) {
                 return true;
             }
             Matcher m = RETRY_IN_PATTERN.matcher(msg);

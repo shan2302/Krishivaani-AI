@@ -66,10 +66,10 @@ knob to try, since it needs no rebuild.
 
 ## Live Neon PGVector benchmark (2026-12-14)
 
-Measured on Neon PostgreSQL (`agricultural_vectors`, counts: `[(4, '<none>'), (592, 'en')]`, `indexdef`: `['CREATE UNIQUE INDEX agricultural_vectors_pkey ON public.agricultural_vectors USING btree (id)', 'CREATE INDEX agricultural_vectors_index ON public.agricultural_vectors USING hnsw (embedding vector_cosine_ops)']`):
+Measured on Neon PostgreSQL (`agricultural_vectors`, counts: `[(4, '<none>'), (592, 'en'), (653, 'hi'), (120, 'kn')]`, `indexdef`: `['CREATE UNIQUE INDEX agricultural_vectors_pkey ON public.agricultural_vectors USING btree (id)', 'CREATE INDEX agricultural_vectors_index ON public.agricultural_vectors USING hnsw (embedding vector_cosine_ops)']`):
 - 15 sampled vector probes comparing sequential exact cosine scan (`enable_indexscan=off`) vs. HNSW (`enable_seqscan=off`) across `hnsw.ef_search` in {20, 40, 100} (includes Neon cloud network RTT):
-  - Exact sequential scan: median `123.29 ms`, mean `130.08 ms`
-  - HNSW `ef_search=20`: median `110.68 ms`, mean `135.26 ms`, `recall@4=1.0000`, `recall@10=1.0000`
-  - HNSW `ef_search=40`: median `106.96 ms`, mean `123.09 ms`, `recall@4=1.0000`, `recall@10=1.0000`
-  - HNSW `ef_search=100`: median `92.80 ms`, mean `102.49 ms`, `recall@4=1.0000`, `recall@10=1.0000`
+  - Exact sequential scan: median `100.21 ms`, mean `109.05 ms`
+  - HNSW `ef_search=20`: median `149.71 ms`, mean `152.95 ms`, `recall@4=1.0000`, `recall@10=1.0000`
+  - HNSW `ef_search=40`: median `95.24 ms`, mean `97.21 ms`, `recall@4=1.0000`, `recall@10=1.0000`
+  - HNSW `ef_search=100`: median `96.33 ms`, mean `96.46 ms`, `recall@4=1.0000`, `recall@10=1.0000`
 - With `ef_search=40` (pgvector default), HNSW already achieves the observed recall above while keeping index lookup latency at cloud RTT baseline.

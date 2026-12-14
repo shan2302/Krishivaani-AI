@@ -1,5 +1,5 @@
 k,threshold,language_filter,questions,hit_rate,precision,mrr,mean_returned
-3,0.3,,NOT COMPUTED: backend not reachable at http://localhost:8080 (<urlopen error [Errno 111] Connection refused>),,,,
-5,0.3,,NOT COMPUTED: backend not reachable at http://localhost:8080 (<urlopen error [Errno 111] Connection refused>),,,,
-8,0.3,,NOT COMPUTED: backend not reachable at http://localhost:8080 (<urlopen error [Errno 111] Connection refused>),,,,
-10,0.3,,NOT COMPUTED: backend not reachable at http://localhost:8080 (<urlopen error [Errno 111] Connection refused>),,,,
+3,0.3,,31,0.4516,0.1613,0.3226,3
+5,0.3,,31,0.6129,0.129,0.3597,5
+8,0.3,,31,0.6452,0.0887,0.3651,8
+10,0.3,,31,0.7742,0.0839,0.379,10
