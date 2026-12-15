@@ -1,10 +1,10 @@
 language,comparison,n_pairs,correctness_mean_diff,correctness_signflip_p,relevance_mean_diff,relevance_signflip_p,hallucination_only_first/only_second,hallucination_mcnemar_exact_p
-en,B vs A,0,NOT COMPUTED: no paired judge verdicts,,,,,
-en,C vs A,0,NOT COMPUTED: no paired judge verdicts,,,,,
-en,C vs B,0,NOT COMPUTED: no paired judge verdicts,,,,,
-hi,B vs A,0,NOT COMPUTED: no paired judge verdicts,,,,,
-hi,C vs A,0,NOT COMPUTED: no paired judge verdicts,,,,,
-hi,C vs B,0,NOT COMPUTED: no paired judge verdicts,,,,,
-kn,B vs A,0,NOT COMPUTED: no paired judge verdicts,,,,,
-kn,C vs A,0,NOT COMPUTED: no paired judge verdicts,,,,,
-kn,C vs B,0,NOT COMPUTED: no paired judge verdicts,,,,,
+en,B vs A,7,0.000,1.0000,0.571,1.0000,0/0,1.0000
+en,C vs A,7,0.000,1.0000,0.571,1.0000,0/0,1.0000
+en,C vs B,7,0.000,1.0000,0.000,1.0000,0/0,1.0000
+hi,B vs A,7,0.571,0.5053,0.571,1.0000,0/0,1.0000
+hi,C vs A,7,0.143,1.0000,0.571,1.0000,0/0,1.0000
+hi,C vs B,7,-0.429,0.5053,0.000,1.0000,0/0,1.0000
+kn,B vs A,6,1.333,0.5053,0.667,1.0000,0/1,1.0000
+kn,C vs A,6,0.833,0.5053,0.333,1.0000,1/1,1.0000
+kn,C vs B,6,-0.500,1.0000,-0.333,1.0000,1/0,1.0000

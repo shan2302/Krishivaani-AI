@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-12-14T21:01:46Z",
-  "git_commit": "c722cbb",
+  "generated_at": "2026-12-15T12:45:17Z",
+  "git_commit": "fc36f93",
   "judge_model": "qwen/qwen3.8-27b",
   "computed": {
-    "retrieval_kv153": false,
-    "crosslang_kv097": false,
+    "retrieval_kv153": true,
+    "crosslang_kv097": true,
     "answer_quality_kv100_kv129": true
   },
   "tables": [

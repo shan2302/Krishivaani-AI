@@ -171,9 +171,13 @@ def call_json(url: str, body: dict | None, headers: dict, timeout: float, retrie
             detail = e.read().decode("utf-8", "replace")[:300]
             if e.code in (400, 401, 403, 404, 422):
                 raise Fatal(f"HTTP {e.code}: {detail}") from e
+            wait = e.headers.get("Retry-After")
+            if e.code == 429 and wait and wait.replace(".", "", 1).isdigit() and float(wait) > 120:
+                raise Fatal(f"Daily rate limit (Retry-After={wait}s): {detail}") from e
+            if e.code == 429 and e.headers.get("x-ratelimit-remaining-requests") == "0":
+                raise Fatal(f"Daily rate limit exhausted: {detail}") from e
             if attempt == retries:
                 raise RuntimeError(f"HTTP {e.code} after {retries} retries: {detail}") from e
-            wait = e.headers.get("Retry-After")
             sleep = float(wait) if wait and wait.replace(".", "", 1).isdigit() else delay
         except (error.URLError, TimeoutError, ConnectionError) as e:
             if attempt == retries:
@@ -323,7 +327,8 @@ def page_evidence(pages: Pages, row: dict) -> tuple[str, str]:
         # Kruti Dev text layer reads as Latin gibberish; the judge would be misled by it.
         return "(not included: this page's text layer uses a legacy Hindi font)", f"{doc} PDF page {p}"
     text = pages.text(doc, p).strip()
-    return (text[:6000] if text else "(empty text layer)"), f"{doc} PDF page {p}"
+    cap = 4000 if doc == "ICAR_KHARIF_2025_REGIONAL" else 6000
+    return (text[:cap] if text else "(empty text layer)"), f"{doc} PDF page {p}"
 
 
 def fill(template: str, values: dict) -> str:
@@ -368,6 +373,8 @@ def cmd_judge(args) -> int:
             for a in todo:
                 row = by_id[lang][a["id"]]
                 answer = (a.get("response") or {}).get("answer", "")
+                if len(answer) > 4000:
+                    answer = answer[:4000] + "\n...[truncated to fit judge context]"
                 control = row["answerable"] != "true"
                 if control:
                     version = CONTROL_JUDGE_VERSION
@@ -380,13 +387,20 @@ def cmd_judge(args) -> int:
                     prompt = fill(tmpl, {"language": lang, "question": row["question"],
                                          "reference_answer": row["reference_answer"], "source": source,
                                          "page_text": page_text, "answer": answer})
-                body = {"model": args.judge_model, "temperature": 0,
+                body = {"model": args.judge_model, "temperature": 0, "max_tokens": 1024,
+                        "response_format": {"type": "json_object"},
                         "messages": [{"role": "user", "content": prompt}]}
                 rec = {"key": f"{a['id']}|{args.judge_model}", "id": a["id"], "mode": mode, "language": lang,
                        "judge_model": args.judge_model, "prompt_version": version, "evidence_source": source,
                        "control": control, "requested_at": now()}
                 try:
-                    resp = call_json(GROQ_URL, body, {"Authorization": f"Bearer {key}"}, args.timeout, args.retries)
+                    try:
+                        resp = call_json(GROQ_URL, body, {"Authorization": f"Bearer {key}"}, args.timeout, args.retries)
+                    except Fatal as e:
+                        if "json_validate_failed" not in str(e):
+                            raise
+                        retry_body = dict(body, temperature=0.3, max_tokens=1500)
+                        resp = call_json(GROQ_URL, retry_body, {"Authorization": f"Bearer {key}"}, args.timeout, args.retries)
                     text = resp["choices"][0]["message"]["content"]
                     rec["raw_output"] = text
                     rec.update(status="ok", verdict=parse_judge(text))
@@ -395,7 +409,7 @@ def cmd_judge(args) -> int:
                     rec.update(status="error", error=f"{type(e).__name__}: {e}")
                     errors += 1
                     print(f"  {a['id']}: {e}", file=sys.stderr)
-                    if isinstance(e, Fatal) and ("HTTP 401" in str(e) or "HTTP 403" in str(e)):
+                    if isinstance(e, Fatal) and ("HTTP 401" in str(e) or "HTTP 403" in str(e) or "Daily rate limit" in str(e)):
                         append_jsonl(path, rec)
                         return 2
                 append_jsonl(path, rec)
