@@ -1,8 +1,8 @@
 {
-  "total_samples": 340,
+  "total_samples": 466,
   "summary_by_language": {
     "en": {
-      "samples": 114,
+      "samples": 240,
       "mean_target_script_purity": 1.0,
       "script_compliance_rate_percent": 100.0,
       "non_empty_rate_percent": 100.0,

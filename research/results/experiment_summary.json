@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-15T12:45:17Z",
-  "git_commit": "fc36f93",
+  "generated_at": "2026-12-15T14:42:13Z",
+  "git_commit": "fbac682",
   "judge_model": "qwen/qwen3.8-27b",
   "computed": {
     "retrieval_kv153": true,

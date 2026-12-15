@@ -1,7 +1,7 @@
 language,comparison,n_pairs,correctness_mean_diff,correctness_signflip_p,relevance_mean_diff,relevance_signflip_p,hallucination_only_first/only_second,hallucination_mcnemar_exact_p
-en,B vs A,7,0.000,1.0000,0.571,1.0000,0/0,1.0000
-en,C vs A,7,0.000,1.0000,0.571,1.0000,0/0,1.0000
-en,C vs B,7,0.000,1.0000,0.000,1.0000,0/0,1.0000
+en,B vs A,96,-0.042,1.0000,0.042,1.0000,0/0,1.0000
+en,C vs A,36,-0.111,1.0000,0.111,1.0000,0/0,1.0000
+en,C vs B,36,0.000,1.0000,0.000,1.0000,0/0,1.0000
 hi,B vs A,7,0.571,0.5053,0.571,1.0000,0/0,1.0000
 hi,C vs A,7,0.143,1.0000,0.571,1.0000,0/0,1.0000
 hi,C vs B,7,-0.429,0.5053,0.000,1.0000,0/0,1.0000
