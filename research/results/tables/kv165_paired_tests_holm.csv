@@ -1,7 +1,7 @@
 language,comparison,n_pairs,status,correctness_diff,correctness_p,relevance_diff,relevance_p,halluc_only_first,halluc_only_second,hallucination_p,correctness_p_holm,relevance_p_holm,hallucination_p_holm
 en,B vs A,96,computed,-0.041666666666666664,1.0,0.041666666666666664,1.0,0,0,1.0,1.0,1.0,1.0
-en,C vs A,36,computed,-0.1111111111111111,1.0,0.1111111111111111,1.0,0,0,1.0,1.0,1.0,1.0
-en,C vs B,36,computed,0.0,1.0,0.0,1.0,0,0,1.0,1.0,1.0,1.0
+en,C vs A,96,computed,-0.041666666666666664,1.0,0.041666666666666664,1.0,0,0,1.0,1.0,1.0,1.0
+en,C vs B,96,computed,0.0,1.0,0.0,1.0,0,0,1.0,1.0,1.0,1.0
 hi,B vs A,7,computed,0.5714285714285714,0.5053494650534947,0.5714285714285714,1.0,0,0,1.0,1.0,1.0,1.0
 hi,C vs A,7,computed,0.14285714285714285,1.0,0.5714285714285714,1.0,0,0,1.0,1.0,1.0,1.0
 hi,C vs B,7,computed,-0.42857142857142855,0.5053494650534947,0.0,1.0,0,0,1.0,1.0,1.0,1.0

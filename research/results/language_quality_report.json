@@ -1,23 +1,23 @@
 {
-  "total_samples": 466,
+  "total_samples": 816,
   "summary_by_language": {
     "en": {
-      "samples": 240,
+      "samples": 300,
       "mean_target_script_purity": 1.0,
       "script_compliance_rate_percent": 100.0,
       "non_empty_rate_percent": 100.0,
       "mean_human_language_quality_1to5": null
     },
     "hi": {
-      "samples": 114,
-      "mean_target_script_purity": 0.9836,
-      "script_compliance_rate_percent": 100.0,
+      "samples": 300,
+      "mean_target_script_purity": 0.9731,
+      "script_compliance_rate_percent": 99.33,
       "non_empty_rate_percent": 100.0,
       "mean_human_language_quality_1to5": null
     },
     "kn": {
-      "samples": 112,
-      "mean_target_script_purity": 0.9736,
+      "samples": 216,
+      "mean_target_script_purity": 0.9656,
       "script_compliance_rate_percent": 100.0,
       "non_empty_rate_percent": 100.0,
       "mean_human_language_quality_1to5": null
