@@ -886,3 +886,16 @@ kn,C,KNQ085,0,1,1,0,1,judge_answer_v1,qwen/qwen3.8-27b
 kn,C,KNQ087,0,1,1,0,1,judge_answer_v1,qwen/qwen3.8-27b
 kn,C,KNQ088,0,1,1,0,1,judge_answer_v1,qwen/qwen3.8-27b
 kn,C,KNQ089,0,1,1,0,1,judge_answer_v1,qwen/qwen3.8-27b
+kn,C,KNQ078,0,1,1,0,1,judge_answer_v1,qwen/qwen3.8-27b
+kn,C,KNQ079,0,1,1,0,1,judge_answer_v1,qwen/qwen3.8-27b
+kn,C,KNQ090,0,1,1,1,0,judge_answer_v1,qwen/qwen3.8-27b
+kn,C,KNQ091,0,1,1,0,1,judge_answer_v1,qwen/qwen3.8-27b
+kn,C,KNQ092,0,1,1,0,1,judge_answer_v1,qwen/qwen3.8-27b
+kn,C,KNQ093,0,1,1,0,1,judge_answer_v1,qwen/qwen3.8-27b
+kn,C,KNQ094,0,1,1,0,1,judge_answer_v1,qwen/qwen3.8-27b
+kn,C,KNQ095,0,1,1,0,1,judge_answer_v1,qwen/qwen3.8-27b
+kn,C,KNQ096,0,1,1,0,1,judge_answer_v1,qwen/qwen3.8-27b
+kn,C,KNQ097,0,5,1,1,0,judge_answer_v1,qwen/qwen3.8-27b
+kn,C,KNQ098,0,1,1,0,1,judge_answer_v1,qwen/qwen3.8-27b
+kn,C,KNQ099,0,5,5,0,0,judge_answer_v1,qwen/qwen3.8-27b
+kn,C,KNQ100,0,1,1,0,1,judge_answer_v1,qwen/qwen3.8-27b
