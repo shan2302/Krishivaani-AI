@@ -8,7 +8,7 @@ import { useI18n } from '../i18n/LanguageContext';
 
 function renderInline(text, keyPrefix = 'in') {
   if (!text) return null;
-  const tokenPattern = /(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`\n]+`|\[[^\]]+\]\((https?:\/\/[^\s)]+)\))/g;
+  const tokenPattern = /(<br\s*\/?>|\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`\n]+`|\[[^\]]+\]\((https?:\/\/[^\s)]+)\))/gi;
   const nodes = [];
   let lastIndex = 0;
   let match;
@@ -21,7 +21,9 @@ function renderInline(text, keyPrefix = 'in') {
     const token = match[0];
     const key = `${keyPrefix}-${partIdx++}`;
 
-    if (token.startsWith('**') && token.endsWith('**') && token.length > 4) {
+    if (/^<br\s*\/?>$/i.test(token)) {
+      nodes.push(<br key={key} />);
+    } else if (token.startsWith('**') && token.endsWith('**') && token.length > 4) {
       nodes.push(
         <strong key={key} className="kv-md-strong">
           {token.slice(2, -2)}

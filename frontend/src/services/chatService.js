@@ -61,11 +61,32 @@ export async function transcribeAudio(audioBlob, language = 'auto') {
   return text.trim();
 }
 
+function prepareSpeechText(rawText, maxLen = 2900) {
+  const cleaned = String(rawText || '')
+    .replace(/<br\s*\/?>/gi, '. ')
+    .replace(/```[\s\S]*?```/g, ' ')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '$1')
+    .replace(/^\s*#{1,6}\s*/gm, '')
+    .replace(/^\s*>\s*/gm, '')
+    .replace(/\|/g, ', ')
+    .replace(/\*\*([^*]+)\*\*/g, '$1')
+    .replace(/\*([^*]+)\*/g, '$1')
+    .replace(/[-*_]{3,}/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (cleaned.length <= maxLen) return cleaned;
+  const sliced = cleaned.slice(0, maxLen);
+  const stop = Math.max(sliced.lastIndexOf('. '), sliced.lastIndexOf('। '), sliced.lastIndexOf(' '));
+  return (stop > maxLen * 0.6 ? sliced.slice(0, stop + 1) : sliced).trim();
+}
+
 export async function synthesizeSpeech(text, language = detectLanguage(text)) {
   const resolvedLang = language === 'auto' || !language ? detectLanguage(text) : language;
+  const speechText = prepareSpeechText(text);
   const response = await apiClient.post(
     '/api/v1/voice/tts',
-    { text, language: resolvedLang },
+    { text: speechText, language: resolvedLang },
     { responseType: 'blob' }
   );
   return response.data;
