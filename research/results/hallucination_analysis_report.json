@@ -1,6 +1,6 @@
 {
   "total_experiment_logs": 21,
-  "total_feedback_entries": 14,
+  "total_feedback_entries": 16,
   "experiments": {
     "A_LLM_ONLY": {
       "total_queries": 7,
@@ -28,7 +28,7 @@
       "mean_latency_ms": 2036.86,
       "median_latency_ms": 1952.0,
       "p95_latency_ms": 2530.3,
-      "human_evaluated_count": 14,
+      "human_evaluated_count": 16,
       "hallucination_observed_count": 0,
       "hallucination_rate_percent": 0.0
     },
@@ -44,22 +44,22 @@
       "mean_latency_ms": 1862.57,
       "median_latency_ms": 1693.0,
       "p95_latency_ms": 2451.9,
-      "human_evaluated_count": 14,
+      "human_evaluated_count": 16,
       "hallucination_observed_count": 0,
       "hallucination_rate_percent": 0.0
     }
   },
   "feedback_by_language": {
     "en": {
-      "evaluated": 10,
+      "evaluated": 11,
       "hallucination_count": 0,
       "hallucination_rate_percent": 0.0,
-      "mean_accuracy": 4.9,
-      "mean_relevance": 4.9,
+      "mean_accuracy": 4.91,
+      "mean_relevance": 4.91,
       "mean_language_quality": 5.0
     },
     "hi": {
-      "evaluated": 4,
+      "evaluated": 5,
       "hallucination_count": 0,
       "hallucination_rate_percent": 0.0,
       "mean_accuracy": 5.0,
