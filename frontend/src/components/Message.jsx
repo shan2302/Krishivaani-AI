@@ -6,78 +6,296 @@ import { useChatActions } from './ChatActionsContext';
 import { detectLanguage, synthesizeSpeech } from '../services/chatService';
 import { useI18n } from '../i18n/LanguageContext';
 
-function renderInline(text) {
+function renderInline(text, keyPrefix = 'in') {
   if (!text) return null;
-  const parts = text.split(/(\*\*.*?\*\*)/g);
-  return parts.map((part, index) => {
-    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
-      return <strong key={index}>{part.slice(2, -2)}</strong>;
+  const tokenPattern = /(\*\*[^*]+\*\*|\*[^*\n]+\*|`[^`\n]+`|\[[^\]]+\]\((https?:\/\/[^\s)]+)\))/g;
+  const nodes = [];
+  let lastIndex = 0;
+  let match;
+  let partIdx = 0;
+
+  while ((match = tokenPattern.exec(text)) !== null) {
+    if (match.index > lastIndex) {
+      nodes.push(text.slice(lastIndex, match.index));
     }
-    return part;
-  });
+    const token = match[0];
+    const key = `${keyPrefix}-${partIdx++}`;
+
+    if (token.startsWith('**') && token.endsWith('**') && token.length > 4) {
+      nodes.push(
+        <strong key={key} className="kv-md-strong">
+          {token.slice(2, -2)}
+        </strong>
+      );
+    } else if (token.startsWith('*') && token.endsWith('*') && token.length > 2) {
+      nodes.push(
+        <em key={key} className="kv-md-em">
+          {token.slice(1, -1)}
+        </em>
+      );
+    } else if (token.startsWith('`') && token.endsWith('`') && token.length > 2) {
+      nodes.push(
+        <code key={key} className="kv-md-code">
+          {token.slice(1, -1)}
+        </code>
+      );
+    } else if (token.startsWith('[')) {
+      const linkMatch = token.match(/^\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)$/);
+      if (linkMatch) {
+        nodes.push(
+          <a
+            key={key}
+            href={linkMatch[2]}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="kv-md-link"
+          >
+            {linkMatch[1]}
+          </a>
+        );
+      } else {
+        nodes.push(token);
+      }
+    } else {
+      nodes.push(token);
+    }
+    lastIndex = tokenPattern.lastIndex;
+  }
+
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+  return nodes;
+}
+
+function isTableDivider(line) {
+  return /^\s*\|?(\s*:?-+:?\s*\|)+\s*:?-+:?\s*\|?\s*$/.test(line);
+}
+
+function splitTableRow(line) {
+  const trimmed = line.trim().replace(/^\|/, '').replace(/\|$/, '');
+  return trimmed.split('|').map((cell) => cell.trim());
+}
+
+function isNoticeLine(trimmed) {
+  return /^(?:⚠️?\s*)?(note|warning|caution|important|precaution|tip|सावधानी|चेतावनी|नोट|ಎಚ್ಚರಿಕೆ|ಸೂಚನೆ)\s*[:：]/i.test(
+    trimmed
+  );
 }
 
 function formatMessage(content) {
   if (!content) return null;
 
-  const lines = content.split('\n');
-  return lines.map((line, index) => {
-    const trimmed = line.trim();
+  const lines = String(content).replace(/\r\n/g, '\n').split('\n');
+  const blocks = [];
+  let i = 0;
 
-    if (trimmed.startsWith('### ')) {
-      return (
-        <h4 key={index} className="kv-md-h4">
-          {renderInline(trimmed.slice(4))}
-        </h4>
-      );
-    }
-    if (trimmed.startsWith('## ')) {
-      return (
-        <h3 key={index} className="kv-md-h3">
-          {renderInline(trimmed.slice(3))}
-        </h3>
-      );
-    }
-    if (trimmed.startsWith('# ')) {
-      return (
-        <h2 key={index} className="kv-md-h2">
-          {renderInline(trimmed.slice(2))}
-        </h2>
-      );
-    }
-
-    if (trimmed.startsWith('• ') || trimmed.startsWith('- ') || trimmed.startsWith('* ')) {
-      const bulletText = trimmed.replace(/^[•\-*]\s*/, '');
-      return (
-        <div key={index} className="kv-md-list-row">
-          <span className="kv-md-bullet" aria-hidden="true">
-            •
-          </span>
-          <span>{renderInline(bulletText)}</span>
-        </div>
-      );
-    }
-
-    const numberedMatch = trimmed.match(/^(\d+\.)\s+(.+)$/);
-    if (numberedMatch) {
-      return (
-        <div key={index} className="kv-md-list-row">
-          <span className="kv-md-num kv-tabular">{numberedMatch[1]}</span>
-          <span>{renderInline(numberedMatch[2])}</span>
-        </div>
-      );
-    }
+  while (i < lines.length) {
+    const rawLine = lines[i];
+    const trimmed = rawLine.trim();
 
     if (!trimmed) {
-      return <div key={index} className="kv-md-spacer" />;
+      i += 1;
+      continue;
     }
 
-    return (
-      <div key={index} className="kv-md-para">
-        {renderInline(line)}
-      </div>
+    // Fenced code blocks
+    if (trimmed.startsWith('```')) {
+      const codeLines = [];
+      i += 1;
+      while (i < lines.length && !lines[i].trim().startsWith('```')) {
+        codeLines.push(lines[i]);
+        i += 1;
+      }
+      if (i < lines.length) i += 1;
+      blocks.push(
+        <pre key={`code-${i}`} className="kv-md-pre">
+          <code>{codeLines.join('\n')}</code>
+        </pre>
+      );
+      continue;
+    }
+
+    // Horizontal rule
+    if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+      blocks.push(<hr key={`hr-${i}`} className="kv-md-hr" />);
+      i += 1;
+      continue;
+    }
+
+    // Markdown table (header + divider + body rows)
+    if (
+      trimmed.includes('|') &&
+      i + 1 < lines.length &&
+      isTableDivider(lines[i + 1])
+    ) {
+      const headers = splitTableRow(trimmed);
+      i += 2;
+      const bodyRows = [];
+      while (i < lines.length && lines[i].trim().includes('|') && lines[i].trim() !== '') {
+        bodyRows.push(splitTableRow(lines[i]));
+        i += 1;
+      }
+      blocks.push(
+        <div key={`tbl-${i}`} className="kv-md-table-wrap">
+          <table className="kv-md-table">
+            <thead>
+              <tr>
+                {headers.map((h, hIdx) => (
+                  <th key={hIdx}>{renderInline(h, `th-${i}-${hIdx}`)}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {bodyRows.map((row, rIdx) => (
+                <tr key={rIdx}>
+                  {headers.map((_, cIdx) => (
+                    <td key={cIdx}>{renderInline(row[cIdx] || '', `td-${i}-${rIdx}-${cIdx}`)}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+      continue;
+    }
+
+    // Headings (#, ##, ###, ####)
+    const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+    if (headingMatch) {
+      const level = headingMatch[1].length;
+      const text = headingMatch[2];
+      const cls =
+        level === 1 ? 'kv-md-h2' : level === 2 ? 'kv-md-h3' : 'kv-md-h4';
+      const Tag = level === 1 ? 'h2' : level === 2 ? 'h3' : 'h4';
+      blocks.push(
+        <Tag key={`h-${i}`} className={cls}>
+          {renderInline(text, `h-${i}`)}
+        </Tag>
+      );
+      i += 1;
+      continue;
+    }
+
+    // Standalone bold subheading line like "**Dosage & Timing:**"
+    const boldHeadingMatch = trimmed.match(/^\*\*([^*]{2,80}?):?\*\*$/);
+    if (boldHeadingMatch) {
+      blocks.push(
+        <h4 key={`bh-${i}`} className="kv-md-h4 kv-md-subheading">
+          {boldHeadingMatch[1]}
+        </h4>
+      );
+      i += 1;
+      continue;
+    }
+
+    // Blockquotes (multi-line > ...)
+    if (trimmed.startsWith('>')) {
+      const quoteLines = [];
+      while (i < lines.length && lines[i].trim().startsWith('>')) {
+        quoteLines.push(lines[i].trim().replace(/^>\s?/, ''));
+        i += 1;
+      }
+      const joined = quoteLines.join('\n').trim();
+      blocks.push(
+        <blockquote key={`bq-${i}`} className="kv-md-callout">
+          {quoteLines.map((ql, qIdx) => (
+            <div key={qIdx} className="kv-md-callout-line">
+              {renderInline(ql, `bq-${i}-${qIdx}`)}
+            </div>
+          ))}
+        </blockquote>
+      );
+      void joined;
+      continue;
+    }
+
+    // Caution / Warning / Tip single-line callouts
+    if (isNoticeLine(trimmed)) {
+      blocks.push(
+        <div key={`note-${i}`} className="kv-md-callout">
+          <div className="kv-md-callout-line">{renderInline(trimmed, `note-${i}`)}</div>
+        </div>
+      );
+      i += 1;
+      continue;
+    }
+
+    // Consecutive unordered/ordered list group
+    const listMatch = rawLine.match(/^(\s*)([•\-*]|\d+[.)])\s+(.+)$/);
+    if (listMatch) {
+      const items = [];
+      while (i < lines.length) {
+        const m = lines[i].match(/^(\s*)([•\-*]|\d+[.)])\s+(.+)$/);
+        if (!m) break;
+        const indentSpaces = m[1].replace(/\t/g, '  ').length;
+        const depth = Math.min(2, Math.floor(indentSpaces / 2));
+        const marker = m[2];
+        const isNumbered = /^\d+[.)]$/.test(marker);
+        items.push({
+          depth,
+          isNumbered,
+          marker: isNumbered ? `${marker.replace(')', '.')}` : '•',
+          text: m[3].trim(),
+          lineIdx: i,
+        });
+        i += 1;
+      }
+      blocks.push(
+        <div key={`list-${i}`} className="kv-md-list">
+          {items.map((item) => (
+            <div
+              key={item.lineIdx}
+              className={`kv-md-list-row kv-md-depth-${item.depth}`}
+            >
+              <span
+                className={
+                  item.isNumbered ? 'kv-md-num kv-tabular' : 'kv-md-bullet'
+                }
+                aria-hidden="true"
+              >
+                {item.marker}
+              </span>
+              <span className="kv-md-list-text">
+                {renderInline(item.text, `li-${item.lineIdx}`)}
+              </span>
+            </div>
+          ))}
+        </div>
+      );
+      continue;
+    }
+
+    // Regular paragraph (group consecutive non-special text lines cleanly)
+    const paraLines = [];
+    while (i < lines.length) {
+      const candidate = lines[i];
+      const cTrim = candidate.trim();
+      if (
+        !cTrim ||
+        cTrim.startsWith('```') ||
+        cTrim.startsWith('>') ||
+        /^(#{1,4})\s+/.test(cTrim) ||
+        /^(-{3,}|\*{3,}|_{3,})$/.test(cTrim) ||
+        /^\*\*([^*]{2,80}?):?\*\*$/.test(cTrim) ||
+        isNoticeLine(cTrim) ||
+        /^(\s*)([•\-*]|\d+[.)])\s+(.+)$/.test(candidate) ||
+        (cTrim.includes('|') && i + 1 < lines.length && isTableDivider(lines[i + 1]))
+      ) {
+        break;
+      }
+      paraLines.push(cTrim);
+      i += 1;
+    }
+    blocks.push(
+      <p key={`p-${i}`} className="kv-md-para">
+        {renderInline(paraLines.join(' '), `p-${i}`)}
+      </p>
     );
-  });
+  }
+
+  return blocks;
 }
 
 function AssistantMarkdownText({ text }) {
@@ -308,7 +526,7 @@ function Message({ message }) {
         </div>
 
         <div className="message-bubble" dir="auto">
-          {formatMessage(message.content)}
+          {isUser ? message.content : <AssistantMarkdownText text={message.content} />}
         </div>
 
         {!isUser && <SourceList sources={message.sources} />}

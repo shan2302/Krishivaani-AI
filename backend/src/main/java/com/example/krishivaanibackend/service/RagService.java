@@ -187,9 +187,12 @@ public class RagService {
                 Answer ONLY based on the provided context. If context is insufficient, say so clearly.
                 
                 Formatting Guidelines:
-                - Use bullet points (*) and numbered steps.
+                - Structure the answer cleanly with short section headings (### Summary, ### Recommended Practice, ### Dosage & Timing) only when helpful.
+                - Use concise bullet points (-) and numbered steps (1., 2., 3.) instead of long dense paragraphs.
+                - Highlight key quantities, dosages, intervals, and crop names in **bold**.
+                - Use a short blockquote (> Precaution: ...) for important chemical or safety warnings.
                 - Do NOT use markdown tables or pipe symbols (|).
-                - Keep chemical/fertilizer terms understandable for farmers.
+                - Keep chemical/fertilizer terms simple and practical for farmers.
                 
                 Retrieved Agricultural Context:
                 %s
