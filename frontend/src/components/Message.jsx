@@ -1,10 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ActionBarPrimitive, MessagePrimitive, useAuiState } from '@assistant-ui/react';
-import { Check, Copy, Square, Star, Volume2 } from 'lucide-react';
+import { AlertTriangle, Check, ChevronDown, ChevronUp, Copy, PhoneCall, Square, Star, Volume2 } from 'lucide-react';
 import SourceList from './SourceList';
 import { useChatActions } from './ChatActionsContext';
 import { detectLanguage, synthesizeSpeech } from '../services/chatService';
 import { useI18n } from '../i18n/LanguageContext';
+import { LANGUAGES } from '../i18n/translations';
 
 function renderInline(text, keyPrefix = 'in') {
   if (!text) return null;
@@ -308,6 +309,144 @@ function AssistantMarkdownText({ text }) {
   );
 }
 
+function splitSummaryAndDetails(rawText) {
+  if (!rawText) return { summary: '', hasDetails: false };
+  const normalized = String(rawText).replace(/\r\n/g, '\n').trim();
+  const rawLines = normalized.split('\n');
+  const nonEmpty = rawLines.filter((l) => l.trim() !== '');
+
+  if (nonEmpty.length <= 4 && normalized.length <= 360) {
+    return { summary: normalized, hasDetails: false };
+  }
+
+  // Prefer splitting at the second top-level heading if first section has concise lines
+  const summaryLines = [];
+  let headingCount = 0;
+  let contentLines = 0;
+  for (let i = 0; i < rawLines.length; i += 1) {
+    const trimmed = rawLines[i].trim();
+    if (/^#{2,3}\s+/.test(trimmed)) {
+      headingCount += 1;
+      if (headingCount >= 2 && contentLines >= 1) {
+        break;
+      }
+    }
+    summaryLines.push(rawLines[i]);
+    if (trimmed && !/^#{2,3}\s+/.test(trimmed) && !/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+      contentLines += 1;
+      if (contentLines >= 4 || summaryLines.join('\n').length >= 340) {
+        break;
+      }
+    }
+  }
+
+  const summary = summaryLines.join('\n').trim();
+  const hasDetails = summary.length < normalized.length;
+  return { summary: summary || normalized, hasDetails };
+}
+
+function extractUrgentInfo(rawText) {
+  if (!rawText) return { urgentLines: [], showCall14447: false };
+  const str = String(rawText);
+  const has72OrHelpline = /(?:72\s*(?:hours?|hrs?|घंटे|ಗಂಟೆ)|14447)/i.test(str);
+  if (!has72OrHelpline) {
+    return { urgentLines: [], showCall14447: false };
+  }
+
+  const lines = str
+    .replace(/\r\n/g, '\n')
+    .split('\n')
+    .map((l) => l.replace(/^[\s>*#-]+/, '').trim())
+    .filter((l) => l && /(?:72\s*(?:hours?|hrs?|घंटे|ಗಂಟೆ)|14447)/i.test(l));
+
+  const deduped = [];
+  for (const l of lines) {
+    const clean = l.replace(/\*\*/g, '').replace(/`/g, '');
+    if (!deduped.includes(clean)) deduped.push(clean);
+    if (deduped.length >= 2) break;
+  }
+
+  return {
+    urgentLines: deduped,
+    showCall14447: /14447/.test(str) || /72\s*(?:hours?|hrs?|घंटे|ಗಂಟೆ)/i.test(str),
+  };
+}
+
+function getLanguageNativeLabel(code) {
+  return LANGUAGES.find((item) => item.code === code)?.nativeLabel || 'English';
+}
+
+function formatCheckedDate(rawDate, locale) {
+  const sourceDate = rawDate ? new Date(rawDate) : new Date('2026-12-31T00:00:00');
+  if (Number.isNaN(sourceDate.getTime())) {
+    return '31 Dec 2026';
+  }
+  return sourceDate.toLocaleDateString(locale || 'en-IN', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  });
+}
+
+function UrgentActionBanner({ answerText, t }) {
+  const { urgentLines, showCall14447 } = useMemo(() => extractUrgentInfo(answerText), [answerText]);
+  if (urgentLines.length === 0 && !showCall14447) return null;
+
+  return (
+    <aside className="kv-urgent-box" role="note" aria-label={t('message.urgentTitle')}>
+      <div className="kv-urgent-header">
+        <AlertTriangle size={16} strokeWidth={2} aria-hidden="true" />
+        <span>{t('message.urgentTitle')}</span>
+      </div>
+      {urgentLines.length > 0 && (
+        <ul className="kv-urgent-list">
+          {urgentLines.map((line, i) => (
+            <li key={i}>{line}</li>
+          ))}
+        </ul>
+      )}
+      {showCall14447 && (
+        <a href="tel:14447" className="kv-call-btn">
+          <PhoneCall size={15} strokeWidth={2} aria-hidden="true" />
+          <span>{t('message.callHelpline14447')}</span>
+        </a>
+      )}
+    </aside>
+  );
+}
+
+function AnswerBody({ text, t }) {
+  const [expanded, setExpanded] = useState(false);
+  const { summary, hasDetails } = useMemo(() => splitSummaryAndDetails(text), [text]);
+  const displayText = expanded || !hasDetails ? text : summary;
+
+  return (
+    <>
+      <AssistantMarkdownText text={displayText} />
+      {hasDetails && (
+        <button
+          type="button"
+          className="kv-details-toggle"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((prev) => !prev)}
+        >
+          {expanded ? (
+            <>
+              <ChevronUp size={15} strokeWidth={2} aria-hidden="true" />
+              <span>{t('message.hideDetails')}</span>
+            </>
+          ) : (
+            <>
+              <ChevronDown size={15} strokeWidth={2} aria-hidden="true" />
+              <span>{t('message.seeDetails')}</span>
+            </>
+          )}
+        </button>
+      )}
+    </>
+  );
+}
+
 function mapSpeechLocale(lang) {
   if (lang === 'hi') return 'hi-IN';
   if (lang === 'kn') return 'kn-IN';
@@ -336,7 +475,7 @@ export function UserMessage() {
 }
 
 export function AssistantMessage() {
-  const { t } = useI18n();
+  const { t, language: uiLanguage, setLanguage: setUiLanguage, locale } = useI18n();
   const custom = useAuiState((s) => s.message.metadata?.custom);
   const isCopied = useAuiState((s) => s.message.isCopied);
   const contentParts = useAuiState((s) => s.message.content);
@@ -350,7 +489,9 @@ export function AssistantMessage() {
         .map((part) => part.text || '')
         .join('\n')
     : '';
-  const detectedLang = custom?.language || detectLanguage(answerText);
+  const detectedLang = detectLanguage(answerText) || custom?.language || 'en';
+  const replyLangLabel = getLanguageNativeLabel(detectedLang);
+  const checkedDateLabel = formatCheckedDate(custom?.createdAt, locale);
 
   const [speaking, setSpeaking] = useState(false);
   const [loadingAudio, setLoadingAudio] = useState(false);
@@ -402,7 +543,6 @@ export function AssistantMessage() {
       }
       throw new Error('Empty audio payload');
     } catch {
-      // Fallback to browser Web Speech API when backend binary TTS isn't available
       if (typeof window !== 'undefined' && 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined') {
         const utterance = new SpeechSynthesisUtterance(answerText);
         utterance.lang = mapSpeechLocale(detectedLang);
@@ -428,11 +568,25 @@ export function AssistantMessage() {
       </div>
       <div className="message-content">
         <div className="message-header-row">
-          <div className="message-sender">{t('message.assistantName')}</div>
+          <div className="kv-sender-meta">
+            <div className="message-sender">{t('message.assistantName')}</div>
+            <span className="kv-reply-lang-badge">
+              {t('message.replyLanguage', { lang: replyLangLabel })}
+            </span>
+            {detectedLang !== uiLanguage && (
+              <button
+                type="button"
+                className="kv-switch-lang-btn"
+                onClick={() => setUiLanguage(detectedLang)}
+              >
+                {t('message.switchUiToReply', { lang: replyLangLabel })}
+              </button>
+            )}
+          </div>
           <ActionBarPrimitive.Root className="kv-action-bar" hideWhenRunning>
             <button
               type="button"
-              className={`kv-copy-btn ${speaking ? 'is-speaking' : ''}`}
+              className={`kv-copy-btn kv-listen-btn ${speaking ? 'is-speaking' : ''}`}
               onClick={handleToggleSpeak}
               disabled={loadingAudio}
               aria-label={speaking ? t('message.stopPlayback') : t('message.listenAnswer')}
@@ -451,7 +605,7 @@ export function AssistantMessage() {
                 </>
               ) : (
                 <>
-                  <Volume2 size={13} strokeWidth={1.75} aria-hidden="true" />
+                  <Volume2 size={14} strokeWidth={2} aria-hidden="true" />
                   <span>{loadingAudio ? t('message.loadingAudio') : t('message.listen')}</span>
                 </>
               )}
@@ -499,12 +653,14 @@ export function AssistantMessage() {
         </div>
 
         <div className="message-bubble" dir="auto">
-          <MessagePrimitive.Parts components={{ Text: AssistantMarkdownText }} />
+          <AnswerBody text={answerText} t={t} />
         </div>
+
+        <UrgentActionBanner answerText={answerText} t={t} />
 
         {ttsNotice && <small className="kv-tts-notice">{ttsNotice}</small>}
 
-        <SourceList sources={sources} />
+        <SourceList sources={sources} defaultExpanded={false} checkedDate={checkedDateLabel} />
 
         {time && <small className="message-time kv-tabular">{time}</small>}
       </div>
@@ -513,8 +669,10 @@ export function AssistantMessage() {
 }
 
 function Message({ message }) {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const isUser = message.role === 'user';
+  const detectedLang = !isUser ? detectLanguage(message.content || '') : 'en';
+  const replyLangLabel = getLanguageNativeLabel(detectedLang);
 
   return (
     <div className={`chat-message ${isUser ? 'user-message' : 'assistant-message'}`}>
@@ -523,15 +681,30 @@ function Message({ message }) {
       </div>
 
       <div className="message-content">
-        <div className="message-sender">
-          {isUser ? t('message.you') : t('message.assistantName')}
+        <div className="kv-sender-meta">
+          <div className="message-sender">
+            {isUser ? t('message.you') : t('message.assistantName')}
+          </div>
+          {!isUser && (
+            <span className="kv-reply-lang-badge">
+              {t('message.replyLanguage', { lang: replyLangLabel })}
+            </span>
+          )}
         </div>
 
         <div className="message-bubble" dir="auto">
-          {isUser ? message.content : <AssistantMarkdownText text={message.content} />}
+          {isUser ? message.content : <AnswerBody text={message.content} t={t} />}
         </div>
 
-        {!isUser && <SourceList sources={message.sources} />}
+        {!isUser && <UrgentActionBanner answerText={message.content} t={t} />}
+
+        {!isUser && (
+          <SourceList
+            sources={message.sources}
+            defaultExpanded={false}
+            checkedDate={formatCheckedDate(message.createdAt, locale)}
+          />
+        )}
 
         {message.time && <small className="message-time kv-tabular">{message.time}</small>}
       </div>

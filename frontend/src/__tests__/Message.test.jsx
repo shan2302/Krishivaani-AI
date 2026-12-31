@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import Message from '../components/Message';
 import { LanguageProvider } from '../i18n/LanguageContext';
 
@@ -7,7 +7,7 @@ function renderWithProvider(ui) {
 }
 
 describe('Message structured formatting', () => {
-  it('renders headings, bold dosages, nested bullets, numbered steps, callouts, and tables cleanly', () => {
+  it('shows short summary first, expands on See details, and renders urgent 72-hour + 14447 callout', () => {
     const content = [
       '### Summary',
       'Apply **Propiconazole 25 EC** at `1 ml/litre` for *leaf blight* control.',
@@ -21,7 +21,7 @@ describe('Message structured formatting', () => {
       '| --- | --- | --- |',
       '| Rice | 1 ml/L | 15 days |',
       '',
-      '> Precaution: Avoid spraying just before heavy rain.',
+      '> Precaution: Avoid spraying just before heavy rain. Report crop loss within 72 hours via helpline 14447.',
     ].join('\n');
 
     renderWithProvider(
@@ -36,14 +36,18 @@ describe('Message structured formatting', () => {
     );
 
     expect(screen.getByRole('heading', { name: 'Summary' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Application Steps' })).toBeInTheDocument();
     expect(screen.getByText('Propiconazole 25 EC').tagName).toBe('STRONG');
+    expect(screen.getByRole('link', { name: /call 14447/i })).toHaveAttribute('href', 'tel:14447');
+
+    // Expand details
+    fireEvent.click(screen.getByRole('button', { name: /see details/i }));
+    expect(screen.getByRole('heading', { name: 'Application Steps' })).toBeInTheDocument();
     expect(screen.getByText('1 ml/litre').tagName).toBe('CODE');
     expect(screen.getByText('leaf blight').tagName).toBe('EM');
     expect(screen.getByText('1.')).toBeInTheDocument();
     expect(screen.getByText('Cover both leaf surfaces.')).toBeInTheDocument();
     expect(screen.getByRole('table')).toBeInTheDocument();
     expect(screen.getByText('15 days')).toBeInTheDocument();
-    expect(screen.getByText(/Avoid spraying just before heavy rain\./i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Avoid spraying just before heavy rain\./i).length).toBeGreaterThanOrEqual(1);
   });
 });

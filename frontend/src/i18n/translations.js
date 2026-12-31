@@ -74,7 +74,18 @@ const en = {
     responseLanguage: 'Response language',
     evaluate: 'Evaluate',
     evaluateAiResponse: 'Evaluate AI response',
+    accountMenu: 'Account menu',
+    farmerAccount: 'Farmer account',
     logout: 'Logout',
+    speak: 'Speak',
+    listening: 'Listening…',
+    quickTopicsLabel: 'Quick farming topics',
+    quickTopics: [
+      { id: 'fertiliser', label: 'Fertiliser', prompt: 'Which fertilizers and per-acre doses should I apply for wheat or kharif crops?' },
+      { id: 'pest', label: 'Pest problem', prompt: 'My crop leaves are yellowing or have holes — what pest or disease checks and safe spray steps should I follow?' },
+      { id: 'schemes', label: 'Schemes', prompt: 'How do PM-KISAN and PMFBY crop insurance work, and what is the 72-hour loss reporting rule vs cut-off date?' },
+      { id: 'loan', label: 'Loan', prompt: 'What is the KCC loan interest rate (4%), Rs. 3 lakh limit, and the 1 January 2027 RBI rules?' },
+    ],
     emptyTitle: 'What are you growing today?',
     emptySubtitle:
       'Crop, soil, pest, and irrigation advice from ICAR advisories in English, हिन्दी, and ಕನ್ನಡ.',
@@ -118,10 +129,18 @@ const en = {
     audioFailed: 'Audio playback failed.',
     speechUnavailable: 'Speech synthesis is unavailable on this device.',
     audioUnavailable: 'Audio playback is unavailable in this environment.',
+    replyLanguage: 'Reply language: {lang}',
+    switchUiToReply: 'Switch screen to {lang}',
+    seeDetails: 'See details',
+    hideDetails: 'Hide details',
+    urgentTitle: 'Urgent Action',
+    callHelpline14447: 'Call 14447',
   },
   sources: {
     title: 'Sources',
     toggleLabel: 'Sources ({count})',
+    checkedOn: 'Checked: {date}',
+    inlinePrefix: 'Source:',
     aria: 'Cited agricultural sources',
     fallbackTitle: 'Agricultural Reference',
     fallbackPublisher: 'KrishiVaani Knowledge Base',
@@ -247,7 +266,18 @@ const hi = {
     responseLanguage: 'जवाब की भाषा',
     evaluate: 'मूल्यांकन',
     evaluateAiResponse: 'AI जवाब का मूल्यांकन करें',
+    accountMenu: 'खाता मेनू',
+    farmerAccount: 'किसान खाता',
     logout: 'लॉग आउट',
+    speak: 'बोलें',
+    listening: 'सुन रहा हूँ…',
+    quickTopicsLabel: 'त्वरित खेती विषय',
+    quickTopics: [
+      { id: 'fertiliser', label: 'खाद / उर्वरक', prompt: 'गेहूँ या खरीफ फसल के लिए प्रति एकड़ कौन-सा खाद और कितनी मात्रा में डालना चाहिए?' },
+      { id: 'pest', label: 'कीट / रोग', prompt: 'मेरी फसल की पत्तियाँ पीली पड़ रही हैं या उनमें छेद हैं — छिड़काव से पहले क्या जाँच और सुरक्षा नियम अपनाएँ?' },
+      { id: 'schemes', label: 'योजनाएँ', prompt: 'PM-KISAN और फसल बीमा (PMFBY) कैसे काम करते हैं, और कट-ऑफ़ तिथि बनाम 72 घंटे नुकसान रिपोर्टिंग नियम क्या है?' },
+      { id: 'loan', label: 'लोन / केसीसी', prompt: 'KCC लोन की 4% ब्याज दर, ₹3 लाख सीमा और 1 जनवरी 2027 के RBI नियम क्या हैं?' },
+    ],
     emptyTitle: 'आज आप क्या उगा रहे हैं?',
     emptySubtitle:
       'अंग्रेज़ी, हिन्दी और कन्नड़ में ICAR सलाह से फसल, मिट्टी, कीट और सिंचाई की जानकारी।',
@@ -291,10 +321,18 @@ const hi = {
     audioFailed: 'ऑडियो नहीं चल सका।',
     speechUnavailable: 'इस डिवाइस पर आवाज़ उपलब्ध नहीं है।',
     audioUnavailable: 'इस वातावरण में ऑडियो उपलब्ध नहीं है।',
+    replyLanguage: 'जवाब की भाषा: {lang}',
+    switchUiToReply: 'स्क्रीन {lang} में बदलें',
+    seeDetails: 'पूरा विवरण देखें',
+    hideDetails: 'विवरण छिपाएं',
+    urgentTitle: 'तत्काल कार्रवाई',
+    callHelpline14447: '14447 पर कॉल करें',
   },
   sources: {
     title: 'स्रोत',
     toggleLabel: 'स्रोत ({count})',
+    checkedOn: 'जाँच तिथि: {date}',
+    inlinePrefix: 'स्रोत:',
     aria: 'उद्धृत कृषि स्रोत',
     fallbackTitle: 'कृषि संदर्भ',
     fallbackPublisher: 'कृषिवाणी ज्ञान आधार',
@@ -420,7 +458,18 @@ const kn = {
     responseLanguage: 'ಉತ್ತರದ ಭಾಷೆ',
     evaluate: 'ಮೌಲ್ಯಮಾಪನ',
     evaluateAiResponse: 'AI ಉತ್ತರವನ್ನು ಮೌಲ್ಯಮಾಪನ ಮಾಡಿ',
+    accountMenu: 'ಖಾತೆ ಮೆನು',
+    farmerAccount: 'ರೈತ ಖಾತೆ',
     logout: 'ಲಾಗ್ ಔಟ್',
+    speak: 'ಮಾತನಾಡಿ',
+    listening: 'ಕೇಳಿಸಿಕೊಳ್ಳುತ್ತಿದೆ…',
+    quickTopicsLabel: 'ತ್ವರಿತ ಕೃಷಿ ವಿಷಯಗಳು',
+    quickTopics: [
+      { id: 'fertiliser', label: 'ರಸಗೊಬ್ಬರ', prompt: 'ಗೋಧಿ ಅಥವಾ ಖರೀಫ್ ಬೆಳೆಗಳಿಗೆ ಪ್ರತಿ ಎಕರೆಗೆ ಯಾವ ಗೊಬ್ಬರ ಮತ್ತು ಎಷ್ಟು ಪ್ರಮಾಣ ಹಾಕಬೇಕು?' },
+      { id: 'pest', label: 'ಕೀಟ / ರೋಗ', prompt: 'ನನ್ನ ಬೆಳೆ ಎಲೆಗಳು ಹಳದಿಯಾಗಿವೆ ಅಥವಾ ರಂಧ್ರಗಳಿವೆ — ಸಿಂಪಡಣೆಗೂ ಮುನ್ನ ಏನು ಪರಿಶೀಲಿಸಬೇಕು?' },
+      { id: 'schemes', label: 'ಯೋಜನೆಗಳು', prompt: 'PM-KISAN ಮತ್ತು PMFBY ಬೆಳೆ ವಿಮೆ ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಮತ್ತು ನೋಂದಣಿ ಕಟ್-ಆಫ್ vs 72 ಗಂಟೆ ಹಾನಿ ವರದಿ ನಿಯಮವೇನು?' },
+      { id: 'loan', label: 'ಸಾಲ / KCC', prompt: 'KCC ಸಾಲದ 4% ಬಡ್ಡಿ ದರ, ₹3 ಲಕ್ಷ ಮಿತಿ ಮತ್ತು 1 ಜನವರಿ 2027 ರ RBI ನಿಯಮಗಳೇನು?' },
+    ],
     emptyTitle: 'ಇಂದು ನೀವು ಏನು ಬೆಳೆಯುತ್ತಿದ್ದೀರಿ?',
     emptySubtitle:
       'ಇಂಗ್ಲಿಷ್, ಹಿಂದಿ ಮತ್ತು ಕನ್ನಡದಲ್ಲಿ ICAR ಸಲಹೆಗಳಿಂದ ಬೆಳೆ, ಮಣ್ಣು, ಕೀಟ ಮತ್ತು ನೀರಾವರಿ ಸಲಹೆ.',
@@ -464,10 +513,18 @@ const kn = {
     audioFailed: 'ಆಡಿಯೋ ಪ್ಲೇ ವಿಫಲವಾಯಿತು.',
     speechUnavailable: 'ಈ ಸಾಧನದಲ್ಲಿ ಧ್ವನಿ ಲಭ್ಯವಿಲ್ಲ.',
     audioUnavailable: 'ಈ ಪರಿಸರದಲ್ಲಿ ಆಡಿಯೋ ಲಭ್ಯವಿಲ್ಲ.',
+    replyLanguage: 'ಉತ್ತರದ ಭಾಷೆ: {lang}',
+    switchUiToReply: 'ಪರದೆಯನ್ನು {lang} ಗೆ ಬದಲಿಸಿ',
+    seeDetails: 'ವಿವರಗಳನ್ನು ನೋಡಿ',
+    hideDetails: 'ವಿವರಗಳನ್ನು ಮರೆಮಾಡಿ',
+    urgentTitle: 'ತುರ್ತು ಕ್ರಮ',
+    callHelpline14447: '14447 ಗೆ ಕರೆ ಮಾಡಿ',
   },
   sources: {
     title: 'ಮೂಲಗಳು',
     toggleLabel: 'ಮೂಲಗಳು ({count})',
+    checkedOn: 'ಪರಿಶೀಲಿಸಿದ ದಿನಾಂಕ: {date}',
+    inlinePrefix: 'ಮೂಲ:',
     aria: 'ಉಲ್ಲೇಖಿಸಲಾದ ಕೃಷಿ ಮೂಲಗಳು',
     fallbackTitle: 'ಕೃಷಿ ಉಲ್ಲೇಖ',
     fallbackPublisher: 'ಕೃಷಿವಾಣಿ ಜ್ಞಾನ ಆಧಾರ',
@@ -530,6 +587,10 @@ export const translations = { en, hi, kn };
 
 export function getStarterPrompts(language) {
   return translations[language]?.starters || en.starters;
+}
+
+export function getQuickTopics(language) {
+  return translations[language]?.chat?.quickTopics || en.chat.quickTopics;
 }
 
 export function getLocale(language) {

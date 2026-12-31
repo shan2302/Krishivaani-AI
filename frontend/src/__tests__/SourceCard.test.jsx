@@ -61,10 +61,12 @@ describe('SourceCard and SourceList', () => {
 
     const toggle = screen.getByRole('button', { name: /sources \(2\)/i });
     expect(toggle).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('list')).toBeInTheDocument();
     expect(screen.getByText('Drip Irrigation')).toBeInTheDocument();
 
     fireEvent.click(toggle);
     expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    expect(screen.queryByText('Drip Irrigation')).not.toBeInTheDocument();
+    expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    expect(screen.getByText(/checked:/i)).toBeInTheDocument();
   });
 });

@@ -147,4 +147,20 @@ describe('Chat Component', () => {
     expect(screen.getByRole('dialog')).toBeInTheDocument();
     expect(screen.getByLabelText('Farmer Question')).toHaveValue('धान में ब्लास्ट रोग की रोकथाम कैसे करें?');
   });
+
+  it('hides Evaluate from farmer top bar, places Logout inside account menu, shows Speak and 4 quick chips, and renders Reply language badge', async () => {
+    render(<Chat />);
+
+    expect(screen.queryByRole('button', { name: 'Evaluate AI response' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Fertiliser' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Pest problem' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Schemes' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Loan' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /weather/i })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /mandi/i })).not.toBeInTheDocument();
+    expect(screen.getByText('Speak')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Account menu' }));
+    expect(screen.getByRole('menuitem', { name: 'Logout' })).toBeInTheDocument();
+  });
 });

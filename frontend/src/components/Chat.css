@@ -774,27 +774,38 @@
   flex-shrink: 0;
 }
 
-.kv-voice-btn,
-.kv-send-btn {
+.kv-voice-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 6px;
+  gap: 8px;
+  min-width: 108px;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 10px;
+  font-size: 14.5px;
+  font-weight: 700;
+  border: 1.5px solid var(--kv-accent);
+  background-color: rgba(27, 77, 52, 0.08);
+  color: var(--kv-accent);
   cursor: pointer;
   transition: background-color 140ms var(--kv-ease-out), border-color 140ms var(--kv-ease-out), transform 60ms var(--kv-ease-out);
 }
 
-.kv-voice-btn {
-  border: 1px solid var(--kv-border);
-  background-color: var(--kv-bg);
-  color: var(--kv-text);
+.kv-send-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 140ms var(--kv-ease-out), border-color 140ms var(--kv-ease-out), transform 60ms var(--kv-ease-out);
 }
 
 .kv-voice-btn:hover:not(:disabled) {
   border-color: var(--kv-accent);
-  background-color: var(--kv-surface-muted);
+  background-color: rgba(27, 77, 52, 0.14);
 }
 
 .kv-voice-btn.is-recording {
@@ -803,10 +814,214 @@
   color: var(--kv-danger);
 }
 
-.kv-send-btn {
-  border: 1px solid transparent;
-  background-color: var(--kv-accent);
+.kv-composer-wrap {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.kv-quick-topics {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.kv-quick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 6px 13px;
+  border: 1px solid var(--kv-border);
+  border-radius: 999px;
+  background-color: var(--kv-surface);
+  color: var(--kv-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 140ms var(--kv-ease-out), background-color 140ms var(--kv-ease-out), transform 60ms var(--kv-ease-out);
+}
+
+.kv-quick-chip:hover:not(:disabled) {
+  border-color: var(--kv-accent);
+  background-color: var(--kv-surface-muted);
+  color: var(--kv-accent);
+}
+
+.kv-quick-chip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.kv-sender-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.kv-reply-lang-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background-color: var(--kv-surface-muted);
+  border: 1px solid var(--kv-border);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--kv-text-muted);
+  white-space: nowrap;
+}
+
+.kv-switch-lang-btn {
+  border: none;
+  background: transparent;
+  padding: 2px 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--kv-accent);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.kv-listen-btn {
+  min-height: 34px;
+  padding: 4px 11px;
+  font-weight: 650;
+  color: var(--kv-accent);
+  border-color: rgba(27, 77, 52, 0.35);
+}
+
+.kv-details-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  min-height: 38px;
+  padding: 6px 14px;
+  border: 1px solid var(--kv-border);
+  border-radius: 8px;
+  background-color: var(--kv-bg);
+  color: var(--kv-accent);
+  font-size: 13.5px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: background-color 140ms var(--kv-ease-out), border-color 140ms var(--kv-ease-out);
+}
+
+.kv-details-toggle:hover {
+  background-color: var(--kv-surface-muted);
+  border-color: var(--kv-accent);
+}
+
+.kv-urgent-box {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border: 1.5px solid #d97706;
+  border-left: 5px solid #b45309;
+  border-radius: 10px;
+  background-color: #fffbeb;
+  color: #78350f;
+}
+
+.kv-urgent-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 750;
+  color: #92400e;
+  margin-bottom: 6px;
+}
+
+.kv-urgent-list {
+  margin: 0 0 10px;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+
+.kv-call-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 18px;
+  border-radius: 8px;
+  background-color: #b45309;
   color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 140ms var(--kv-ease-out);
+}
+
+.kv-call-btn:hover {
+  background-color: #92400e;
+  color: #ffffff;
+}
+
+.kv-account-menu-wrap {
+  position: relative;
+}
+
+.kv-menu-trigger {
+  min-width: 40px;
+  padding: 0 10px;
+}
+
+.kv-account-dropdown {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  min-width: 210px;
+  padding: 8px;
+  border: 1px solid var(--kv-border);
+  border-radius: 10px;
+  background-color: var(--kv-surface);
+  box-shadow: 0 8px 24px rgba(24, 29, 24, 0.12);
+  z-index: 30;
+}
+
+.kv-account-info {
+  display: flex;
+  flex-direction: column;
+  padding: 6px 8px 10px;
+  border-bottom: 1px solid var(--kv-border);
+  margin-bottom: 6px;
+  font-size: 13px;
+}
+
+.kv-account-info span {
+  font-size: 12px;
+  color: var(--kv-text-muted);
+  word-break: break-word;
+}
+
+.kv-account-logout {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--kv-danger);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.kv-account-logout:hover {
+  background-color: var(--kv-danger-bg);
 }
 
 .kv-send-btn:hover:not(:disabled) {
@@ -906,15 +1121,40 @@
 
   .kv-lang-control,
   .logout-button,
-  .kv-voice-btn,
-  .kv-send-btn {
+  .kv-quick-chip,
+  .kv-details-toggle,
+  .kv-listen-btn {
     min-height: 44px;
   }
 
-  .kv-voice-btn,
+  .kv-voice-btn {
+    min-width: 108px;
+    height: 48px;
+  }
+
   .kv-send-btn {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
+  }
+
+  .kv-quick-topics {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .message-header-row {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .kv-scroll-bottom {
+    bottom: 152px;
+    right: 16px;
+  }
+
+  .message-bubble {
+    font-size: 16px;
+    padding: 14px 16px;
   }
 
   .kv-empty-viewport {
@@ -941,7 +1181,7 @@
   }
 
   .message-content {
-    max-width: 88%;
+    max-width: 92%;
   }
 
   .chat-composer {

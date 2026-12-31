@@ -9,15 +9,20 @@ import {
 import {
   ArrowDown,
   ArrowUp,
+  Bug,
   ClipboardCheck,
+  Landmark,
   Languages,
   LogOut,
   Menu,
   MessageSquare,
   Mic,
+  MoreVertical,
   PanelLeft,
   PanelLeftClose,
   Plus,
+  ShieldCheck,
+  Sprout,
   Square,
   X,
 } from 'lucide-react';
@@ -34,9 +39,9 @@ import {
   sendChatMessage,
   transcribeAudio,
 } from '../services/chatService';
-import { removeToken } from '../services/authService';
+import { getUser, removeToken } from '../services/authService';
 import { useI18n } from '../i18n/LanguageContext';
-import { LANGUAGES, getLocale, getStarterPrompts } from '../i18n/translations';
+import { LANGUAGES, getQuickTopics, getStarterPrompts } from '../i18n/translations';
 
 function formatTimeLabel(locale) {
   return new Date().toLocaleTimeString(locale, {
@@ -60,6 +65,7 @@ function convertMessage(message) {
       custom: {
         sources: Array.isArray(message.sources) ? message.sources : [],
         time: message.time || '',
+        createdAt: message.createdAt || null,
         query: message.query || '',
         language: message.language || '',
         questionId: message.questionId || null,
@@ -144,43 +150,86 @@ function VoiceDictateButton({ language, disabled, onVoiceError }) {
       }
     >
       {recording ? (
-        <Square size={16} strokeWidth={2} aria-hidden="true" />
+        <>
+          <Square size={16} strokeWidth={2.2} aria-hidden="true" />
+          <span>{t('chat.listening')}</span>
+        </>
       ) : (
-        <Mic size={18} strokeWidth={1.75} aria-hidden="true" />
+        <>
+          <Mic size={19} strokeWidth={2} aria-hidden="true" />
+          <span>{transcribing ? t('chat.transcribing') : t('chat.speak')}</span>
+        </>
       )}
     </button>
   );
 }
 
-function ChatComposer({ language, loading, onVoiceError }) {
+const QUICK_TOPIC_ICONS = {
+  fertiliser: Sprout,
+  pest: Bug,
+  schemes: ShieldCheck,
+  loan: Landmark,
+};
+
+function QuickTopicsBar({ topics, disabled, onPick }) {
+  const { t } = useI18n();
+  if (!Array.isArray(topics) || topics.length === 0) return null;
+
+  return (
+    <div className="kv-quick-topics" role="group" aria-label={t('chat.quickTopicsLabel')}>
+      {topics.map((topic) => {
+        const Icon = QUICK_TOPIC_ICONS[topic.id] || Sprout;
+        return (
+          <button
+            key={topic.id}
+            type="button"
+            className="kv-quick-chip"
+            disabled={disabled}
+            onClick={() => onPick(topic.prompt)}
+          >
+            <Icon size={15} strokeWidth={2} aria-hidden="true" />
+            <span>{topic.label}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+function ChatComposer({ language, loading, onVoiceError, quickTopics, onQuickPick }) {
   const { t } = useI18n();
   return (
-    <ComposerPrimitive.Root className="kv-composer-form">
-      <ComposerPrimitive.Input
-        placeholder={t('chat.composerPlaceholder')}
-        aria-label={t('chat.yourMessage')}
-        rows={1}
-        maxRows={5}
-        disabled={loading}
-        submitMode="enter"
-      />
-
-      <div className="kv-composer-actions">
-        <VoiceDictateButton
-          language={language}
+    <div className="kv-composer-wrap">
+      {quickTopics && onQuickPick && (
+        <QuickTopicsBar topics={quickTopics} disabled={loading} onPick={onQuickPick} />
+      )}
+      <ComposerPrimitive.Root className="kv-composer-form">
+        <ComposerPrimitive.Input
+          placeholder={t('chat.composerPlaceholder')}
+          aria-label={t('chat.yourMessage')}
+          rows={1}
+          maxRows={5}
           disabled={loading}
-          onVoiceError={onVoiceError}
+          submitMode="enter"
         />
 
-        <ComposerPrimitive.Send
-          className="kv-send-btn"
-          aria-label={t('chat.sendMessage')}
-          title={t('chat.sendMessage')}
-        >
-          <ArrowUp size={18} strokeWidth={2} aria-hidden="true" />
-        </ComposerPrimitive.Send>
-      </div>
-    </ComposerPrimitive.Root>
+        <div className="kv-composer-actions">
+          <VoiceDictateButton
+            language={language}
+            disabled={loading}
+            onVoiceError={onVoiceError}
+          />
+
+          <ComposerPrimitive.Send
+            className="kv-send-btn"
+            aria-label={t('chat.sendMessage')}
+            title={t('chat.sendMessage')}
+          >
+            <ArrowUp size={19} strokeWidth={2.2} aria-hidden="true" />
+          </ComposerPrimitive.Send>
+        </div>
+      </ComposerPrimitive.Root>
+    </div>
   );
 }
 
@@ -194,10 +243,25 @@ function Chat() {
   const [loading, setLoading] = useState(false);
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const [feedbackOpen, setFeedbackOpen] = useState(false);
   const [feedbackDraft, setFeedbackDraft] = useState(null);
+  const accountMenuRef = useRef(null);
 
+  const userProfile = useMemo(() => getUser(), []);
+  const isAdminUser = userProfile?.role === 'ADMIN';
   const starterPrompts = useMemo(() => getStarterPrompts(language), [language]);
+  const quickTopics = useMemo(() => getQuickTopics(language), [language]);
+
+  useEffect(() => {
+    function handleOutsideClick(e) {
+      if (accountMenuRef.current && !accountMenuRef.current.contains(e.target)) {
+        setAccountMenuOpen(false);
+      }
+    }
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, []);
 
   useEffect(() => {
     setLanguage(uiLanguage);
@@ -231,6 +295,7 @@ function Chat() {
               role: 'assistant',
               content: q.answer,
               sources: Array.isArray(q.sources) ? q.sources : [],
+              createdAt: q.createdAt || null,
             });
           }
           return rows;
@@ -308,15 +373,16 @@ function Chat() {
       setLoading(true);
       try {
         const resolvedLang = language;
-        const { id, answer, sources } = await sendChatMessage(text, resolvedLang, targetId);
+        const { id, answer, sources, createdAt } = await sendChatMessage(text, resolvedLang, targetId);
         const assistantMessage = {
           id: id || `a-${Date.now() + 1}`,
           questionId: typeof id === 'number' ? id : null,
           query: text,
-          language: resolvedLang,
+          language: detectLanguage(answer) || resolvedLang,
           role: 'assistant',
           content: answer,
           sources,
+          createdAt: createdAt || new Date().toISOString(),
           time: formatTimeLabel(locale),
         };
 
@@ -523,28 +589,52 @@ function Chat() {
               </select>
             </label>
 
-            <button
-              type="button"
-              className="logout-button"
-              onClick={() => handleOpenEvaluate()}
-              aria-label={t('chat.evaluateAiResponse')}
-              title={t('chat.evaluateAiResponse')}
-            >
-              <ClipboardCheck size={15} strokeWidth={1.75} aria-hidden="true" />
-              <span>{t('chat.evaluate')}</span>
-            </button>
+            {isAdminUser && (
+              <button
+                type="button"
+                className="logout-button"
+                onClick={() => handleOpenEvaluate()}
+                aria-label={t('chat.evaluateAiResponse')}
+                title={t('chat.evaluateAiResponse')}
+              >
+                <ClipboardCheck size={15} strokeWidth={1.75} aria-hidden="true" />
+                <span>{t('chat.evaluate')}</span>
+              </button>
+            )}
 
-            <button
-              type="button"
-              className="logout-button"
-              onClick={() => {
-                removeToken();
-                window.location.href = '/login';
-              }}
-            >
-              <LogOut size={15} strokeWidth={1.75} aria-hidden="true" />
-              <span>{t('chat.logout')}</span>
-            </button>
+            <div className="kv-account-menu-wrap" ref={accountMenuRef}>
+              <button
+                type="button"
+                className="logout-button kv-menu-trigger"
+                aria-label={t('chat.accountMenu')}
+                aria-expanded={accountMenuOpen}
+                aria-haspopup="menu"
+                onClick={() => setAccountMenuOpen((prev) => !prev)}
+              >
+                <MoreVertical size={18} strokeWidth={2} aria-hidden="true" />
+              </button>
+
+              {accountMenuOpen && (
+                <div className="kv-account-dropdown" role="menu" aria-label={t('chat.accountMenu')}>
+                  <div className="kv-account-info">
+                    <strong>{userProfile?.name || t('chat.farmerAccount')}</strong>
+                    {userProfile?.email && <span>{userProfile.email}</span>}
+                  </div>
+                  <button
+                    type="button"
+                    role="menuitem"
+                    className="kv-account-logout"
+                    onClick={() => {
+                      removeToken();
+                      window.location.href = '/login';
+                    }}
+                  >
+                    <LogOut size={15} strokeWidth={1.75} aria-hidden="true" />
+                    <span>{t('chat.logout')}</span>
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         </header>
 
@@ -563,6 +653,8 @@ function Chat() {
                     language={language}
                     loading={loading}
                     onVoiceError={(msg) => setError(msg)}
+                    quickTopics={quickTopics}
+                    onQuickPick={(prompt) => submitQuestion(prompt, false)}
                   />
 
                   {error && (
@@ -628,6 +720,8 @@ function Chat() {
                     language={language}
                     loading={loading}
                     onVoiceError={(msg) => setError(msg)}
+                    quickTopics={quickTopics}
+                    onQuickPick={(prompt) => submitQuestion(prompt, false)}
                   />
                 </div>
               </>
