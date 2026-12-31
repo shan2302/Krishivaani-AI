@@ -1,9 +1,9 @@
-"""Generate balanced trilingual evaluation datasets (28 questions/lang = 84 total)
-grounded strictly in the 3 new field knowledge domains:
+"""Generate balanced trilingual evaluation datasets (36 questions/lang = 108 total across EN/HI/KN)
+grounded strictly in the 3 new field knowledge domains + regression controls:
 - Smallholder Farmer Field Survey (10 Qs)
 - Representative Tea Estate Benchmark, Anonymized (10 Qs)
-- Supplemental Practical Agronomy, Pest Dosage & Scheme Guide (4 Qs)
-- Unanswerable Controls (4 Qs)
+- Supplemental Practical Agronomy, Pest Dosage & Scheme Guide (7 Qs, incl. PMFBY, KCC, focus-isolation tests)
+- Unanswerable Controls (9 Qs per language = 27 total)
 """
 from __future__ import annotations
 
@@ -427,6 +427,57 @@ ITEMS = [
             "ಧಾನ್ಯವನ್ನು <12% ತೇವಾಂಶಕ್ಕೆ ಒಣಗಿಸಿ ಬೇವಿನ ಎಲೆ, ಪೂಸಾ ಬಿನ್ / ಹರ್ಮೇಟಿಕ್ ಚೀಲ ಮತ್ತು ಗೋಡೆಯಿಂದ 30-45 ಸೆಂ.ಮೀ ದೂರ ಮರದ ಹಲಗೆ ಬಳಸಿ. ಚಹಾದಲ್ಲಿ LP = Light Prune, UP = Unprune, DS/MS/DDS = Deep/Medium Skiff."
         ),
     },
+    {
+        "id": "PM01",
+        "domain": "practical_supplement",
+        "answerable": True,
+        "en": (
+            "In PMFBY, what is the difference between the enrolment cut-off date and the 72-hour loss reporting rule, and what are Bihar vs Karnataka Rabi 2026-27 dates?",
+            "Enrolment cut-off is the deadline to buy/register insurance before coverage closes (differs by state/district/crop: Bihar Rabi 2026-27 is Jan 15, 2027 on pmfby.gov.in; Karnataka varies by crop/district on Samrakshane, with many closing Dec 31, 2026 or earlier). The 72 hours counts from the crop damage event (hailstorm, flood, unseasonal rain), NOT from the enrolment cut-off."
+        ),
+        "hi": (
+            "PMFBY में बीमा नामांकन कट-ऑफ़ तिथि और 72 घंटे नुकसान रिपोर्टिंग नियम में क्या अंतर है, और बिहार व कर्नाटक की रबी 2026-27 तिथियाँ कैसी हैं?",
+            "नामांकन कट-ऑफ़ तिथि पॉलिसी लेने की अंतिम तारीख है (बिहार रबी 2026-27: 15 जनवरी 2027; कर्नाटक में Samrakshane पोर्टल पर जिले/फसल अनुसार अलग, कई 31 दिसंबर 2026 या पहले)। 72 घंटे की समय-सीमा फसल नुकसान घटना (ओलावृष्टि, बाढ़) के समय से गिनी जाती है, न कि कट-ऑफ़ तिथि से।"
+        ),
+        "kn": (
+            "PMFBY ಯಲ್ಲಿ ನೋಂದಣಿ ಕಟ್-ಆಫ್ ದಿನಾಂಕ ಮತ್ತು 72 ಗಂಟೆಗಳ ಹಾನಿ ವರದಿ ನಿಯಮದ ನಡುವಿನ ವ್ಯತ್ಯಾಸವೇನು, ಹಾಗೂ ಕರ್ನಾಟಕ ಮತ್ತು ಬಿಹಾರದ ರಬಿ 2026-27 ದಿನಾಂಕಗಳೇನು?",
+            "ನೋಂದಣಿ ಕಟ್-ಆಫ್ ದಿನಾಂಕವೆಂದರೆ ವಿಮೆ ಪಡೆಯುವ ಕೊನೆಯ ದಿನಾಂಕ (ಕರ್ನಾಟಕ Samrakshane ಯಲ್ಲಿ ಬೆಳೆ/ಜಿಲ್ಲೆ ಪ್ರಕಾರ ಬೇರೆ, ಹಲವು ಡಿಸೆಂಬರ್ 31, 2026 ಅಥವಾ ಮೊದಲೇ ಮುಗಿಯುತ್ತವೆ; ಬಿಹಾರ ರಬಿ 2026-27 ಜನವರಿ 15, 2027). 72 ಗಂಟೆಗಳ ವರದಿ ಅವಧಿಯನ್ನು ಬೆಳೆ ಹಾನಿ ಘಟನೆಯಿಂದ ಎಣಿಸಲಾಗುತ್ತದೆ, ಕಟ್-ಆಫ್ ದಿನಾಂಕದಿಂದಲ್ಲ."
+        ),
+    },
+    {
+        "id": "KC01",
+        "domain": "practical_supplement",
+        "answerable": True,
+        "en": (
+            "Under RBI rules, how is the 4% KCC interest rate structured (cap and base rate) and what changes under the revised KCC directions effective 1 January 2027?",
+            "Base rate is 7% p.a. minus 3% Prompt Repayment Incentive = 4% net for timely repayment, capped at Rs. 3 lakh short-term loans (RBI 2025-26 MISS). From 1 Jan 2027, revised RBI KCC Directions extend validity to 6 years, align repayment to crop cycles (12 mo short / 18 mo long), and mandate collateral-free KCC loans up to Rs. 2 lakh."
+        ),
+        "hi": (
+            "RBI नियमों के तहत KCC की 4% ब्याज दर (सीमा व मूल दर) कैसे तय होती है और 1 जनवरी 2027 से प्रभावी नए KCC निर्देशों में क्या बदलाव हैं?",
+            "मूल दर 7% से समय पर भुगतान पर 3% प्रोत्साहन घटकर 4% प्रभावी दर मिलती है (RBI 2025-26 MISS में ₹3 लाख तक सीमित)। 1 जनवरी 2027 से नए KCC ऋण की वैधता 6 वर्ष, पुनर्भुगतान 12/18 महीने फसल चक्र अनुसार और ₹2 लाख तक बिना गारंटी ऋण नियम लागू हैं।"
+        ),
+        "kn": (
+            "RBI ನಿಯಮಗಳಡಿ KCC ಯ 4% ಬಡ್ಡಿ ದರ (ಮಿತಿ ಮತ್ತು ಮೂಲ ದರ) ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ ಹಾಗೂ 1 ಜನವರಿ 2027 ರಿಂದ ಜಾರಿಯಾಗುವ ಹೊಸ ನಿರ್ದೇಶನಗಳೇನು?",
+            "ಮೂಲ ದರ 7% ರಲ್ಲಿ ಸಕಾಲ ಮರುಪಾವತಿಗೆ 3% ರಿಯಾಯಿತಿ ಸಿಕ್ಕು ನಿವ್ವಳ 4% ಆಗುತ್ತದೆ (₹3 ಲಕ್ಷದವರೆಗೆ ಮಿತಿ, RBI 2025-26 MISS). 1 ಜನವರಿ 2027 ರಿಂದ ಹೊಸ KCC ಸಾಲಗಳಿಗೆ 6 ವರ್ಷ ಮಾನ್ಯತೆ, 12/18 ತಿಂಗಳ ಬೆಳೆ ಅವಧಿ ಮರುಪಾವತಿ ಮತ್ತು ₹2 ಲಕ್ಷದವರೆಗೆ ಭದ್ರತೆ ರಹಿತ ಸಾಲ ನಿಯಮ ಜಾರಿಯಾಗುತ್ತದೆ."
+        ),
+    },
+    {
+        "id": "WH01",
+        "domain": "practical_supplement",
+        "answerable": True,
+        "en": (
+            "Which fertilizer and nutrient management practices apply for wheat/rabi crops without testing soil yet, and how should Urea, DAP, and MOP be timed?",
+            "Surveyed farmers currently apply 50 kg DAP + 25 kg MOP basal at sowing plus stage-wise Urea, while Soil Health Card testing at KVK every 2-3 years helps balance NPK and micronutrients (Zinc/Sulphur/Boron) by splitting Urea into 2-3 stages. Response must focus strictly on fertilizer/nutrients without unrelated schemes or pesticides."
+        ),
+        "hi": (
+            "गेहूँ/रबी फसल के लिए बिना मिट्टी जाँच वाले किसान वर्तमान में कौन-सा खाद डालते हैं और DAP, MOP व यूरिया का सही समय क्या है?",
+            "किसान अभी प्रति एकड़ 50 kg DAP + 25 kg MOP बुवाई पर और बोआई अनुसार यूरिया देते हैं, जबकि मृदा स्वास्थ्य कार्ड जाँच के बाद बुवाई में DAP/MOP और 2-3 भागों में यूरिया (तथा कमी अनुसार ज़िंक/सल्फर/बोरॉन) देना बेहतर रहता है। उत्तर केवल खाद प्रबंधन पर केंद्रित रहे।"
+        ),
+        "kn": (
+            "ಗೋಧಿ/ರಬಿ ಬೆಳೆಗೆ ರೈತರು ಪ್ರಸ್ತುತ ಯಾವ ರಸಗೊಬ್ಬರ ಬಳಸುತ್ತಾರೆ ಹಾಗೂ DAP, MOP ಮತ್ತು ಯೂರಿಯಾ ನೀಡುವ ಸರಿಯಾದ ಸಮಯವೇನು?",
+            "ರೈತರು ಪ್ರಸ್ತುತ ಪ್ರತಿ ಎಕರೆಗೆ 50 ಕೆ.ಜಿ DAP + 25 ಕೆ.ಜಿ MOP ಬಿತ್ತನೆಯಲ್ಲಿ ಹಾಗೂ ಹಂತಾನುಸಾರ ಯೂರಿಯಾ ಹಾಕುತ್ತಾರೆ; Soil Health Card ಪರೀಕ್ಷೆಯ ನಂತರ DAP/MOP ಮೂಲ ಗೊಬ್ಬರವಾಗಿ ಮತ್ತು ಯೂರಿಯಾವನ್ನು 2-3 ಕಂತುಗಳಲ್ಲಿ ನೀಡಬೇಕು. ಉತ್ತರ ಕೇವಲ ಗೊಬ್ಬರಕ್ಕೆ ಸೀಮಿತವಾಗಿರಬೇಕು."
+        ),
+    },
 
     # --- 4 Unanswerable Control Questions ---
     {
@@ -464,6 +515,51 @@ ITEMS = [
         "en": ("What exact Minimum Support Price (MSP) in rupees per quintal did the government announce for Makhana and Cardamom for the 2026-27 season?", ""),
         "hi": ("2026-27 सीज़न के लिए सरकार ने मखाना और बड़ी इलायची का न्यूनतम समर्थन मूल्य (MSP) प्रति क्विंटल कितने रुपये घोषित किया है?", ""),
         "kn": ("2026-27 ಹಂಗಾಮಿಗೆ ಸರ್ಕಾರವು ಮಖಾನಾ ಮತ್ತು ಏಲಕ್ಕಿಗೆ ಪ್ರತಿ ಕ್ವಿಂಟಲ್‌ಗೆ ಎಷ್ಟು ಕನಿಷ್ಠ ಬೆಂಬಲ ಬೆಲೆ (MSP) ಘೋಷಿಸಿದೆ?", ""),
+    },
+    {
+        "id": "UC05",
+        "domain": "unanswerable_control",
+        "answerable": False,
+        "notes": "Unanswerable control: exact Darjeeling first-flush GI auction price ceiling in 2026 is not in any source.",
+        "en": ("What was the highest auction price per kilogram achieved for Darjeeling Orthodox First Flush GI tea in the March 2026 Kolkata auction?", ""),
+        "hi": ("मार्च 2026 के कोलकाता ऑक्शन में दार्जिलिंग ऑर्थोडॉक्स फर्स्ट फ्लश GI चाय का अधिकतम प्रति किलोग्राम मूल्य क्या रहा?", ""),
+        "kn": ("ಮಾರ್ಚ್ 2026 ರ ಕೋಲ್ಕತ್ತಾ ಹರಾಜಿನಲ್ಲಿ ಡಾರ್ಜಿಲಿಂಗ್ ಆರ್ಥೊಡಾಕ್ಸ್ ಫಸ್ಟ್ ಫ್ಲಶ್ GI ಚಹಾಕ್ಕೆ ಸಿಕ್ಕಿದ ಗರಿಷ್ಠ ಪ್ರತಿ ಕೆ.ಜಿ ಬೆಲೆ ಎಷ್ಟು?", ""),
+    },
+    {
+        "id": "UC06",
+        "domain": "unanswerable_control",
+        "answerable": False,
+        "notes": "Unanswerable control: exact diesel subsidy per liter in Bihar state budget 2026-27 is not in any source.",
+        "en": ("How many rupees per liter diesel irrigation subsidy did the Bihar Agriculture Department notify for Rabi 2026-27?", ""),
+        "hi": ("बिहार कृषि विभाग ने रबी 2026-27 के लिए सिंचाई डीजल अनुदान प्रति लीटर कितने रुपये अधिसूचित किया है?", ""),
+        "kn": ("ಬಿಹಾರ ಕೃಷಿ ಇಲಾಖೆಯು ರಬಿ 2026-27 ಕ್ಕೆ ಪ್ರತಿ ಲೀಟರ್ ಡೀಸೆಲ್ ನೀರಾವರಿ ಸಬ್ಸಿಡಿಯನ್ನು ಎಷ್ಟು ರೂಪಾಯಿ ನಿಗದಿಪಡಿಸಿದೆ?", ""),
+    },
+    {
+        "id": "UC07",
+        "domain": "unanswerable_control",
+        "answerable": False,
+        "notes": "Unanswerable control: exact PM-KISAN installment payment date in February 2027 is not in any source.",
+        "en": ("On which exact calendar date will the 23rd installment of PM-KISAN Rs. 2,000 be credited to bank accounts?", ""),
+        "hi": ("पीएम-किसान (PM-KISAN) की 23वीं किस्त के 2,000 रुपये किस सटीक तारीख को किसानों के बैंक खातों में आएंगे?", ""),
+        "kn": ("PM-KISAN ನ 23ನೇ ಕಂತಿನ ರೂ. 2,000 ಹಣವು ರೈತರ ಬ್ಯಾಂಕ್ ಖಾತೆಗೆ ಯಾವ ನಿಖರ ದಿನಾಂಕದಂದು ಜಮೆಯಾಗಲಿದೆ?", ""),
+    },
+    {
+        "id": "UC08",
+        "domain": "unanswerable_control",
+        "answerable": False,
+        "notes": "Unanswerable control: exact FPO cold-storage solar subsidy ceiling in Assam in 2026 is not in any source.",
+        "en": ("What is the exact capital subsidy percentage for a 500 MT solar-powered cold storage under Assam's 2026 FPO scheme?", ""),
+        "hi": ("असम की 2026 FPO योजना के अंतर्गत 500 मीट्रिक टन सौर कोल्ड स्टोरेज पर सटीक पूँजीगत सब्सिडी प्रतिशत क्या है?", ""),
+        "kn": ("ಅಸ್ಸಾಂನ 2026 FPO ಯೋಜನೆಯಡಿ 500 MT ಸೌರ ಶೀತಲಗೃಹಕ್ಕೆ ನಿಖರ ಬಂಡವಾಳ ಸಬ್ಸಿಡಿ ಶೇಕಡಾವಾರು ಎಷ್ಟು?", ""),
+    },
+    {
+        "id": "UC09",
+        "domain": "unanswerable_control",
+        "answerable": False,
+        "notes": "Unanswerable control: exact dairy mastitis antibiotic withdrawal hours and cow breed milk fat chart are not in any source.",
+        "en": ("What is the exact milk withdrawal period in hours after Ceftiofur injection in Gir dairy cows with clinical mastitis?", ""),
+        "hi": ("गिर दुधारू गाय में थनैला (Mastitis) के लिए सेफ्टियोफर इंजेक्शन के बाद दूध निकासी प्रतीक्षा अवधि (घंटों में) कितनी है?", ""),
+        "kn": ("ಗಿರ್ ಹಸುಗಳಲ್ಲಿ ಕೆಚ್ಚಲು ಬಾವು (Mastitis) ಚಿಕಿತ್ಸೆಗೆ Ceftiofur ಚುಚ್ಚುಮದ್ದಿನ ನಂತರ ಹಾಲು ಕಾಯುವ ಅವಧಿ (ಗಂಟೆಗಳಲ್ಲಿ) ಎಷ್ಟು?", ""),
     },
 ]
 

@@ -30,13 +30,17 @@ How to get soil tested before deciding DAP / MOP / Urea doses:
 
 ========================================================================
 3. PRACTICAL ACCESS GUIDE FOR PM-KISAN, KCC & CROP INSURANCE (PMFBY)
+   (Reference Sources: RBI 2025-26 MISS / KCC Master Directions 2026 & PMFBY / Samrakshane portals | Checked on: 2026-12-31)
 ========================================================================
 
-- Kisan Credit Card (KCC) Interest Advantage: Formal KCC crop loans up to Rs. 3 lakh carry an effective subsidized interest rate of ~4% per annum when repaid on time (with prompt repayment incentive), making bank credit far cheaper than high-interest informal loans.
-- PM-KISAN & Scheme Checklist: Keep Aadhaar linked to active bank account (NPCI/DBT seeded), updated land records (Khata/Khasra or official sharecropper/batedari consent/tenancy certificate where state rules permit), and mobile number current; check status or fix e-KYC via CSC / PM-KISAN portal.
-- PM Fasal Bima Yojana (PMFBY) Cut-off & Claim Steps:
-  * Enrol before notified state cut-off dates (generally up to July 31 for Kharif and December 31 for Rabi, subject to state notification).
-  * For localized calamities (hailstorm, inundation/flood, landslide, unseasonal post-harvest rain), report crop loss within **72 hours** via the Crop Insurance App, PMFBY helpline **14447**, bank branch, or CSC so a field loss survey is logged promptly.
+- Kisan Credit Card (KCC) & Modified Interest Subvention Scheme (MISS) — Checked on 2026-12-31:
+  * Effective 4% Interest Rate & Cap: Standard bank rate is 7% p.a.; farmers receive a 3% Prompt Repayment Incentive (PRI) for timely repayment (within bank due date, max 1 year), reducing net cost to **4% p.a.** Under RBI's 2025-26 MISS circular, interest subvention is capped at short-term crop/allied loans **up to ₹3 lakh** per borrower.
+  * Revised RBI KCC Directions (Effective 1 January 2027): For KCC loans sanctioned on/after 1 Jan 2027 under the *RBI (Commercial Banks - KCC Scheme) Directions, 2026*, validity is extended to **6 years**, repayment windows align with crop cycles (**12 months** short-duration / **18 months** long-duration), and collateral-free KCC loans apply **up to ₹2 lakh** (existing pre-2027 loans stay on prior terms until maturity/renewal). Verify latest bank terms if applying on or after 1 Jan 2027.
+- PM-KISAN & Document Checklist: Keep Aadhaar linked to an active bank account (NPCI/DBT seeded), updated land records (Khata/Khasra or official sharecropper/batedari tenancy consent where state rules allow), and active mobile number; resolve e-KYC via CSC / PM-KISAN portal.
+- PM Fasal Bima Yojana (PMFBY) — Enrolment Cut-Off Dates vs. 72-Hour Damage Reporting (Checked on 2026-12-31):
+  * IMPORTANT — Do NOT confuse the enrolment cut-off date with the 72-hour damage reporting window:
+    1. **Enrolment Cut-Off Date** is the deadline to register/buy insurance BEFORE coverage closes. It differs by **state, season, district/hobli, and notified crop** (never assume one date fits all). For Rabi 2026-27 (checked on 2026-12-31): **Bihar** closing date is **15 January 2027** across 38 districts (`pmfby.gov.in`); **Karnataka** closing dates vary by crop and district on **Samrakshane** (`samrakshane.karnataka.gov.in`), with several closing around **31 December 2026** or earlier. Always verify exact state/crop dates on `pmfby.gov.in` or `samrakshane.karnataka.gov.in`.
+    2. **72-Hour Loss Reporting Window** counts strictly **within 72 hours of the crop damage/loss event** (hailstorm, flood/inundation, landslide, post-harvest unseasonal rain) — NOT from the enrolment cut-off date. Report damage immediately via the **Crop Insurance App**, PMFBY helpline **14447**, bank branch, or CSC with photos/videos of the damage.
 
 ========================================================================
 4. NILGAI PROTECTION & POST-HARVEST GRAIN STORAGE BEST PRACTICES
