@@ -174,6 +174,47 @@ p {
   color: var(--kv-text);
 }
 
+.kv-auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  width: 100%;
+  padding: 4px;
+  margin-bottom: 18px;
+  border-radius: 10px;
+  background-color: var(--kv-surface-muted);
+  border: 1px solid var(--kv-border);
+}
+
+.kv-auth-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--kv-text-muted);
+  text-decoration: none;
+  transition: background-color 140ms var(--kv-ease-out), color 140ms var(--kv-ease-out);
+}
+
+.kv-auth-tab:hover {
+  color: var(--kv-text);
+}
+
+.kv-auth-tab.is-active {
+  background-color: var(--kv-surface);
+  color: var(--kv-accent);
+  box-shadow: 0 1px 2px rgba(24, 29, 24, 0.08);
+}
+
+.kv-auth-tab:focus-visible {
+  outline: 2px solid var(--kv-accent);
+  outline-offset: 2px;
+}
+
 .kv-auth-title {
   margin: 0 0 4px;
   font-size: 24px;

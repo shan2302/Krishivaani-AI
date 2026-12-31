@@ -67,4 +67,11 @@ describe('Auth Pages and Protected Routing', () => {
     render(<App />);
     expect(screen.getByText('Welcome Back')).toBeInTheDocument();
   });
+
+  it('renders signup page at /signup and switches between login and signup', () => {
+    window.history.pushState({}, '', '/signup');
+    render(<App />);
+    expect(screen.getByRole('heading', { name: 'Create Account' })).toBeInTheDocument();
+    expect(screen.getByLabelText(/full name/i)).toBeInTheDocument();
+  });
 });

@@ -1,0 +1,138 @@
+INDIAN SMALLHOLDER FARMER FIELD SURVEY & PRACTICAL FARMING PROFILE (BIHAR CONTEXT — ENGLISH)
+Source: Primary Smallholder Farmer Interview Notes (20 Questions & Verified Answers — Seasons, Tenure, Losses, Inputs, Irrigation, Fertilizer Doses, Schemes, Storage & Digital Advisory)
+
+========================================================================
+SECTION 1: CROPS GROWN, LAND TENURE & MAJOR CROP LOSSES
+========================================================================
+
+Q1: Which crops do you currently grow, and how much land do you farm (leased/sharecropped or owned)?
+Answer:
+Farmers currently cultivate crops across three main agricultural seasons — Rabi, Kharif, and Zaid:
+1. Rabi Crops:
+   - Sowing: October–November.
+   - Harvesting: April–May.
+   - Climate Requirement: Requires cool climate for crop growth and warm weather for seed germination.
+   - Major Crops: Wheat, gram (chickpea), pea, mustard, etc.
+2. Kharif Crops:
+   - Sowing: June–July at the onset of monsoon.
+   - Harvesting: September–October.
+   - Climate Requirement: Requires abundant water and warm weather for growth.
+   - Major Crops: Paddy (rice), cotton, jute, maize, etc.
+3. Zaid Crops:
+   - Sowing & Duration: Grown between Rabi and Kharif seasons (March–June); short-duration, quick-maturing crops.
+   - Major Crops: Cucumber, bottle gourd, watermelon, green gram (moong dal), etc.
+Land & Tenure:
+- Farmers cultivate on both their small owned plots and sharecropped/leased land (batedari).
+- Most farmers in the region have very little owned land and depend predominantly on sharecropping/tenancy (batedari) for cultivation.
+
+Q2: What caused the biggest crop loss in the past year — weather, pests, disease, animals, or market prices?
+Answer:
+The four primary causes of crop loss over the past year are:
+1. Unseasonal rainfall.
+2. Floods and pest/disease outbreaks.
+3. Crop damage by wild animals (nilgai).
+4. Falling market prices at harvest time.
+
+Q3: How did you detect pests or diseases in your last crop, and how did you treat them (who advised the medicine)?
+Answer:
+- Detection: Identified by yellowing of leaves, holes in leaves, or wilting plants.
+- Treatment & Advice: Spraying pesticides/treatments based on the advice of the local fertilizer-and-seed input shopkeeper.
+
+========================================================================
+SECTION 2: FARM INPUTS, IRRIGATION, SOIL TESTING & FERTILIZER DOSES
+========================================================================
+
+Q4: Where do you buy seeds, fertilizers, and pesticides? Do you trust the dealer's advice or also consult an agriculture officer?
+Answer:
+- Seeds, fertilizers, and crop protection chemicals are purchased from the local input shopkeeper.
+- Farmers place higher trust in local dealers or PACS (Primary Agricultural Credit Society) cooperatives because counterfeit/spurious pesticides and fertilizers are widespread in the open market.
+- For usage advice, farmers rely on the local shopkeeper's recommendation.
+
+Q5: How do you irrigate — rain, tubewell/borewell, pond, or canal? When and how severe is water scarcity?
+Answer:
+- Irrigation relies mainly on borewells/tubewells and rainfall; canals and ponds do not reach every field.
+- Water scarcity is most severe during the summer season because groundwater tables drop sharply and water availability falls.
+
+Q6: Have you ever tested your soil? How much fertilizer do you apply and how do you decide the dose?
+Answer:
+- Soil Testing: Farmers know that soil testing reveals what percentage of each nutrient/fertilizer is required in the field, but have not yet conducted a soil test.
+- Current Fertilizer Dose per Acre:
+  * DAP (Di-ammonium Phosphate): 50 kg (1 bag) per acre.
+  * MOP (Muriate of Potash): 25 kg per acre.
+  * Urea: Applied according to sowing/crop stage.
+
+========================================================================
+SECTION 3: CROP CALENDAR, WEATHER FORECAST & PRODUCE MARKETING
+========================================================================
+
+Q7: What is your full crop calendar from sowing to harvest, and which months involve the highest effort and cost?
+Answer:
+- The main annual cycle spans Kharif (June–November) and Rabi (November–April), with Zaid crops (March–June) in between.
+- Maximum labor effort and expense occur during transplanting (ropai), harvesting (katai), and threshing (dauni) because farm workers are unavailable on time during peak operations.
+
+Q8: How much do you rely on weather forecasts, and where do you check them — TV, mobile, or panchayat?
+Answer:
+- Weather forecasts are checked on mobile phones, although hyper-local rainfall predictions are not always accurate.
+
+Q9: Where do you sell grain/vegetables after harvest — mandi, trader, or in the village — and how is the price set?
+Answer:
+- Harvested produce is sold to village traders or at the nearby mandi (agricultural market).
+- Pricing is determined by crop quality ("better the crop quality, better the price").
+
+========================================================================
+SECTION 4: LOSS RECOVERY, CROP INSURANCE, SCHEMES & CREDIT
+========================================================================
+
+Q10: How did you manage money when facing losses from crop damage or low prices?
+Answer:
+- Losses frequently occur when traders buy produce at low rates right at harvest.
+- During losses, farmers manage finances through family support and bank loans.
+
+Q11: Have you ever enrolled in crop insurance (PM Fasal Bima Yojana)? Did you get a claim and what hurdles occurred?
+Answer:
+- Awareness of PM-KISAN, KCC (Kisan Credit Card) loans, and crop insurance is communicated to farmers through the government/digital system.
+- Key Challenges: Documentation requirements, missed cut-off dates, and claim settlement process difficulties.
+
+Q12: How do you learn about government schemes (PM-KISAN, KCC loan, subsidies, seed/fertilizer support) and who helps?
+Answer:
+- Information on PM-KISAN, KCC loans, and crop insurance reaches farmers through official systems, though practical friction remains around paperwork, deadlines, and claim procedures.
+
+Q13: Where do you borrow farming credit — bank, moneylender, or shopkeeper — and what about interest rates and repayment?
+Answer:
+- Credit comes from bank loans and family assistance when needed.
+- High interest burdens cause severe financial distress because farmers hold very little working capital and depend heavily on sharecropped/tenanted land arrangements.
+
+========================================================================
+SECTION 5: LABOR/MACHINERY, STORAGE, MOBILE APPS, EARNINGS & PRIORITY NEED
+========================================================================
+
+Q14: What challenges do you face with labor, tractors, or machinery (wages/rent and availability)?
+Answer:
+- Acute shortage of agricultural labor during peak farming windows.
+- Scarcity of tractors during peak seasons drives up tractor rental rates.
+
+Q15: Where do you store harvested grain and how much loss occurs from rats, moisture, or insects?
+Answer:
+- Grain is stored in traditional household grain bins (kothi) and sacks.
+- Rats and grain weevils (ghun) cause storage damage, requiring periodic inspection and care.
+
+Q16: Where do you get most new farming information — agriculture officer, dealer, neighbors, TV, or mobile?
+Answer:
+- Farmers obtain most farming information from local input dealers because they trust them the most.
+
+Q17: Do you use a mobile phone, which apps/services are helpful, and which language is easiest to understand?
+Answer:
+- Farmers use smartphones and actively use the Bihar Krishi App.
+- Agricultural information is easiest to understand in Hindi.
+
+Q18: Would you trust an AI app that diagnoses crop problems from photos or voice? Whom else must you consult?
+Answer:
+- Yes — if an app diagnoses crop issues from photos or voice and provides guidance, farmers will trust it, while continuing to value confirmation from their trusted local shopkeeper.
+
+Q19: What are your annual farm earnings vs. expenses, and is there any net saving left after repaying loans?
+Answer:
+- Net annual income from agriculture is very low because input expenses (especially expensive fertilizers) keep rising while crop selling prices remain low.
+
+Q20: If the government or a company could give you one thing free to help farming most, what would you choose?
+Answer:
+- A tractor — because proper tillage prepares healthier crops and saves tractor rental costs, directly increasing farm income and helping farmers become more efficient and self-reliant.

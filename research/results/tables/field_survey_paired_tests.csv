@@ -1,0 +1,10 @@
+language,comparison,n_pairs,correctness_mean_diff,correctness_signflip_p,relevance_mean_diff,relevance_signflip_p,hallucination_only_first/only_second,hallucination_mcnemar_exact_p
+en,B vs A,24,3.542,0.0001,3.333,0.0001,1/6,0.1250
+en,C vs A,24,3.417,0.0001,3.250,0.0001,3/5,0.7266
+en,C vs B,24,-0.125,0.5300,-0.083,1.0000,4/1,0.3750
+hi,B vs A,24,3.167,0.0001,2.458,0.0001,1/7,0.0703
+hi,C vs A,24,3.333,0.0001,2.542,0.0001,0/10,0.0020
+hi,C vs B,24,0.167,0.5400,0.083,1.0000,1/5,0.2188
+kn,B vs A,24,3.125,0.0001,3.417,0.0001,1/5,0.2188
+kn,C vs A,24,3.458,0.0001,3.583,0.0001,0/3,0.2500
+kn,C vs B,24,0.333,0.1409,0.167,1.0000,2/1,1.0000

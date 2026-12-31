@@ -1,0 +1,67 @@
+SUPPLEMENTAL PRACTICAL AGRONOMY, PEST DOSAGE, SCHEME & TEA ESTATE REFERENCE GUIDE (ENGLISH)
+Purpose: Practical ICAR/KVK-aligned operational guidance complementing smallholder farmer practices and representative Indian tea estate benchmarks (without altering primary survey records; anonymized tea reference).
+
+========================================================================
+1. CROP PROTECTION, WHEAT PEST CONTROL & PESTICIDE DOSAGE SAFETY GUIDE
+========================================================================
+
+Why one fixed pesticide dose cannot fit all wheat/crop problems:
+- The exact pesticide and dose depend on (a) the specific pest or fungal disease (e.g., aphids, termites, rust, blight, pod borer), (b) the active ingredient and formulation strength (EC, SL, WP, WG, SC), and (c) sprayer calibration (typically 150–200 liters of clean water per acre for field crops with a knapsack sprayer).
+- Never guess or mix cocktails arbitrarily; always identify the symptom first (leaf holes = chewing pests; leaf yellowing/curling with sticky honeydew = sucking pests like aphids; orange/brown pustules = rust) and check the product label.
+
+Illustrative ICAR / KVK Reference Examples for Wheat & Field Crops (verify exact label & local KVK advisory before spraying):
+- Wheat Aphids / Sucking Pests (mahoo / chepa): Commonly managed when above threshold using targeted systemic insecticides at label-recommended dilutions (for example, Imidacloprid 17.8% SL or Thiamethoxam 25% WG as per CIBRC label dose in ~150–200 L water/acre).
+- Wheat Termites (deemak): Prevented through pre-sowing seed treatment or recommended soil/irrigation drenching per label rather than late foliar spray.
+- Wheat Rusts (Yellow / Brown / Black Rust) & Leaf Blight: Treated with recommended triazole/strobilurin fungicides (e.g., Propiconazole 25% EC or Tebuconazole formulations per label dose in ~200 L water/acre) at early symptom onset.
+- Mandatory Safety & Calibration Rules:
+  * Follow the CIBRC/manufacturer label dose strictly and read the colour-coded toxicity triangle (Red/Yellow/Blue/Green).
+  * Wear full PPE (gloves, mask, eye protection, full sleeves), spray during calm morning/evening hours against the wind, avoid spraying during flowering when bees forage, and strictly observe the Pre-Harvest Interval (PHI).
+
+========================================================================
+2. SOIL TESTING & BALANCED NUTRIENT MANAGEMENT (COMPLEMENTING NPK USE)
+========================================================================
+
+How to get soil tested before deciding DAP / MOP / Urea doses:
+- Where to test: Nearest Krishi Vigyan Kendra (KVK), State Agriculture Department Soil Testing Lab, or Soil Health Card portal/centre.
+- Sampling Method: Collect soil from 8–10 points in a zigzag pattern per plot at ~15 cm (6 inches) depth after removing surface litter; mix thoroughly, dry in shade, quarter down to ~500 g in a clean bag, label clearly, and test every 2–3 years before sowing.
+- Balancing current 50 kg DAP + 25 kg MOP + Urea practice:
+  * Soil Health Card results avoid wasteful over-application or hidden deficiency (especially Zinc, Sulphur, and Boron).
+  * Apply phosphorus (DAP) and potash (MOP) as basal dose at sowing, while splitting Nitrogen (Urea) into 2–3 stages (basal, crown-root initiation / active tillering, panicle/boot stage) to reduce leaching loss.
+
+========================================================================
+3. PRACTICAL ACCESS GUIDE FOR PM-KISAN, KCC & CROP INSURANCE (PMFBY)
+========================================================================
+
+- Kisan Credit Card (KCC) Interest Advantage: Formal KCC crop loans up to Rs. 3 lakh carry an effective subsidized interest rate of ~4% per annum when repaid on time (with prompt repayment incentive), making bank credit far cheaper than high-interest informal loans.
+- PM-KISAN & Scheme Checklist: Keep Aadhaar linked to active bank account (NPCI/DBT seeded), updated land records (Khata/Khasra or official sharecropper/batedari consent/tenancy certificate where state rules permit), and mobile number current; check status or fix e-KYC via CSC / PM-KISAN portal.
+- PM Fasal Bima Yojana (PMFBY) Cut-off & Claim Steps:
+  * Enrol before notified state cut-off dates (generally up to July 31 for Kharif and December 31 for Rabi, subject to state notification).
+  * For localized calamities (hailstorm, inundation/flood, landslide, unseasonal post-harvest rain), report crop loss within **72 hours** via the Crop Insurance App, PMFBY helpline **14447**, bank branch, or CSC so a field loss survey is logged promptly.
+
+========================================================================
+4. NILGAI PROTECTION & POST-HARVEST GRAIN STORAGE BEST PRACTICES
+========================================================================
+
+- Protecting crops from Nilgai / stray wildlife: Combine solar perimeter fencing, community boundary trenching, dense thorny/bio-fences (karonda, lemongrass, castor border rows), reflective/shiny ribbons, or harmless acoustic deterrents around vulnerable fields.
+- Zero-loss household storage (kothi & sacks):
+  * Sun-dry harvested grain properly down to <12% moisture before sealing (test grain hardness cleanly before storing).
+  * Clean and sun-dry kothis/sacks prior to filling; mix dried neem leaves cleanly for household seed/grain lots or adopt hermetic super-grain bags / Pusa Bins to suffocate grain weevils (ghun) without residues.
+  * Stack jute/PP sacks on wooden pallets/bricks at least 30–45 cm away from damp walls/floors to check moisture and rodent burrows.
+
+========================================================================
+5. TEA ESTATE TECHNICAL GLOSSARY & SCALING REFERENCE (ANONYMIZED)
+========================================================================
+
+- Workforce Scaling Quick Formula (per ~692.57 Ha planted tea reference = ~1,609 personnel):
+  * ~2.32 total personnel per hectare of planted tea (~1.42 permanent workers, ~0.76 seasonal/temporary workers, ~0.087 sub-staff, ~0.058 management/clerical staff).
+  * Example: For a 350 Ha planted tea estate at comparable Assam plain CTC intensity, expect roughly half (~805 total personnel: ~20 staff, ~30 sub-staff, ~492 permanent, ~263 temporary), adjusted for mechanization and local terrain.
+- Tea Pruning Terms Explained (4-year cycle LP-UP-DS-DDS / MS):
+  * LP (Light Prune): Restorative clean cut removing old/diseased wood after 3–4 years to establish fresh plucking frames.
+  * UP (Unprune): Leaving bushes unpruned in the year after LP for maximum early flush crop (with optional "One leaf step-up" during drought/weather stress to preserve foliage health).
+  * DS (Deep Skiff) & MS (Medium Skiff) / DDS (Deep-Medium Skiff): Intermediate maintenance cuts shaping the plucking table and controlling bush height without harsh frame cutting.
+- Key Tea Industry Acronyms:
+  * CTC: Crush, Tear, Curl (granular black tea manufacturing method used across plains tea estates).
+  * TRA: Tea Research Association (Tocklai Tea Research Institute, Jorhat — primary R&D advisory body).
+  * PPC: Plant Protection Code (Tea Board India safe-agrochemical stewardship framework).
+  * PHI & MRL: Pre-Harvest Interval & Maximum Residue Limit (mandatory waiting days after spray and legal chemical residue caps enforced by FSSAI & Trustea).
+  * STG: Small Tea Growers; PLA: Plantation Labour Act.

@@ -27,7 +27,7 @@ import java.util.concurrent.TimeUnit;
 public class SpeechService {
 
     private static final Logger log = LoggerFactory.getLogger(SpeechService.class);
-    private static final int TTS_TIMEOUT_SECONDS = 20;
+    private static final int TTS_TIMEOUT_SECONDS = 45;
 
     public record TtsAudio(byte[] audioBytes, String contentType, String engine) {}
 
@@ -238,11 +238,19 @@ public class SpeechService {
         }
         String binPath = resolvePiperExecutable();
         Path tempOut = null;
+        Path tempIn = null;
         try {
             tempOut = Files.createTempFile("kv-piper-", ".wav");
+            tempIn = Files.createTempFile("kv-piper-input-", ".txt");
+            // Piper on Windows decodes pipe/stdin using the ANSI code page, which
+            // corrupts UTF-8 Indic text (Kannada/Hindi). Passing a UTF-8 input file
+            // via --input_file avoids the stdin codec entirely.
+            Files.writeString(tempIn, cleanText, StandardCharsets.UTF_8);
             byte[] audio = runCommandAndReadFile(
-                    List.of(binPath, "--model", modelPath, "--output_file", tempOut.toAbsolutePath().toString()),
-                    cleanText,
+                    List.of(binPath, "--model", modelPath,
+                            "--input_file", tempIn.toAbsolutePath().toString(),
+                            "--output_file", tempOut.toAbsolutePath().toString()),
+                    null,
                     tempOut
             );
             return new TtsAudio(audio, "audio/wav", "piper");
@@ -251,6 +259,7 @@ public class SpeechService {
             throw new TtsUnavailableException("Piper TTS execution failed: " + ex.getMessage(), ex);
         } finally {
             deleteQuietly(tempOut);
+            deleteQuietly(tempIn);
         }
     }
 
@@ -374,19 +383,39 @@ public class SpeechService {
     private byte[] runCommandAndReadFile(List<String> command, String stdinText, Path outputFile)
             throws IOException, InterruptedException {
         ProcessBuilder pb = new ProcessBuilder(command);
+        if (stdinText != null) {
+            // Ensure Python-based CLIs decode piped text as UTF-8 on Windows.
+            pb.environment().put("PYTHONUTF8", "1");
+            pb.environment().put("PYTHONIOENCODING", "utf-8");
+        }
         pb.redirectErrorStream(true);
         Process process = pb.start();
         try (OutputStream os = process.getOutputStream()) {
-            os.write(stdinText.getBytes(StandardCharsets.UTF_8));
-            os.flush();
+            if (stdinText != null) {
+                os.write(stdinText.getBytes(StandardCharsets.UTF_8));
+                os.flush();
+            }
         }
+        // Drain merged stdout/stderr so verbose TTS logs cannot fill the OS pipe buffer and stall waitFor().
+        final byte[][] processLogs = new byte[1][];
+        Thread logDrainer = new Thread(() -> {
+            try {
+                processLogs[0] = process.getInputStream().readAllBytes();
+            } catch (IOException ignored) {
+                processLogs[0] = new byte[0];
+            }
+        }, "kv-tts-log-drain");
+        logDrainer.setDaemon(true);
+        logDrainer.start();
+
         boolean finished = process.waitFor(TTS_TIMEOUT_SECONDS, TimeUnit.SECONDS);
         if (!finished) {
             process.destroyForcibly();
             throw new IOException("TTS process timed out");
         }
+        logDrainer.join(1000);
         if (process.exitValue() != 0) {
-            String err = new String(process.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
+            String err = processLogs[0] != null ? new String(processLogs[0], StandardCharsets.UTF_8) : "";
             throw new IOException("TTS process exited with code " + process.exitValue() + ": " + err);
         }
         byte[] bytes = Files.readAllBytes(outputFile);

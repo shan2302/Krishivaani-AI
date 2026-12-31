@@ -1,0 +1,158 @@
+REPRESENTATIVE INDIAN TEA ESTATE BENCHMARK (ANONYMIZED ASSAM PLAINS CTC MODEL — ENGLISH)
+Source: Reference Tea Estate Field Assessment Benchmark (Assam Plains CTC Plantation Model — Anonymized Industry Reference)
+
+Usage Note for Advisory Responses: Present the tea estate figures below strictly as an approximate industry benchmark / reference guide applicable across comparable tea estates (scaled to area/workforce), without naming any specific estate.
+
+========================================================================
+REFERENCE SUMMARY: ESTATE AREA-TO-WORKFORCE SCALE & TYPICAL NORMS
+========================================================================
+
+- Reference Scale (~98 to 99 meters above sea level): For a total grant area of ~1,255.28 Ha. with ~692.57 Ha. under planted tea across 3 Divisions (77 sections):
+  * Required Workforce Benchmark: ~1,609 total personnel (~2.32 workers per planted hectare of tea), comprising:
+    - Management / Clerical Staff: ~40
+    - Sub-staff (supervisory/technical): ~60
+    - Daily-rated Permanent Workers: ~984
+    - Daily-rated Temporary / Seasonal Workers: ~525
+- The agronomic, clonal, plucking, pruning (`LP-UP-DS-DDS`), pest/ETL, TRA/PPC/PHI/MRL compliance, soil (`pH 4.5–5.5`), wage (`Rs. 280`/`472`), cost (`Rs. 270–290/kg`), CTC auction, and welfare metrics below remain broadly similar across comparable commercial CTC tea estates, scaled proportionally to planted tea acreage.
+
+========================================================================
+SECTION 1: ESTATE SIZE, WORKFORCE SCALING, CLONES & BUSH AGE PROFILE
+========================================================================
+
+Q1: What size tea estate needs how many staff and workers?
+Answer:
+- Reference Plantation Scale: ~1,255.28 Ha. grant area | ~692.57 Ha. planted tea | 98–99 m elevation | 3 Divisions / 77 sections.
+- Typical Staffing Ratio: For ~693 Ha. of tea, an estate typically requires ~40 staff, ~60 sub-staff, ~984 permanent workers, and ~525 temporary peak-season workers (~1,609 total; roughly 1.42 permanent + 0.76 temporary + 0.14 supervisory/staff per planted Ha. of tea, or ~2.32 total personnel per Ha.).
+
+Q2: Which tea clones or seed stock are commonly used, what is the bush age profile, and what is the replanting plan?
+Answer:
+- Representative Clonal & Seed Distribution (% of Tea Area):
+  * TV1: ~7.76%
+  * TV9: ~21.48%
+  * TV18: ~0.70%
+  * TV19: ~0.07%
+  * TV22/23: ~19.35%
+  * TV25/26: ~0.89%
+  * S3A3: ~11.54%
+  * P-126/A: ~4.34%
+  * TEENALI 17: ~8.04%
+  * Mixed Clone: ~5.10%
+  * BI-Clonal: ~11.56%
+  * Seed Stock: ~5.43%
+- Typical Age Profile of Tea Bushes (per ~692.57 Ha. reference):
+  * 0–5 years: ~66.83 Ha. (~9.6%)
+  * 6–10 years: ~84.74 Ha. (~12.2%)
+  * 11–20 years: ~115.98 Ha. (~16.7%)
+  * 21–30 years: ~151.36 Ha. (~21.9%)
+  * 31–40 years: ~114.27 Ha. (~16.5%)
+  * 41–50 years: ~110.36 Ha. (~15.9%)
+  * Above 50 years (>50 yrs): ~49.03 Ha. (~7.1%)
+- Standard Replanting Plan: Approximately 2% of total planted tea area is replanted annually, focusing on uprooting and replanting senile sections older than 50 years.
+
+========================================================================
+SECTION 2: PRODUCTION, PLUCKING & PRUNING CYCLE
+========================================================================
+
+Q3: What are annual green leaf production and yield per hectare (made tea) trends over 4 years?
+Answer (for ~692.57 Ha. reference planted area):
+- Year 1 (2023 reference): Green Leaf ~4,352,231 kg; Made Tea Yield ~1,573 kg/Ha.
+- Year 2 (2024 reference): Green Leaf ~3,270,991 kg; Made Tea Yield ~1,151 kg/Ha.
+- Year 3 (2025 reference): Green Leaf ~4,510,172 kg; Made Tea Yield ~1,571 kg/Ha.
+- Year 4 (2026 reference): Green Leaf ~3,636,149 kg; Made Tea Yield ~1,307 kg/Ha.
+
+Q4: How many plucking rounds are followed, what plucking standard is enforced, and how is quality monitored?
+Answer:
+- Plucking Rounds: Standard 7-day round during peak flush (monsoon / second flush), extending to 10–12 days during early/late season (~30–33 rounds per year).
+- Plucking Standard Enforced: Fine plucking of two leaves and a bud ("2 leaves and a bud"), targeting >50% fine leaf count.
+- Quality Monitoring: Random 100 g sample leaf counts conducted by field assistant managers and supervisors at weighing stations to audit coarse leaf %, broken leaf, and plucking uniformity.
+
+Q5: What is the standard pruning cycle and how does weather/stress change it?
+Answer:
+- Standard Cycle: 4-year cycle following LP-UP-DS-DDS (Light Prune -> Unprune -> Deep Skiff -> Deep/Medium Skiff).
+- Weather / Stress Modification: During adverse weather or drought stress, estates follow a "One leaf step-up" practice in Unprune (UP) sections.
+
+========================================================================
+SECTION 3: PESTS, DISEASES, PHI/MRL COMPLIANCE & SOIL HEALTH
+========================================================================
+
+Q6: Which pests and diseases cause the most damage, and how are spraying decisions made?
+Answer:
+- Major Insect Pests: Tea Mosquito Bug (Helopeltis), Red Spider Mite (Oligonychus coffeae), Looper Caterpillars, Thrips, and Green Fly.
+- Major Diseases: Black Rot (Corticium spp.), Blister Blight (Exobasidium vexans), Red Rust (Cephaleuros parasiticus), and Fusarium.
+- Scouting & Decision Protocol: Weekly section-by-section field scouting against Economic Threshold Levels (ETL). Spot-spraying is preferred over blanket spraying to minimize chemical load and protect beneficial predators.
+
+Q7: Who advises on agrochemicals, and how are PHI and MRL compliance (FSSAI, Trustea) ensured?
+Answer:
+- Advisory Sources: Tocklai Tea Research Institute (TRA), certified agronomists, and the Plant Protection Code (PPC) approved list.
+- Residue & Safety Compliance: Strict section-wise spray logs and Pre-Harvest Intervals (PHI); exclusive use of PPC/FSSAI-approved agrochemicals; periodic third-party laboratory testing for Maximum Residue Limits (MRLs) under FSSAI and Trustea compliance standards.
+
+Q8: What are target soil pH, organic carbon, fertilizer programme, and testing cadence?
+Answer:
+- Target Soil Parameters: Slightly acidic soil pH of 4.5–5.5 and organic carbon >1.0%–1.5%.
+- Nutrient Management: Split NPK applications combined with organic manures (FYM, vermicompost, oil cake) and dolomite/lime if soil pH drops below optimal levels.
+- Soil Testing Cadence: Tested every 3 years per section (annually for replanted or problem sections) via TRA/Tocklai or accredited laboratories.
+
+========================================================================
+SECTION 4: RAINFALL, IRRIGATION, DRAINAGE & CLIMATE TRENDS
+========================================================================
+
+Q9: What are typical rainfall variations, irrigation methods, and monsoon drainage challenges?
+Answer:
+- Reference Annual Rainfall Comparison: ~2,352.10 mm (wet year) vs. ~1,707.50 mm (drier prior year).
+- Irrigation Arrangements: Overhead sprinklers and micro-sprinkler systems in young tea sections, nurseries, and drought-prone blocks during dry months (November–April).
+- Monsoon Drainage: Systematic pre-monsoon clearing of main, subsidiary, and contour drains; low-lying blocks face waterlogging, drainage congestion, and root rot risks during heavy monsoon bursts and high river levels.
+
+Q10: What 5–10 year climate and extreme weather trends are observed?
+Answer:
+- Higher peak summer temperatures, delayed monsoon onset, and erratic rainfall (longer dry spells punctuated by intense rainfall bursts).
+- Extended activity periods for Helopeltis, Red Spider Mite, and Looper pests during warmer winters.
+- Increased localized hailstorms, early drought stress, and flash flooding events.
+
+========================================================================
+SECTION 5: WAGES, COST, FACTORY, E-AUCTION, CERTIFICATIONS & WELFARE
+========================================================================
+
+Q11: What are wage rates, absenteeism, gender share, and mechanisation in tea estates?
+Answer:
+- Wage Benchmark: Daily cash wage ~Rs. 280/- per day (rising to ~Rs. 472/- per day inclusive of statutory fringe benefits).
+- Absenteeism & Workforce Composition: Absenteeism ~35%–40% (peaking during paddy transplanting/harvesting and local festivals); women typically constitute ~65%–72% of the workforce (concentrated in plucking).
+- Mechanisation Deployed: Manual and motorized plucking shears, mechanical pruning machines, brush cutters, and power sprayers.
+
+Q12: What is the cost of production per kg of made tea, major cost heads, and green leaf pricing?
+Answer:
+- Cost Benchmark: ~Rs. 270/- to Rs. 290/- per kg of made tea.
+- Largest Cost Heads: Labour wages and welfare (50%–60% of total cost), energy/fuel (gas/electricity), fertilizers and agrochemicals, and transport/packaging.
+- Green Leaf Pricing: Determined under the Tea Board price-sharing formula alongside local market demand and leaf quality benchmarks.
+
+Q13: How do factory processing (CTC) and field decisions interact?
+Answer:
+- Factory Output Type: CTC (Crush-Tear-Curl) Teas.
+- Field-to-Factory Impact: Extended plucking rounds yield coarse leaf, lowering made-tea recovery, liquor brightness, and auction realization; transport delays or poor crate ventilation cause leaf heating, bruising, and premature fermentation.
+
+Q14: How is tea sold and what are the main Tea Board E-Auction challenges?
+Answer:
+- Sales Mix: ~100% of dust grade sold via Tea Board E-Auction (Kolkata & Guwahati Auctions), remainder sold via private brokers.
+- Commercial Challenges: Auction price volatility, input and wage inflation outpacing auction prices, weak demand for plain/medium CTC grades, and delayed auction cash flows.
+
+Q15: Which certifications are maintained and what is their cost vs. benefit?
+Answer:
+- Certifications: FSSAI, Plant Protection Code (PPC), Trustea, and ISO.
+- Cost vs. Benefit: Audit fees, training, and compliance record-keeping vs. reliable buyer access and sharply lower chemical/MRL rejection risk.
+
+Q16 & Q17: What insurance, climate risk mitigation, and government/Tea Board schemes apply?
+Answer:
+- Insurance & Risk Mitigation: Private/commercial crop insurance policies (hailstorm, fire, factory stock) rather than PMFBY; supported by financial reserves, shade timber trees, nursery diversification, and field irrigation/drainage.
+- Tea Board / Govt Schemes: Currently no specific government or Tea Board subsidy scheme is reported available for CTC tea estates in the reference assessment.
+
+Q18: How do Small Tea Growers (STGs) affect operations?
+Answer:
+- Comparable estates buy limited green leaf from nearby Small Tea Growers while relying primarily on own-estate leaf; STGs carry lower overhead per kg, though enforcing uniform fine leaf percentages and MRL compliance is harder.
+
+Q19: What are the key worker welfare priorities and governance frameworks?
+Answer:
+- Housing repairs and drinking water supply are key welfare issues; managed by estate welfare officers under the Plantation Labour Act (Assam rules) via periodic medical camps, scheduled maintenance, and coordination with local government health services.
+
+Q20: How are agronomic alerts and digital apps currently used?
+Answer:
+- Weather forecasts (IMD and weather apps), TRA/Tocklai bulletins, WhatsApp management groups, and field scout reports.
+- App / Dashboard Usage: In current day-to-day operations, weather apps are primarily used ("Except Weather Apps no other being used"), leaving scope for integrated AI voice/chat decision tools.

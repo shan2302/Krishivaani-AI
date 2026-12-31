@@ -28,12 +28,28 @@ export function saveToken(token) {
     localStorage.setItem('kv_token', token);
 }
 
+export function saveUser(user) {
+    if (user && (user.name || user.email)) {
+        localStorage.setItem('kv_user', JSON.stringify({ name: user.name || '', email: user.email || '' }));
+    }
+}
+
+export function getUser() {
+    try {
+        const raw = localStorage.getItem('kv_user');
+        return raw ? JSON.parse(raw) : null;
+    } catch {
+        return null;
+    }
+}
+
 export function getToken() {
     return localStorage.getItem('kv_token');
 }
 
 export function removeToken() {
     localStorage.removeItem('kv_token');
+    localStorage.removeItem('kv_user');
 }
 
 export function isLoggedIn() {

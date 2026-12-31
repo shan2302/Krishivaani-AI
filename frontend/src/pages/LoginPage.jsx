@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
-import { loginUser, saveToken } from '../services/authService';
+import { loginUser, saveToken, saveUser } from '../services/authService';
 import AuthLayout from '../components/AuthLayout';
 import { useI18n } from '../i18n/LanguageContext';
 
@@ -41,6 +41,7 @@ export default function LoginPage() {
     try {
       const data = await loginUser(form.email, form.password);
       saveToken(data.token);
+      saveUser({ name: data.name, email: data.email });
       navigate('/');
     } catch (err) {
       setServerError(err.message);
@@ -50,7 +51,7 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthLayout title={t('auth.welcomeBack')} subtitle={t('auth.signInSubtitle')}>
+    <AuthLayout mode="login" title={t('auth.welcomeBack')} subtitle={t('auth.signInSubtitle')}>
       <form onSubmit={handleSubmit} noValidate>
         {serverError && (
           <div className="alert alert-danger py-2 small" role="alert">

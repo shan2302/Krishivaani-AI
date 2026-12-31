@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { Eye, EyeOff } from 'lucide-react';
 import AuthLayout from '../components/AuthLayout';
-import { registerUser, saveToken } from '../services/authService';
+import { registerUser, saveToken, saveUser } from '../services/authService';
 import { useI18n } from '../i18n/LanguageContext';
 
 function validate(name, email, password, confirmPassword, t) {
@@ -64,6 +64,7 @@ export default function RegisterPage() {
     try {
       const data = await registerUser(form.name, form.email, form.password);
       saveToken(data.token);
+      saveUser({ name: data.name, email: data.email });
       navigate('/');
     } catch (err) {
       setServerError(err.message);
@@ -73,7 +74,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <AuthLayout title={t('auth.createAccountTitle')} subtitle={t('auth.registerSubtitle')}>
+    <AuthLayout mode="register" title={t('auth.createAccountTitle')} subtitle={t('auth.registerSubtitle')}>
       <form onSubmit={handleSubmit} noValidate>
         {serverError && (
           <div className="alert alert-danger py-2 small" role="alert">
